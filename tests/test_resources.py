@@ -20,6 +20,15 @@ def measure(script, parse=lambda stdout, out: int(stdout), **tool):
 
 
 class ResourceTests(unittest.TestCase):
+    def test_sysinternals_redirected_csv_with_unicode_and_commas(self):
+        csv = ('Path,CurrentFileCount,CurrentFileSize,FileCount,DirectoryCount,DirectorySize,DirectorySizeOnDisk\r\n'
+               '"C:\\資料,folder",1,100,2,4,12345,16384\r\n')
+        for encoding in ("utf-16-le", "utf-16", "utf-8", "utf-8-sig"):
+            with self.subTest(encoding=encoding):
+                out = resources.decode_stdout(csv.encode(encoding))
+                self.assertEqual(out, csv)
+                self.assertEqual(run.parse_total({"parse": "sysinternals_csv"}, out, "", ""), 12345)
+
     @unittest.skipUnless(hasattr(os.stat_result, "st_blocks"), "POSIX allocated blocks")
     def test_sparse_hard_links_and_symlinks(self):
         with tempfile.TemporaryDirectory() as work:

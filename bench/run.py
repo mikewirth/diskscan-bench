@@ -205,7 +205,7 @@ def instrumented(argv, timeout=900):
             try: peak = max(peak, pr.memory_info().peak_wset)
             except Exception: pass
             time.sleep(0.02)
-        out = pr.stdout.read().decode(errors="replace")
+        out = resources.decode_stdout(pr.stdout.read())
         return out, pr.returncode, time.time() - t0, peak or None
     except ImportError:
         p = subprocess.run(argv, capture_output=True, text=True, errors="replace", timeout=timeout)

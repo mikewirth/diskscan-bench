@@ -14,6 +14,16 @@ except ImportError:
 
 INTERVAL_MS = 2
 
+
+def decode_stdout(data):
+    """Sysinternals DU redirects CSV as UTF-16LE, sometimes without a BOM."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16", errors="replace")
+    if data.startswith("Path,".encode("utf-16-le")):
+        return data.decode("utf-16-le", errors="replace")
+    return data.decode("utf-8-sig", errors="replace")
+
+
 windows_allocation = None
 if os.name == "nt":
     try:
@@ -185,7 +195,7 @@ def observe(argv, cwd, env, app=None, timeout=900):
         stats.setdefault("rss_unavailable", "no live RSS sample")
     if not stats["disk_samples"]:
         stats.setdefault("disk_unavailable", "no live disk sample")
-    return stdout.decode(errors="replace"), proc.returncode, stats
+    return decode_stdout(stdout), proc.returncode, stats
 
 
 def measure(tool, command, parse):
