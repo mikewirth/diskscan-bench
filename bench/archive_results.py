@@ -20,6 +20,11 @@ def archive(source, results, run_id, attempt):
     if dest.exists():
         if dest.read_bytes() == data:
             return dest
+        # A retry of one platform also downloads the successful platforms'
+        # original artifacts. Do not count those measurements twice.
+        for saved in folder.glob(f"{run_id}-*/results.json"):
+            if saved.read_bytes() == data:
+                return saved
         dest = folder / f"{run_id}-{attempt}" / "results.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("xb") as stream:

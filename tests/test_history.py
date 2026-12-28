@@ -21,7 +21,7 @@ class HistoryTests(unittest.TestCase):
         self.old = "gh-macos-14-arm64"
         self.new = "gh-macos-26-arm64"
 
-    def store(self, label, hour, run_id, profile="full", tool="du"):
+    def store(self, label, hour, run_id, profile="full", tool="du", attempt="1"):
         record = dict(profile=profile, generated_utc=f"2026-12-28T{hour:02d}:00:00+00:00",
                       runner=dict(platform="macos", label=label, github_run=run_id),
                       tools={tool: dict(name=tool, track="cli")}, datasets={"tiny": {}},
@@ -29,7 +29,7 @@ class HistoryTests(unittest.TestCase):
         source = self.root / "_artifacts" / f"results-{label}" / "results.json"
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_text(json.dumps(record))
-        return archive_results.archive(source, self.results, run_id, "1")
+        return archive_results.archive(source, self.results, run_id, attempt)
 
     def site(self):
         with patch.object(build, "ROOT", str(self.root)):
@@ -68,6 +68,15 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(site.latest[self.new]["runner"]["github_run"], "302")
         with self.assertRaises(FileExistsError):
             self.store(self.new, 17, "302")
+
+    def test_retried_platform_keeps_other_results_once(self):
+        self.store(self.new, 11, "401")
+        original = self.store(self.new, 15, "402")
+        self.assertEqual(self.store(self.new, 15, "402", attempt="2"), original)
+        updated = self.store(self.new, 16, "402", attempt="3")
+        self.assertEqual(updated.parent.name, "402-3")
+        self.assertEqual(self.store(self.new, 16, "402", attempt="4"), updated)
+        self.assertEqual(len(self.site().runs), 3)
 
     def test_reject_foreign_artifact(self):
         self.store(self.old, 11, "501")

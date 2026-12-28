@@ -7,6 +7,8 @@ concurrency: {group: pages, cancel-in-progress: true}
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +17,9 @@ jobs:
       - run: pip install markdown && python site/build.py
       - id: upload
         uses: actions/upload-pages-artifact@v3
-        with: {path: _site}
+        with:
+          path: _site
+          name: ${{ env.PAGES_ARTIFACT }}
       - name: Wait for the Pages artifact to appear in this run
         env:
           GH_TOKEN: ${{ github.token }}
@@ -25,7 +29,7 @@ jobs:
           test -n "$ARTIFACT_ID"
           for delay in 2 3 5 10 20; do
             sleep "$delay"
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT" \
                 --jq '.artifacts[] | select(.expired == false and .size_in_bytes > 0) | .id' | grep -Fxq "$ARTIFACT_ID"; then
               exit 0
             fi
@@ -34,3 +38,5 @@ jobs:
           exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
