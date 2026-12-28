@@ -31,17 +31,22 @@ The JSON records the tool version, command template, input manifest, sampling co
 - **Peak disk** is the largest observed allocation of regular files in a fresh private workspace,
   including the exit observation. The tool runs there with a private home, temp, cache, config and data
   directories. This also covers named exports such as ncdu JSON and the indexed helper's SQLite database,
-  WAL, shared memory and lease marker. We sum `st_blocks × 512` once per device and inode, ignoring
-  symlinks, directory metadata, dataset files and captured stdout. This measures space occupied at a
-  point in time. We collect no cumulative read or write traffic.
+  WAL, shared memory and lease marker. We count each file once by device and inode. Unix reports
+  `st_blocks × 512`. On Windows we query the default stream's
+  [FileStandardInfo allocation](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info).
+  Small NTFS files can reside in filesystem metadata and report zero allocated data bytes.
+  We exclude reparse points, symlinks, directory metadata, input files and captured stdout.
+  We collect no cumulative read or write traffic.
 - **Retained disk** is the allocation still visible after the process exits, before the runner deletes
   that workspace. It is included in peak disk. The Mac app keeps the catalog for browsing while a scan
   stays open. An export and a disposable catalog serve different purposes.
 - **Limits** apply to every tool. A zero means no allocated bytes observed within that scope.
   Files written elsewhere, unlinked open files, transient allocations between sweeps and filesystem
   overhead are outside this measurement. Cloned blocks can be shared. A dash indicates missing support,
-  a missed sample or a failed scan. In particular Windows lacks `st_blocks`, so allocated disk is
-  unavailable there. A failed resource pass leaves the timing result alone. Historical runs without
+  a missed sample or a failed scan. If a file denies an allocation query, we leave the peak
+  unavailable and retry the retained measurement at exit. We never substitute logical file lengths.
+  The Windows scan correctness check still uses logical bytes for the input dataset.
+  A failed resource pass leaves the timing result alone. Historical runs without
   these observations remain in Data & runs.
 
 ### Local Mac comparison

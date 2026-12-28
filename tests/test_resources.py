@@ -56,14 +56,30 @@ class ResourceTests(unittest.TestCase):
     def test_child_process_and_large_stdout(self):
         result = measure("""
 import subprocess, sys
-subprocess.run([sys.executable, "-c", "import time; data = bytearray(32 << 20); time.sleep(.25)"], check=True)
+subprocess.run([sys.executable, "-c", "import time; data = b'x' * (32 << 20); time.sleep(.25)"], check=True)
 print("x" * 500000)
 """, lambda stdout, _: len(stdout.strip()), timing="harness", requires=resources.psutil.Process().name())
         self.assertEqual(result["reported_bytes"], 500000)
         self.assertGreater(result["peak_tree_rss_bytes"], 25 << 20)
         self.assertGreater(result["rss_samples"], 0)
 
-    @unittest.skipUnless(hasattr(os.stat_result, "st_blocks"), "POSIX allocated blocks")
+    @unittest.skipUnless(os.name == "nt", "requires Windows FileStandardInfo")
+    def test_windows_allocation_and_hard_links(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            first = root / "export-Δ"
+            first.write_bytes(os.urandom(65537))
+            # The NTFS smoke runner allocates whole clusters for this nonresident stream.
+            allocated = resources.windows_allocation(str(first))
+            self.assertGreater(allocated, first.stat().st_size)
+            os.link(first, root / "alias")
+            second = root / "journal"
+            second.write_bytes(os.urandom(32769))
+            self.assertEqual(resources.allocated(root), allocated + resources.windows_allocation(str(second)))
+            first.unlink()
+            with self.assertRaises(FileNotFoundError):
+                resources.windows_allocation(str(first))
+
     def test_peak_retained_and_cleanup(self):
         paths = []
         def parse(stdout, out):
@@ -77,6 +93,7 @@ assert Path.home().resolve().parent == Path.cwd().resolve()
 p = Path(tempfile.gettempdir()) / "journal"
 p.write_bytes(os.urandom(1 << 20))
 Path(sys.argv[1]).write_text("123")
+Path("catalog").write_bytes(os.urandom(65537))
 time.sleep(.15)
 p.unlink()
 """, parse)
@@ -86,11 +103,19 @@ p.unlink()
         self.assertFalse(paths[0].exists())
 
     def test_missing_support_is_not_zero(self):
-        with patch.object(resources, "psutil", None), patch.object(resources.os, "stat_result", object):
+        with (patch.object(resources, "psutil", None), patch.object(resources, "windows_allocation", None),
+              patch.object(resources.os, "stat_result", object)):
             result = measure('import time; time.sleep(.05); print(123)')
         for k in ("peak_tree_rss_bytes", "peak_disk_bytes", "retained_disk_bytes"):
             self.assertIsNone(result[k])
         self.assertIn("rss_unavailable", result)
+        self.assertIn("disk_unavailable", result)
+
+    def test_locked_file_invalidates_peak_but_retained_is_retried(self):
+        with patch.object(resources, "allocated", side_effect=[PermissionError(), 4096]):
+            result = measure('import time; time.sleep(.15); print(123)')
+        self.assertIsNone(result["peak_disk_bytes"])
+        self.assertEqual(result["retained_disk_bytes"], 4096)
         self.assertIn("disk_unavailable", result)
 
     def test_failure_does_not_replace_timing(self):

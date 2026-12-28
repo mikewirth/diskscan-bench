@@ -14,6 +14,13 @@ except ImportError:
 
 INTERVAL_MS = 2
 
+windows_allocation = None
+if os.name == "nt":
+    try:
+        from windows_allocation import allocation as windows_allocation
+    except (AttributeError, OSError):
+        pass  # The OS may not expose the requested file information class.
+
 
 if sys.platform == "darwin":
     import ctypes
@@ -67,16 +74,21 @@ def allocated(root):
             with os.scandir(stack.pop()) as entries:
                 for entry in entries:
                     try:
-                        st = entry.stat(follow_symlinks=False)
+                        # Windows DirEntry.stat() lacks the device and inode.
+                        st = os.lstat(entry.path) if windows_allocation else entry.stat(follow_symlinks=False)
+                        if windows_allocation and st.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                            continue  # never traverse junctions
+                        if stat.S_ISDIR(st.st_mode):
+                            stack.append(entry.path)
+                        elif stat.S_ISREG(st.st_mode):
+                            if windows_allocation and not st.st_ino:
+                                raise OSError("file identity unavailable")
+                            key = (st.st_dev, st.st_ino)
+                            if key not in seen:
+                                total += windows_allocation(entry.path) if windows_allocation else st.st_blocks * 512
+                                seen.add(key)
                     except FileNotFoundError:  # SQLite checkpoint or rename
                         continue
-                    if stat.S_ISDIR(st.st_mode):
-                        stack.append(entry.path)
-                    elif stat.S_ISREG(st.st_mode):
-                        key = (st.st_dev, st.st_ino)
-                        if key not in seen:
-                            seen.add(key)
-                            total += st.st_blocks * 512
         except FileNotFoundError:
             continue
     return total
@@ -106,11 +118,13 @@ def observe(argv, cwd, env, app=None, timeout=900):
                  peak_tree_rss_bytes=None, peak_disk_bytes=None, retained_disk_bytes=None)
     if not psutil:
         stats["rss_unavailable"] = "psutil not installed"
-    if not hasattr(os.stat_result, "st_blocks"):
+    disk_supported = windows_allocation is not None or hasattr(os.stat_result, "st_blocks")
+    if not disk_supported:
         stats["disk_unavailable"] = "allocated blocks unavailable"
 
     def disk(final=False):
-        if "disk_unavailable" in stats:
+        # Retry after process exit even if an open file denied a live query.
+        if not disk_supported or (not final and "disk_unavailable" in stats):
             return
         try:
             size = allocated(cwd)
@@ -121,7 +135,7 @@ def observe(argv, cwd, env, app=None, timeout=900):
             stats["retained_disk_bytes"] = size
         else:
             stats["disk_samples"] += 1
-        if stats["disk_samples"]:
+        if stats["disk_samples"] and "disk_unavailable" not in stats:
             stats["peak_disk_bytes"] = max(size, stats["peak_disk_bytes"] or 0)
 
     stop = threading.Event()
