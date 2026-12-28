@@ -913,7 +913,8 @@ class Site:
         h = ['<section class="page-h"><h1>Memory &amp; disk space</h1>'
              '<p class="lede">Each tool scans the same files once per machine. '
              'These runs don’t count toward speed rankings.</p></section>',
-             '<details class="more"><summary>What counts toward each measurement?</summary><p>Tree RSS sums resident memory across the scanner and its children. Disk space counts allocated '
+             '<details class="more"><summary>What counts toward each measurement?</summary><p>Process RSS comes from the separate timing check. Tree RSS sums resident memory across the scanner and its children. '
+             'A single sample can catch only startup, so we show a tree peak only with at least two samples. Disk space counts allocated '
              'files in a fresh workspace, including exports and indexes. Retained space is measured at exit, '
              'before cleanup. The input files and cumulative I/O are excluded.</p></details>'
              '<p class="foot" style="margin-bottom:16px">Sampled peaks can miss short spikes. 0 B means no allocation observed in scope. '
@@ -929,7 +930,7 @@ class Site:
             h.append('<p>No process-tree or workspace observations yet.</p>')
         for r, path in runs:
             ri = r["runner"]
-            label = path.split("/")[-2]
+            label = r.get("_label") or path.split("/")[2]
             system = "macOS " + ri["macos"] if ri.get("macos") else ri["os"]
             h.append(f'<section class="card ossec"><h2>{E(label)} <span class="tver">{E(r["generated_utc"][:10])}</span></h2>'
                      f'<p>{E(str(ri.get("cpu_model")))} · {E(system)} · {E(str(ri.get("filesystem")).upper())} · '
@@ -943,8 +944,10 @@ class Site:
             for ds, data in r["datasets"].items():
                 rows = [x for x in r["results"] if x["dataset"] == ds]
                 dirs = "directory" if data["dirs"] == 1 else "directories"
+                process_rss = any(x.get("peak_rss_bytes") is not None for x in rows)
+                process_header = '<th>Process RSS</th>' if process_rss else ''
                 h.append(f'<div class="dshead"><h4>{E(ds)}</h4><span>{data["files"]:,} files · {data["dirs"]:,} {dirs}</span></div>'
-                         '<div class="tscroll"><table class="dt usage"><thead><tr><th>Scanner</th><th>Peak tree RSS</th>'
+                         f'<div class="tscroll"><table class="dt usage"><thead><tr><th>Scanner</th>{process_header}<th>Peak tree RSS</th>'
                          '<th>Peak disk</th><th>Retained disk</th><th>RSS / disk samples</th><th>Total check</th></tr></thead><tbody>')
                 for x in rows:
                     t = r["tools"][x["tool"]]
@@ -956,8 +959,12 @@ class Site:
                     reason = m.get("error") or x.get("error") or ""
                     samples = f'{m["rss_samples"]} / {m["disk_samples"]}' if "rss_samples" in m else "–"
                     name = t["name"] + (" (GUI)" if t["track"] == "gui" else "")
+                    process_cell = f'<td>{fmt_b(x.get("peak_rss_bytes"))}</td>' if process_rss else ''
+                    one_sample = m.get("rss_samples") == 1
+                    tree_peak = None if one_sample else m.get("peak_tree_rss_bytes")
+                    why = m.get("rss_unavailable") or ("Only one live measurement" if one_sample else reason)
                     h.append(f'<tr><td>{E(name)} <span class="tver">{E(short_ver(t.get("version")))}</span></td>'
-                             f'<td title="{E(m.get("rss_unavailable", reason))}">{fmt_b(m.get("peak_tree_rss_bytes"))}</td>'
+                             f'{process_cell}<td title="{E(why)}">{fmt_b(tree_peak)}</td>'
                              f'<td title="{E(m.get("disk_unavailable", reason))}">{fmt_b(m.get("peak_disk_bytes"))}</td>'
                              f'<td>{fmt_b(m.get("retained_disk_bytes"))}</td><td class="sd">{samples}</td>'
                              f'<td class="{"ok" if status == "agrees" else "bad"}">{E(reason or status)}</td></tr>')

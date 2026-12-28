@@ -150,6 +150,22 @@ p.unlink()
         self.assertIn("No process-tree", write.call_args.args[1])
         self.assertNotIn("1000 B", write.call_args.args[1])
 
+    def test_single_startup_sample_and_same_day_runner_label(self):
+        site = build.Site.__new__(build.Site)
+        run = dict(_path="results/2026-12-28/gh-arm64/123-1/results.json", generated_utc="2026-12-28",
+                   runner={"os": "macOS"}, tools={"du": {"name": "du", "track": "cli"}},
+                   datasets={"small": {"files": 1000, "dirs": 1}},
+                   results=[dict(tool="du", dataset="small", peak_rss_bytes=7000000,
+                                 resources=dict(rss_samples=1, disk_samples=2, peak_tree_rss_bytes=131072))])
+        site.by_plat = {"macos": ("gh-arm64", run)}
+        with patch.object(build.glob, "glob", return_value=[]), patch.object(site, "write") as write:
+            site.resources()
+        page = write.call_args.args[1]
+        self.assertIn("<h2>gh-arm64 ", page)
+        self.assertIn(build.fmt_b(7000000), page)
+        self.assertIn("Only one live measurement", page)
+        self.assertNotIn(build.fmt_b(131072), page)
+
     def test_standalone_results_never_enter_scores(self):
         runs, _ = build.load()
         self.assertTrue(all(r["_path"].endswith("results.json") for r in runs))

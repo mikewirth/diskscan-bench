@@ -21,13 +21,16 @@ These observations have no controlled cache state. They never enter speed scores
 Each pass uses the same absolute input tree, scanner flags and total checks as the timed benchmark.
 The JSON records the tool version, command template, input manifest, sampling counts and runner.
 
+- **Process RSS** comes from the separate instrumented timing check when available. It covers the
+  scanner process or the app identified by its GUI harness. The resource-only pass omits this column.
 - **Peak tree RSS** is the maximum sum of current resident sets over successive sweeps of the scanner
   and its live descendants. For automated GUI scans we require a direct child with the
   registered app executable name and sample its subtree. If the app cannot be identified, RSS is unavailable. We use psutil and, on macOS, enumerate
   children with `proc_listpids`. The reader, sampler and hyperfine are outside the measured tree. Shared
   pages may count more than once. Sweeps are sequential, with a requested 2 ms pause between them.
-  Short spikes and short-lived or detached children can escape observation. The timing pages retain
-  their original process measurements separately. We never add independent lifetime peaks together.
+  Short spikes and short-lived or detached children can escape observation. A single sweep may only
+  see startup. We keep it in the raw JSON and require at least two samples to display a tree peak.
+  We never add independent lifetime peaks together.
 - **Peak disk** is the largest observed allocation of regular files in a fresh private workspace,
   including the exit observation. The tool runs there with a private home, temp, cache, config and data
   directories. This also covers named exports such as ncdu JSON and the indexed helper's SQLite database,
