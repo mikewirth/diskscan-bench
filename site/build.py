@@ -6,7 +6,7 @@ disk analyzer, benchmarked or not). Everything is rendered generically, so new t
 reasons show up without touching this file.
 
 Pages: index.html (leaderboard), tools/<id>.html (one per benchmarked tool), catalog.html (all programs),
-details.html (runs, datasets, charts, correctness), methodology.html, badges.html, results/ (raw JSON).
+details.html (runs, datasets, charts, correctness), resources.html, methodology.html, badges.html, results/ (raw JSON).
 The OS / cache-view switches are CSS-only radio tabs; assets/site.js only adds deep links, memory and the theme toggle.
 """
 import glob, html, json, math, os, re, shutil, sys
@@ -23,8 +23,10 @@ BASE_URL = "https://mikewirth.github.io/diskscan-bench"
 def load():
     runs = []
     for f in sorted(glob.glob(os.path.join(ROOT, "results", "*", "*", "results.json"))):
-        r = json.load(open(f)); rel = os.path.relpath(f, ROOT)
-        r["_path"] = rel; r["_date"] = rel.split(os.sep)[1]; r["_label"] = rel.split(os.sep)[2]
+        with open(f) as stream:
+            r = json.load(stream)
+        rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+        r["_path"] = rel; r["_date"] = rel.split("/")[1]; r["_label"] = rel.split("/")[2]
         runs.append(r)
     latest = {}
     for r in runs:  # latest full run per runner label, else latest smoke
@@ -393,6 +395,11 @@ footer.ft .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-b
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:26px}.winners{grid-template-columns:repeat(3,1fr)}.wl{grid-column:1/-1}.grid3,.links{grid-template-columns:1fr 1fr}.doc{grid-template-columns:1fr}.toc{display:none}.charts{grid-template-columns:1fr}.lb td.sc{width:auto}}
 @media (max-width:640px){
  .wrap{padding:0 16px}.top .wrap{height:auto;flex-wrap:wrap;gap:4px 10px;padding-top:10px;padding-bottom:6px}.nav{order:3;flex-basis:100%;margin:0 -8px}.themebtn{margin-left:auto}
+ .dt.usage th,.dt.usage td{white-space:normal;padding:7px;font-size:12px}
+ .dt.usage th{font-size:10px;letter-spacing:.03em}
+ .dt.usage td:not(:first-child){white-space:nowrap}
+ .dt.usage :is(td,th):first-child{position:sticky;left:0;min-width:108px;max-width:118px;background:var(--surface);border-right:1px solid var(--line);overflow-wrap:anywhere}
+ .dt.usage .tver{display:block;font-size:11px}
  .nav .gh{margin-left:0}.hero{padding:34px 0 18px}.winners{gap:8px;grid-template-columns:1fr}.wcard{padding:10px 14px;grid-template-columns:78px 1fr auto;grid-template-rows:auto}.wcard .os{grid-column:auto;font-size:12px}.wcard .wn{font-size:16px;gap:8px}.wcard .ws{font-size:19px}
  .stats{gap:6px;margin-top:18px}.grid3,.links{grid-template-columns:1fr}
  .panel-in{padding:4px 12px 16px}.ctl{padding:12px}.ctl-g{width:100%}.seg-l{display:none}.seg{width:100%}.seg label{flex:1;justify-content:center;padding:7px 8px}
@@ -447,8 +454,8 @@ ICON_WARN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"
 FAVICON = ("data:image/svg+xml," + ICON_LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('"', "'")
            .replace("#", "%23").replace("<", "%3C").replace(">", "%3E"))
 
-NAV = [("index.html", "Leaderboard"), ("catalog.html", "All programs"), ("details.html", "Data & runs"),
-       ("methodology.html", "Methodology"), ("badges.html", "Badges")]
+NAV = [("index.html", "Leaderboard"), ("resources.html", "Resources"), ("catalog.html", "All programs"),
+       ("details.html", "Data & runs"), ("methodology.html", "Methodology"), ("badges.html", "Badges")]
 
 def page(title, body, root="", active="", desc="Open, reproducible benchmark of disk-usage scanners and disk analyzers on macOS, Linux and Windows."):
     nav = "".join(f'<a href="{root}{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -739,9 +746,9 @@ class Site:
                 rows = [x for x in r["results"] if x["tool"] == tid]
                 bmap = {x["dataset"]: x for x in r["results"] if x["tool"] == base}
                 ms = [m for m in ("cold", "warm") if r["cache_modes"].get(m)]
-                h.append('<h3>Times per dataset</h3><div class="tscroll"><table class="dt"><thead><tr><th>Dataset</th>' +
+                h.append('<p><a href="../resources.html">Compare memory and disk space →</a></p><h3>Times per dataset</h3><div class="tscroll"><table class="dt"><thead><tr><th>Dataset</th>' +
                          "".join(f'<th>{m.title()} median</th>' for m in ms) + "".join(f'<th>{m.title()} vs {E(base)}</th>' for m in ms) +
-                         '<th>Peak RSS</th></tr></thead><tbody>')
+                         '<th>Process peak RSS</th></tr></thead><tbody>')
                 for x in rows:
                     ds = x["dataset"]; bx = bmap.get(ds, {})
                     def tcell(m):
@@ -829,7 +836,7 @@ class Site:
     # ---------- details (data & runs) ----------
     def details(self):
         h = ['<section class="page-h"><h1>Data &amp; runs</h1><p class="lede">Everything behind the leaderboard: runner specs, datasets, '
-             'per-dataset timings for every tool, and the full correctness matrix. Raw numbers are in the JSON.</p></section>', noise(),
+             'per-dataset timings for every tool, and the full correctness matrix. See <a href="resources.html">memory and disk space</a> for untimed observations.</p></section>', noise(),
              '<section class="card">' + self.os_radios() + '<div class="ctl">' + self.os_seg() + '</div><div class="boards">']
         for p in self.order:
             label, r = self.by_plat[p]; ri = r["runner"]; tv = r["tools"]; bad = suspect_datasets(r)
@@ -868,7 +875,7 @@ class Site:
                         h.append(f"<div>{bars(pts, f'{mode} cache', gui)}</div>")
                     h.append("</div>")
                     h.append('<details class="more"><summary>All numbers</summary><div class="tscroll"><table class="dt"><thead><tr><th>Tool</th><th>Cold median</th><th>±sd</th>'
-                             '<th>Warm median</th><th>±sd</th><th>Peak RSS</th><th>Reported total</th></tr></thead><tbody>' +
+                             '<th>Warm median</th><th>±sd</th><th>Process peak RSS</th><th>Reported total</th></tr></thead><tbody>' +
                              "".join(f'<tr><td><a href="tools/{E(x["tool"])}.html#{p}">{E(tv[x["tool"]]["name"])}</a></td><td>{fmt_t((x.get("cold") or {}).get("median_s"))}</td>'
                                      f'<td class="sd">{fmt_t((x.get("cold") or {}).get("stddev_s"))}</td><td>{fmt_t((x.get("warm") or {}).get("median_s"))}</td>'
                                      f'<td class="sd">{fmt_t((x.get("warm") or {}).get("stddev_s"))}</td><td>{fmt_b(x.get("peak_rss_bytes"))}</td><td>{fmt_b(x.get("reported_bytes"))}</td></tr>' for x in rows) +
@@ -900,6 +907,62 @@ class Site:
                  "".join(f'<tr><td>{E(r["_date"])}</td><td class="l">{E(r["_label"])}</td><td class="l">{E(r["profile"])}</td><td class="l"><a href="{E(r["_path"])}">results.json</a></td></tr>'
                          for r in sorted(self.runs, key=lambda r: (r["_date"], r["_label"]), reverse=True)) + '</tbody></table></div></section>')
         self.write("details.html", page("Data & runs · diskscan-bench", "".join(h), active="details.html"))
+
+    def resources(self):
+        h = ['<section class="page-h"><h1>Memory &amp; disk space</h1>'
+             '<p class="lede">Each tool scans the same files once per machine. '
+             'These runs don’t count toward speed rankings.</p></section>',
+             '<details class="more"><summary>What counts toward each measurement?</summary><p>Tree RSS sums resident memory across the scanner and its children. Disk space counts allocated '
+             'files in a fresh workspace, including exports and indexes. Retained space is measured at exit, '
+             'before cleanup. The input files and cumulative I/O are excluded.</p></details>'
+             '<p class="foot" style="margin-bottom:16px">Sampled peaks can miss short spikes. 0 B means no allocation observed in scope. '
+             'A dash means unavailable. <a href="methodology.html#resource-measurements">Measurement limits →</a></p>', disclosure()]
+        runs = [(r, r["_path"]) for r in self.latest.values()
+                if any("resources" in x for x in r["results"])]
+        # Keep standalone observations off the timing leaderboard, even when
+        # their runner name and date match a timed run.
+        for path in sorted(glob.glob(os.path.join(ROOT, "results", "*", "*", "resources.json")), reverse=True):
+            with open(path) as f:
+                runs.append((json.load(f), os.path.relpath(path, ROOT).replace(os.sep, "/")))
+        if not runs:
+            h.append('<p>No process-tree or workspace observations yet.</p>')
+        for r, path in runs:
+            ri = r["runner"]
+            label = path.split("/")[-2]
+            system = "macOS " + ri["macos"] if ri.get("macos") else ri["os"]
+            h.append(f'<section class="card ossec"><h2>{E(label)} <span class="tver">{E(r["generated_utc"][:10])}</span></h2>'
+                     f'<p>{E(str(ri.get("cpu_model")))} · {E(system)} · {E(str(ri.get("filesystem")).upper())} · '
+                     f'<a href="{E(path)}">Raw JSON and commands</a></p>')
+            if "nulldisk-indexed" in r["tools"]:
+                h.append('<p class="callout"><span>The indexed Mac helper builds a browsable catalog. '
+                         'Its row excludes the Mac window and layout process. '
+                         'The CLI reports the root total.</span></p>')
+            if "ncdu" in r["tools"]:
+                h.append('<p class="foot">The ncdu disk figures include its JSON export.</p>')
+            for ds, data in r["datasets"].items():
+                rows = [x for x in r["results"] if x["dataset"] == ds]
+                dirs = "directory" if data["dirs"] == 1 else "directories"
+                h.append(f'<div class="dshead"><h4>{E(ds)}</h4><span>{data["files"]:,} files · {data["dirs"]:,} {dirs}</span></div>'
+                         '<div class="tscroll"><table class="dt usage"><thead><tr><th>Scanner</th><th>Peak tree RSS</th>'
+                         '<th>Peak disk</th><th>Retained disk</th><th>RSS / disk samples</th><th>Total check</th></tr></thead><tbody>')
+                for x in rows:
+                    t = r["tools"][x["tool"]]
+                    m = x.get("resources", {})
+                    c = m.get("correctness", {})
+                    status = c.get("status", "unavailable")
+                    if status == "disagrees":
+                        status += f' ({c["diff_pct"]:+.2f}%)'
+                    reason = m.get("error") or x.get("error") or ""
+                    samples = f'{m["rss_samples"]} / {m["disk_samples"]}' if "rss_samples" in m else "–"
+                    name = t["name"] + (" (GUI)" if t["track"] == "gui" else "")
+                    h.append(f'<tr><td>{E(name)} <span class="tver">{E(short_ver(t.get("version")))}</span></td>'
+                             f'<td title="{E(m.get("rss_unavailable", reason))}">{fmt_b(m.get("peak_tree_rss_bytes"))}</td>'
+                             f'<td title="{E(m.get("disk_unavailable", reason))}">{fmt_b(m.get("peak_disk_bytes"))}</td>'
+                             f'<td>{fmt_b(m.get("retained_disk_bytes"))}</td><td class="sd">{samples}</td>'
+                             f'<td class="{"ok" if status == "agrees" else "bad"}">{E(reason or status)}</td></tr>')
+                h.append('</tbody></table></div>')
+            h.append('</section>')
+        self.write("resources.html", page("Memory & disk space · diskscan-bench", "".join(h), active="resources.html"))
 
     # ---------- methodology ----------
     def methodology(self):
@@ -951,7 +1014,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "results"), os.path.join(OUT, "results"))
     s.write("assets/site.css", CSS.replace("%DARK%", DARK).replace("%TABCSS%", tab_css()))
     s.write("assets/site.js", JS)
-    s.leaderboard(); s.tool_pages(); s.catalog_page(); s.details(); s.methodology(); s.badges()
+    s.leaderboard(); s.tool_pages(); s.catalog_page(); s.details(); s.resources(); s.methodology(); s.badges()
     s.write("results/index.html", page("Raw results · diskscan-bench", '<section class="page-h"><h1>Raw results</h1><p class="lede">CC-BY-4.0. One JSON file per runner and run.</p></section>'
             '<div class="tscroll"><table class="dt"><tbody>' + "".join(f"<tr><td><a href='../{E(r['_path'])}'>{E(r['_path'])}</a></td><td class='l'>{E(r['profile'])}</td></tr>" for r in s.runs) +
             "</tbody></table></div>", root="../"))

@@ -11,17 +11,31 @@ Sysinternals du, and GUI analyzers (WinDirStat, SpaceSniffer, QDirStat, K4DirSta
 > the datasets and the raw per-run data. **Tool authors can change their own tool's flags by pull request.** Disagreements
 > in totals are flagged, never used to exclude a tool.
 
-> **Noise caveat.** Numbers currently come from GitHub-hosted runners (shared VMs). They are indicative, so compare tools
+> **Noise caveat.** Leaderboard numbers come from GitHub-hosted runners (shared VMs). They are indicative, so compare tools
 > within one run. Runner specs are recorded with every result. Dedicated machines can be added later.
 
 ## Run it yourself
 ```sh
+python3 -m pip install psutil==7.2.2 markdown
 python3 bench/install.py                 # pinned tool versions -> .tools/bin
 python3 bench/run.py --profile smoke     # small dataset, fast
 python3 bench/run.py --profile full      # all datasets (needs ~5 GB, sudo for cold cache on Linux)
 python3 site/build.py                    # static site -> _site/
 ```
 On macOS, cold-cache runs need the dataset on a dedicated disk image (see `.github/workflows/bench.yml` for the `hdiutil` setup and the `DSB_DMG`/`DSB_MNT` variables).
+
+## Comparing memory and disk space
+
+Open `_site/resources.html` after building the site. Each benchmark adds an untimed pass for
+peak process-tree RSS, peak allocated scratch space and retained files at exit. See the
+[measurement rules and native Mac example](docs/methodology.md#resource-measurements).
+Keep local observations separate from timed results with the following commands.
+
+```sh
+python3 bench/run.py --resources-only --datasets tiny,wide --out results/local/sample
+python3 site/build.py
+python3 -m unittest discover -s tests -v
+```
 
 ## Layout
 | path | what |
@@ -31,6 +45,7 @@ On macOS, cold-cache runs need the dataset on a dedicated disk image (see `.gith
 | `bench/gen.py` | deterministic dataset generator (seed 42) |
 | `bench/refwalk.py` | reference walker and dataset manifest |
 | `bench/run.py` | runner: hyperfine warm/cold, peak RSS, correctness, runner specs, JSON output |
+| `bench/resources.py` | process-tree and isolated workspace sampler |
 | `bench/gui/` | GUI-track harnesses: launch an app, wait for its completion signal (UI automation), read its total |
 | `results/<date>/<runner>/results.json` | versioned results (CC-BY-4.0) |
 | `site/build.py` | static site, charts, correctness table and SVG badges, published by GitHub Pages |

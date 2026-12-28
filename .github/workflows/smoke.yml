@@ -17,13 +17,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - run: python -m pip install psutil==7.2.2
+      - run: python -m unittest discover -s tests -v
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq time
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends qdirstat k4dirstat at-spi2-core gir1.2-atspi-2.0 python3-gi xvfb dbus-x11 x11-utils x11-xserver-utils
           bash bench/gui/linux_session.sh >> $GITHUB_ENV
-      - if: runner.os == 'Windows'
-        run: pip install psutil
       - if: runner.os == 'macOS'
         run: |
           IMG="$RUNNER_TEMP/dsb.sparseimage"; MNT="$RUNNER_TEMP/dsbmnt"; mkdir -p "$MNT"

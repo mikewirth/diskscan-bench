@@ -12,6 +12,63 @@ Each tool is run with its **default semantics** plus only the flags needed to (a
 are in [`bench/tools.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/tools.py) and on the results page.
 Authors may PR different flags; we document every change.
 
+## Resource measurements
+
+The [Resources page](resources.html) compares one additional, untimed scan per tool and dataset.
+The runner finishes all hyperfine measurements on that dataset first. Resource-only runs skip
+hyperfine entirely and write `resources.json` beside, or separately from, `results.json`.
+These observations have no controlled cache state. They never enter speed scores, badges or timed medians.
+Each pass uses the same absolute input tree, scanner flags and total checks as the timed benchmark.
+The JSON records the tool version, command template, input manifest, sampling counts and runner.
+
+- **Peak tree RSS** is the maximum sum of current resident sets over successive sweeps of the scanner
+  and its live descendants. For automated GUI scans we require a direct child with the
+  registered app executable name and sample its subtree. If the app cannot be identified, RSS is unavailable. We use psutil and, on macOS, enumerate
+  children with `proc_listpids`. The reader, sampler and hyperfine are outside the measured tree. Shared
+  pages may count more than once. Sweeps are sequential, with a requested 2 ms pause between them.
+  Short spikes and short-lived or detached children can escape observation. The timing pages retain
+  their original process measurements separately. We never add independent lifetime peaks together.
+- **Peak disk** is the largest observed allocation of regular files in a fresh private workspace,
+  including the exit observation. The tool runs there with a private home, temp, cache, config and data
+  directories. This also covers named exports such as ncdu JSON and the indexed helper's SQLite database,
+  WAL, shared memory and lease marker. We sum `st_blocks × 512` once per device and inode, ignoring
+  symlinks, directory metadata, dataset files and captured stdout. This measures space occupied at a
+  point in time. We collect no cumulative read or write traffic.
+- **Retained disk** is the allocation still visible after the process exits, before the runner deletes
+  that workspace. It is included in peak disk. The Mac app keeps the catalog for browsing while a scan
+  stays open. An export and a disposable catalog serve different purposes.
+- **Limits** apply to every tool. A zero means no allocated bytes observed within that scope.
+  Files written elsewhere, unlinked open files, transient allocations between sweeps and filesystem
+  overhead are outside this measurement. Cloned blocks can be shared. A dash indicates missing support,
+  a missed sample or a failed scan. In particular Windows lacks `st_blocks`, so allocated disk is
+  unavailable there. A failed resource pass leaves the timing result alone. Historical runs without
+  these observations remain in Data & runs.
+
+### Local Mac comparison
+
+The [28 December 2026 run](results/2026-12-28/local-macos-arm64/resources.json) used all five seed-42
+synthetic trees on one Apple M4 with 24 GiB of RAM and macOS 26.3 on APFS. It used the local
+1.2.4 CLI and a standalone native Mac scanner built from the same sources. The helper alone ran in compact indexed mode.
+This excludes SwiftUI, layout and other app processes. The Mac ncdu package was 2.9.2.
+Both NullDisk tools matched every reference exactly. On the deep tree dumac exited with signal 6.
+On small and mixed, pdu matched the allocation with hard links counted per name.
+
+To repeat the comparison with public tools, follow the installation steps in the README
+and run the commands below. The installer uses the current public CLI manifest. Compare the
+recorded versions when interpreting differences between runs.
+
+```sh
+python3 bench/run.py --resources-only --datasets tiny,wide,mixed,deep,small \
+  --data-root .tools/data --out results/local/reproduction
+python3 site/build.py
+```
+
+The **local indexed helper** is an additional observation outside the public CLI track.
+The installer does not distribute it. To include it when a compatible standalone
+`nulldisk-scan-agent` is already available on PATH, add `--indexed-version 1.2.4` to the
+resource command, substituting the actual version. The runner requires a completed NDJSON
+tree and an SQLite catalog. Public CLI runs need neither the helper nor its source.
+
 ## Cache modes (never mixed)
 | platform | warm | cold |
 |---|---|---|
@@ -102,14 +159,14 @@ tools are unaffected. Timing it would measure the runner's disk-image layer rath
 budget, so they are listed as planned until they can run on a dedicated machine.
 
 ## Hardware and noise
-Runs currently use **GitHub-hosted runners** (`ubuntu-latest` x86-64, `macos-14` Apple Silicon, `windows-latest`).
+Leaderboard runs use **GitHub-hosted runners** (`ubuntu-latest` x86-64, `macos-14` Apple Silicon, `windows-latest`).
 These are shared VMs with network-backed or virtualised storage, so the numbers are **indicative**. Use them for
 relative comparisons within one run. Every result file records the runner image, CPU model, vCPU count, RAM and filesystem.
 Dedicated machines can be added as extra matrix entries: a self-hosted runner with label `DSB_RUNNER_LABEL`, using the same scripts.
 Results land in `results/<date>/<runner-label>/results.json`.
 
 ## NullDisk
-The maintainer's own engine is included through its public CLI download only (manifest
+The timed leaderboard includes the maintainer's engine through its public CLI download (manifest
 `https://assets.nulldisk.app/releases/cli/latest.json`). It is shown as *pending* until that download is live.
 No private code is part of this repository.
 

@@ -6,13 +6,14 @@
 Steps per dataset: build (deterministic) -> reference walk + manifest ->
 for each tool: one instrumented run (reported total, peak RSS, exit code) ->
 hyperfine warm -> hyperfine cold (where the platform supports cache eviction).
+Then one untimed resource observation per tool, or just that pass with --resources-only.
 """
 import argparse, datetime, json, os, platform, re, shlex, shutil, statistics, subprocess, sys, tarfile, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from tools import for_platform, PLAT, PLANNED_GUI
-import refwalk, gen
+import refwalk, gen, resources
 
 os.environ["PATH"] = os.path.join(ROOT, ".tools", "bin") + os.pathsep + os.environ["PATH"]
 KERNEL = ("6.6", "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz",
@@ -79,6 +80,11 @@ def parse_total(t, out, scratch, path):
             return int(row[hdr.index("DirectorySize")])
         if p == "windirstat_csv":
             return windirstat_total(scratch + ".csv")
+        if p == "indexed_ndjson":
+            event = json.loads(lines[-1])
+            if event["type"] != "complete" or event["tree"].get("isIncomplete"):
+                return "missing or incomplete indexed scan"
+            return event["tree"]["size"]
         if p == "nulldisk_json":
             return find_bytes(json.loads(out))
         if p == "gui_json":  # bench/gui harnesses: last stdout line is JSON with the total read from the app
@@ -160,6 +166,17 @@ def harness_timing(m, times, runs, warmup):
     m.update(median_s=statistics.median(ts), mean_s=statistics.fmean(ts), stddev_s=statistics.stdev(ts) if len(ts) > 1 else None,
              min_s=min(ts), max_s=max(ts), times_s=ts, timing="harness: process launch -> completion signal")
     return m
+
+def harness_report(stdout):
+    """Only the app measurement reported by the harness is meaningful."""
+    try:
+        report = json.loads(stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return {}
+    if not isinstance(report, dict) or "error" in report:
+        return {}
+    return report
+
 
 def read_times(fn):
     try:
@@ -258,6 +275,15 @@ def runner_info(data_root):
         i["filesystem"] = "NTFS"
     return i
 
+def resource_pass(t, path, ref):
+    path = os.path.abspath(path)
+    stats = resources.measure(t, lambda out: fill(t["cmd"], path, out),
+                              lambda stdout, out: parse_total(t, stdout, out, path))
+    if "reported_bytes" in stats:
+        stats["correctness"] = judge(t, stats["reported_bytes"], ref)
+    return stats
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="smoke", choices=PROFILES)
@@ -265,7 +291,13 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--datasets", default=None, help="comma list overriding the profile")
     ap.add_argument("--tools", default=None, help="comma list of tool ids")
+    ap.add_argument("--resources-only", action="store_true", help="skip timing and write a separate resources.json")
+    ap.add_argument("--indexed-version", help="also measure a locally supplied nulldisk-scan-agent build (macOS, resources only)")
     a = ap.parse_args()
+    if a.indexed_version and not re.fullmatch(r"[0-9]+(?:[.][0-9]+)+", a.indexed_version):
+        ap.error("--indexed-version expects a numeric version such as 1.2.4")
+    if a.indexed_version and (PLAT != "macos" or not a.resources_only or not shutil.which("nulldisk-scan-agent")):
+        ap.error("--indexed-version needs --resources-only and nulldisk-scan-agent on macOS")
     prof = PROFILES[a.profile]
     datasets = a.datasets.split(",") if a.datasets else prof["datasets"]
     if PLAT == "windows" and "linux_kernel" in datasets:
@@ -275,8 +307,13 @@ def main():
     label = os.environ.get("DSB_RUNNER_LABEL", f"local-{PLAT}")
     out = a.out or os.path.join(ROOT, "results", date, label)
     os.makedirs(out, exist_ok=True)
-    scratch_dir = tempfile.mkdtemp(prefix="dsb-scratch-")
+    scratch_dir = tempfile.mkdtemp(prefix="dsb-scratch-") if not a.resources_only else None
     tools = for_platform()
+    if a.indexed_version:
+        tools.append(dict(id="nulldisk-indexed", name="NullDisk indexed Mac helper (local)", homepage="https://nulldisk.app",
+                          cmd=["nulldisk-scan-agent", "{path}", "--compact", "--catalog-dir", "{out}", "--indexed"],
+                          version_static=a.indexed_version, parse="indexed_ndjson", metric="allocated", precision="exact",
+                          status="active", track="helper"))
     if a.tools: tools = [t for t in tools if t["id"] in a.tools.split(",")]
     prep = cold_prepare()
     res = dict(schema=1, generated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -286,6 +323,10 @@ def main():
                             "macos": "detach + `purge` + reattach of a dedicated APFS disk image before every run",
                             "windows": "not supported on hosted runners yet (planned: VHD detach/attach)"}[PLAT],
                tools={}, datasets={}, results=[], planned_gui=[dict(platform=p, name=n, reason=r) for p, n, r in PLANNED_GUI])
+    if a.resources_only:
+        res["cache_modes"] = {"warm": False, "cold": False}
+        del res["cold_method"], res["planned_gui"]
+    res["resource_psutil_version"] = resources.psutil.__version__ if resources.psutil else None
     for t in tools:
         req = t.get("requires") or t["cmd"][0]
         present = os.path.exists(os.path.join(ROOT, req)) if req.startswith(".tools/") else shutil.which(req) is not None
@@ -293,6 +334,8 @@ def main():
         res["tools"][t["id"]] = dict(name=t["name"], homepage=t["homepage"], track=t["track"], metric=t["metric"],
                                      pin=t.get("pin"), status=st, version=tool_version(t) if present else None,
                                      cmd=t["cmd"], notes=t.get("notes"), method=t.get("method"))
+    if a.resources_only and "nulldisk" in res["tools"]:
+        res["tools"]["nulldisk"].update(pin=None, notes="Local executable identified by --version")
     for ds in datasets:
         print(f"== dataset {ds}", flush=True)
         try:
@@ -306,6 +349,9 @@ def main():
         print(json.dumps(ref), flush=True)
         for t in tools:
             if res["tools"][t["id"]]["status"] != "active":
+                continue
+            if a.resources_only:
+                res["results"].append(dict(tool=t["id"], dataset=ds, track=t["track"]))
                 continue
             scratch = os.path.join(scratch_dir, f"{t['id']}-{ds}.out")
             argv = fill(t["cmd"], path, scratch)
@@ -322,16 +368,14 @@ def main():
             except subprocess.TimeoutExpired:
                 entry["error"] = "timeout in instrumented run"; res["results"].append(entry); continue
             total = parse_total(t, stdout, scratch, path)
-            entry.update(exit_code=code, peak_rss_bytes=rss, reported_bytes=total if isinstance(total, int) else None,
+            entry.update(exit_code=code, peak_rss_bytes=None if harness else rss, reported_bytes=total if isinstance(total, int) else None,
                          correctness=judge(t, total, ref), stdout_head=stdout[:300])
             if code not in t.get("ok_exit", [0]):
                 entry["correctness"]["note"] = f"exit code {code}"
             if harness:
-                try:
-                    h = json.loads(stdout.strip().splitlines()[-1])
-                    entry.update(peak_rss_bytes=h.get("peak_rss_bytes"), harness={k: h.get(k) for k in ("elapsed_s", "signal", "displayed", "poll_s")})
-                except (ValueError, IndexError):
-                    pass
+                h = harness_report(stdout)
+                entry.update(peak_rss_bytes=h.get("peak_rss_bytes"),
+                             harness={k: h.get(k) for k in ("elapsed_s", "signal", "displayed", "poll_s")})
             for mode, runs, warmup, pre in (("warm", prof["warm_runs"], prof["warmup"], None), ("cold", prof["cold_runs"], 0, prep)):
                 if mode == "cold" and not prep:
                     entry["cold"] = None; continue
@@ -347,9 +391,17 @@ def main():
             print(json.dumps({k: entry[k] for k in ("reported_bytes", "correctness")}),
                   "warm", entry["warm"].get("median_s"), "cold", (entry["cold"] or {}).get("median_s"), flush=True)
             res["results"].append(entry)
-    with open(os.path.join(out, "results.json"), "w") as f:
+        # Observe resources only after every timed run on this dataset.
+        by_id = {t["id"]: t for t in tools}
+        for entry in res["results"]:
+            if entry["dataset"] == ds and "error" not in entry:
+                stats = resource_pass(by_id[entry["tool"]], path, ref)
+                entry["resources"] = stats
+                print("-- resources", entry["tool"], json.dumps(stats), flush=True)
+    filename = "resources.json" if a.resources_only else "results.json"
+    with open(os.path.join(out, filename), "w") as f:
         json.dump(res, f, indent=1)
-    print("wrote", os.path.join(out, "results.json"))
+    print("wrote", os.path.join(out, filename))
 
 if __name__ == "__main__":
     main()
