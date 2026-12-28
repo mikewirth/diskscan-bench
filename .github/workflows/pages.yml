@@ -2,7 +2,7 @@ name: pages
 on:
   push: {branches: [main], paths: ["results/**", "site/**", "docs/**", "bench/tools.py"]}
   workflow_dispatch:
-permissions: {contents: read, pages: write, id-token: write}
+permissions: {contents: read, actions: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
 jobs:
   deploy:
@@ -13,7 +13,24 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install markdown && python site/build.py
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with: {path: _site}
+      - name: Wait for the Pages artifact to appear in this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -eu
+          test -n "$ARTIFACT_ID"
+          for delay in 2 3 5 10 20; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+                --jq '.artifacts[] | select(.expired == false and .size_in_bytes > 0) | .id' | grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+          done
+          echo "::error::The uploaded Pages artifact is unavailable"
+          exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
