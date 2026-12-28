@@ -20,20 +20,25 @@ E = html.escape
 REPO = "https://github.com/mikewirth/diskscan-bench"
 BASE_URL = "https://mikewirth.github.io/diskscan-bench"
 
+def latest_runs(runs, key):
+    """Prefer a full benchmark to smoke, then the most recent UTC timestamp."""
+    latest = {}
+    for run in sorted(runs, key=lambda r: (r["profile"] == "full", r["generated_utc"], r["_path"])):
+        latest[key(run)] = run
+    return latest
+
+
 def load():
     runs = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "results", "*", "*", "results.json"))):
+    folder = os.path.join(ROOT, "results", "*", "*")
+    for f in sorted(glob.glob(os.path.join(folder, "results.json")) +
+                    glob.glob(os.path.join(folder, "*", "results.json"))):
         with open(f) as stream:
             r = json.load(stream)
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         r["_path"] = rel; r["_date"] = rel.split("/")[1]; r["_label"] = rel.split("/")[2]
         runs.append(r)
-    latest = {}
-    for r in runs:  # latest full run per runner label, else latest smoke
-        k = r["_label"]; cur = latest.get(k)
-        rank = lambda x: (x["profile"] == "full", x["_date"], x["generated_utc"])
-        if cur is None or rank(r) > rank(cur): latest[k] = r
-    return runs, latest
+    return runs, latest_runs(runs, lambda r: r["_label"])
 
 # ---------------- formatting ----------------
 PRECISION = {t["id"]: t.get("precision") for t in TOOLS}
@@ -147,11 +152,8 @@ def infer_tag(reason):
         if any(k in s for k in keys): return tag
     return "Planned"
 
-def build_catalog(latest):
+def build_catalog(by_plat):
     """-> list of programs, each with .status[plat] = dict(state=bench|planned|not, tag, reason, ...)."""
-    by_plat = {}
-    for label, r in sorted(latest.items()):
-        by_plat.setdefault(r["runner"]["platform"], r)
     entries = [dict(e, tools=[], status={}) for e in CATALOG]
     byid = {e["id"]: e for e in entries}
     byname = {}
@@ -532,12 +534,11 @@ def ratio_cls(x): return "ok" if x >= 1 else "mut"
 class Site:
     def __init__(self):
         self.runs, self.latest = load()
-        self.by_plat = {}
-        for label, r in sorted(self.latest.items()):
-            self.by_plat.setdefault(r["runner"]["platform"], (label, r))
+        selected = latest_runs(self.runs, lambda r: r["runner"]["platform"])
+        self.by_plat = {p: (r["_label"], r) for p, r in sorted(selected.items(), key=lambda item: item[1]["_label"])}
         self.order = [p for p in PLATS if p in self.by_plat]
         self.default_os = "linux" if "linux" in self.order else (self.order[0] if self.order else "linux")
-        self.catalog = build_catalog(self.latest)
+        self.catalog = build_catalog(selected)
         self.cat_by_tool = {t["id"]: e for e in self.catalog for t in e["tools"]}
         # official (both modes) ranking per platform/track, used everywhere a rank is quoted
         self.rank = {}
@@ -563,7 +564,7 @@ class Site:
     def os_radios(self, counts=None):
         o = []
         for p in self.order:
-            label = self.by_plat[p][0]
+            label = " ".join(sorted(k for k, r in self.latest.items() if r["runner"]["platform"] == p))
             o.append(f'<input class="vh" type="radio" name="os" id="os-{p}" value="{p}" data-alias="{E(label)}"'
                      f'{" checked" if p == self.default_os else ""}>')
         return "".join(o)
@@ -905,7 +906,7 @@ class Site:
         h.append('<section class="section" id="runs"><h2>All runs</h2><p class="sub">Every published result file, newest first (CC-BY-4.0).</p><div class="tscroll"><table class="dt"><thead><tr>'
                  '<th>Date</th><th class="l">Runner</th><th class="l">Profile</th><th class="l">File</th></tr></thead><tbody>' +
                  "".join(f'<tr><td>{E(r["_date"])}</td><td class="l">{E(r["_label"])}</td><td class="l">{E(r["profile"])}</td><td class="l"><a href="{E(r["_path"])}">results.json</a></td></tr>'
-                         for r in sorted(self.runs, key=lambda r: (r["_date"], r["_label"]), reverse=True)) + '</tbody></table></div></section>')
+                         for r in sorted(self.runs, key=lambda r: r["generated_utc"], reverse=True)) + '</tbody></table></div></section>')
         self.write("details.html", page("Data & runs · diskscan-bench", "".join(h), active="details.html"))
 
     def resources(self):
@@ -917,7 +918,7 @@ class Site:
              'before cleanup. The input files and cumulative I/O are excluded.</p></details>'
              '<p class="foot" style="margin-bottom:16px">Sampled peaks can miss short spikes. 0 B means no allocation observed in scope. '
              'A dash means unavailable. <a href="methodology.html#resource-measurements">Measurement limits →</a></p>', disclosure()]
-        runs = [(r, r["_path"]) for r in self.latest.values()
+        runs = [(r, r["_path"]) for _, r in self.by_plat.values()
                 if any("resources" in x for x in r["results"])]
         # Keep standalone observations off the timing leaderboard, even when
         # their runner name and date match a timed run.
@@ -983,14 +984,19 @@ class Site:
     def badges(self):
         os.makedirs(os.path.join(OUT, "badges"), exist_ok=True)
         made = []
-        for p in self.order:
-            label, r = self.by_plat[p]
+        # Existing embeds use runner-specific URLs. Keep generating them,
+        # but advertise and select default badges only for the current runner.
+        labels = sorted(self.latest, key=lambda k: self.order.index(self.latest[k]["runner"]["platform"]))
+        for label in labels:
+            r = self.latest[label]
+            p = r["runner"]["platform"]
             sc, base, bad = scores(r, "cli")
             for i, d in enumerate(sc, 1):
                 fn = f'{d["tool"]}-{label}.svg'
                 txt = f'#{i} {PLAT_NAME[p]} · {d["score"]:.2f}× du'
                 open(os.path.join(OUT, "badges", fn), "w").write(badge("diskscan-bench", txt, "#d99a00" if i == 1 else "#4f46e5"))
-                made.append((r["tools"][d["tool"]]["name"], d["tool"], label, p, fn, i))
+                if label == self.by_plat[p][0]:
+                    made.append((r["tools"][d["tool"]]["name"], d["tool"], label, p, fn, i))
         best = {}
         for name, tid, label, p, fn, i in made:
             if tid not in best or (p == "linux"): best[tid] = fn
@@ -1018,7 +1024,7 @@ def main():
     s.write("results/index.html", page("Raw results · diskscan-bench", '<section class="page-h"><h1>Raw results</h1><p class="lede">CC-BY-4.0. One JSON file per runner and run.</p></section>'
             '<div class="tscroll"><table class="dt"><tbody>' + "".join(f"<tr><td><a href='../{E(r['_path'])}'>{E(r['_path'])}</a></td><td class='l'>{E(r['profile'])}</td></tr>" for r in s.runs) +
             "</tbody></table></div>", root="../"))
-    json.dump({k: v["_path"] for k, v in s.latest.items()}, open(os.path.join(OUT, "latest.json"), "w"), indent=1)
+    json.dump({k: v["_path"] for k, v in sorted(s.latest.items())}, open(os.path.join(OUT, "latest.json"), "w"), indent=1)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print("site built:", OUT, len(s.runs), "runs,", len(s.catalog), "catalogued programs")
 

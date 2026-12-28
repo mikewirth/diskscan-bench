@@ -110,7 +110,7 @@ p.unlink()
 
     def test_historical_rss_never_used_for_tree(self):
         site = build.Site.__new__(build.Site)
-        site.latest = {"test": {"results": [{"peak_rss_bytes": 1000}]}}
+        site.by_plat = {"macos": ("test", {"results": [{"peak_rss_bytes": 1000}]})}
         with patch.object(build.glob, "glob", return_value=[]), patch.object(site, "write") as write:
             site.resources()
         self.assertIn("No process-tree", write.call_args.args[1])

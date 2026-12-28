@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-latest, label: gh-ubuntu-latest-x64}
-          - {os: macos-14, label: gh-macos-14-arm64}
+          - {os: macos-26, label: gh-macos-26-arm64}
           - {os: windows-latest, label: gh-windows-latest-x64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 300
@@ -54,9 +54,9 @@ jobs:
       - name: Install pinned tools
         run: python bench/install.py
       - name: Run benchmark
-        run: python bench/run.py --profile "$PROFILE" --out "results/$(date -u +%F)/$DSB_RUNNER_LABEL"
+        run: python bench/run.py --profile "$PROFILE" --out benchmark-output
       - uses: actions/upload-artifact@v4
-        with: {name: "results-${{ matrix.label }}", path: "results/*/${{ matrix.label }}/"}
+        with: {name: "results-${{ matrix.label }}", path: benchmark-output/results.json, if-no-files-found: error}
   publish:
     needs: bench
     if: always()
@@ -68,7 +68,7 @@ jobs:
         with: {pattern: "results-*", path: _artifacts}
       - name: Merge and commit results
         run: |
-          for d in _artifacts/*/; do lbl=$(basename "$d"); lbl=${lbl#results-}; for f in $(find "$d" -path "*/$lbl/results.json"); do day=$(basename $(dirname $(dirname "$f"))); mkdir -p results/$day/$lbl; cp "$f" results/$day/$lbl/; done; done
+          python3 bench/archive_results.py
           git config user.name "diskscan-bench bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results && (git diff --cached --quiet || git commit -m "results: $(date -u +%F) ($PROFILE) run ${{ github.run_id }}")
           git pull --rebase -q && git push

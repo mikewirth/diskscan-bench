@@ -8,7 +8,7 @@ jobs:
   smoke:
     strategy:
       fail-fast: false
-      matrix: {os: [ubuntu-latest, macos-14, windows-latest]}
+      matrix: {os: [ubuntu-latest, macos-26, windows-latest]}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults: {run: {shell: bash}}
@@ -46,6 +46,8 @@ jobs:
           miss=[k for k,v in r["tools"].items() if v["status"]=="missing"]
           print("errors:",bad,"missing:",miss)
           assert not bad and not miss
+          samples = [x.get("resources", {}) for x in r["results"]]
+          assert all(samples) and any("peak_tree_rss_bytes" in x for x in samples), "resource pass missing"
           PY
       - uses: actions/upload-artifact@v4
         if: always()

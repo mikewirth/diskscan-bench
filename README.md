@@ -4,7 +4,7 @@ A neutral, reproducible benchmark of **disk-usage scanners**: `du`, diskus, dust
 Sysinternals du, and GUI analyzers (WinDirStat, SpaceSniffer, QDirStat, K4DirStat; ranked separately). It covers **macOS, Linux and Windows**, measures
 **cold and warm cache separately**, and has a **correctness table** that compares each tool's total with a reference walker.
 
-**Results:** https://mikewirth.github.io/diskscan-bench/ · **Methodology:** https://mikewirth.github.io/diskscan-bench/methodology.html · raw JSON in [`results/`](results/)
+**Results:** https://mikewirth.github.io/diskscan-bench/ · [Memory and disk space](https://mikewirth.github.io/diskscan-bench/resources.html) · **Methodology:** https://mikewirth.github.io/diskscan-bench/methodology.html · raw JSON in [`results/`](results/)
 
 > **Disclosure.** This project is maintained by Michael Wirth, the maker of [NullDisk](https://nulldisk.app), a macOS
 > disk analyzer that is also benchmarked here (via its public CLI). To keep this fair, everything is public: the harness, every flag,
@@ -45,6 +45,7 @@ python3 -m unittest discover -s tests -v
 | `bench/gen.py` | deterministic dataset generator (seed 42) |
 | `bench/refwalk.py` | reference walker and dataset manifest |
 | `bench/run.py` | runner: hyperfine warm/cold, peak RSS, correctness, runner specs, JSON output |
+| `bench/archive_results.py` | store current workflow artifacts without overwriting earlier runs |
 | `bench/resources.py` | process-tree and isolated workspace sampler |
 | `bench/gui/` | GUI-track harnesses: launch an app, wait for its completion signal (UI automation), read its total |
 | `results/<date>/<runner>/results.json` | versioned results (CC-BY-4.0) |

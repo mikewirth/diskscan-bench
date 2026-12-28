@@ -159,11 +159,15 @@ tools are unaffected. Timing it would measure the runner's disk-image layer rath
 budget, so they are listed as planned until they can run on a dedicated machine.
 
 ## Hardware and noise
-Leaderboard runs use **GitHub-hosted runners** (`ubuntu-latest` x86-64, `macos-14` Apple Silicon, `windows-latest`).
+Leaderboard runs use **GitHub-hosted runners** (`ubuntu-latest` x86-64, `macos-26` Apple Silicon, `windows-latest`).
 These are shared VMs with network-backed or virtualised storage, so the numbers are **indicative**. Use them for
 relative comparisons within one run. Every result file records the runner image, CPU model, vCPU count, RAM and filesystem.
 Dedicated machines can be added as extra matrix entries: a self-hosted runner with label `DSB_RUNNER_LABEL`, using the same scripts.
-Results land in `results/<date>/<runner-label>/results.json`.
+The site selects the newest full run for each operating system across runner labels.
+It falls back to smoke only where there is no full run. Earlier Mac results keep their original
+`gh-macos-14-arm64` label. The current standard Apple Silicon runner uses `gh-macos-26-arm64`.
+Results land in `results/<date>/<runner-label>/results.json`. Additional runs on the same UTC day
+get a `<run-id>-<attempt>/` subdirectory so earlier links and measurements remain intact.
 
 ## NullDisk
 The timed leaderboard includes the maintainer's engine through its public CLI download (manifest
