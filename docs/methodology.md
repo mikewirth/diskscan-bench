@@ -69,7 +69,9 @@ The [reference walker](https://github.com/mikewirth/diskscan-bench/blob/main/ben
 | macOS and Linux | Allocated bytes (`st_blocks × 512`), including the root and directories. Each inode counts once. |
 | Windows | Logical bytes with hard links counted once. |
 
-Windows tool pages also show allocated bytes when available. After all timing and resource measurements for a dataset, a separate walk sums the NTFS allocation of regular files, counts each file once by volume and file ID, and skips reparse points. Small files may use no separate data blocks. Sparse files can occupy much less space than their logical length, while cluster rounding can make other files occupy more. The additional column does not affect verdicts or speed scores.
+Windows tool pages also show allocated bytes when available. After all timing and resource measurements for a dataset, a separate walk sums the NTFS allocation of regular files, counts each file once by volume and file ID, and skips reparse points. Small files may use no separate data blocks. Sparse files can occupy much less space than their logical length, while cluster rounding can make other files occupy more.
+
+**Files + dirs** adds the directory sizes from the independent reference walk to allocated file bytes. We subtract `logical_dedup` from `logical_with_dirs_dedup` to isolate the size Windows reports for directories, including the scan root. This gives a comparison for scanners that include directory metadata. Neither column changes the logical-size verdict or the speed score.
 
 The raw data also reports totals with and without directory sizes and hard-link deduplication. A result passes within **0.1%** of the reference, or **6%** for rounded, human-readable output. A zero reference or missing tool total yields an unknown check. The results link to the closest accounting convention when possible.
 

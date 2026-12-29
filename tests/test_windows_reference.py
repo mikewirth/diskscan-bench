@@ -32,6 +32,19 @@ class WindowsReferenceTests(unittest.TestCase):
         self.assertEqual(zero["windows_allocated_files"], 0)
         self.assertNotIn("windows_allocated_files", denied)
 
+    def test_directory_size_is_added_only_once(self):
+        ref = dict(windows_allocated_files=4096, logical=57, logical_dedup=19,
+                   logical_with_dirs=1081, logical_with_dirs_dedup=1043)
+        self.assertEqual(build.windows_files_and_dirs(ref), 5120)
+        ref["windows_allocated_files"] = 0
+        self.assertEqual(build.windows_files_and_dirs(ref), 1024)
+        ref["logical_with_dirs_dedup"] = 19
+        self.assertEqual(build.windows_files_and_dirs(ref), 0)
+        ref.pop("logical_with_dirs_dedup")
+        self.assertIsNone(build.windows_files_and_dirs(ref))
+        ref["logical_with_dirs_dedup"] = 0
+        self.assertIsNone(build.windows_files_and_dirs(ref))
+
     def test_old_runs_still_render_and_scores_do_not_change(self):
         site = build.Site()
         run_data = site.by_plat["windows"][1]
@@ -45,6 +58,7 @@ class WindowsReferenceTests(unittest.TestCase):
             for d in run_data["datasets"].values():
                 d["windows_allocated_files"] = 0
             site.tool_pages()
-            self.assertTrue(any("Diff vs logical" in call.args[1] and "<td>0 B</td>" in call.args[1]
+            self.assertTrue(any("Diff vs logical" in call.args[1] and "Files + dirs" in call.args[1]
+                                and '<td title="0 bytes">0 B</td>' in call.args[1]
                                 for call in write.call_args_list))
             self.assertEqual(build.scores(run_data, "cli"), scores)

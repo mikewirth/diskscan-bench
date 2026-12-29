@@ -57,6 +57,16 @@ def fmt_t(s):
     if s is None: return "–"
     return f"{s*1000:.1f} ms" if s < 1 else f"{s:.2f} s"
 
+def windows_files_and_dirs(dataset):
+    """Explain scans that include directories without changing the accuracy baseline."""
+    files = dataset.get("windows_allocated_files")
+    logical = dataset.get("logical_dedup")
+    tree = dataset.get("logical_with_dirs_dedup")
+    if files is None or logical is None or tree is None or tree < logical:
+        return None
+    return files + (tree - logical)
+
+
 def fmt_b(b):
     if b is None: return "–"
     for u in ("B", "KiB", "MiB", "GiB", "TiB"):
@@ -829,7 +839,7 @@ class Site:
                     h.append(f'<tr><td><span class="mono">{E(ds)}</span>{held}</td>{"".join(map(tcell, ms))}{"".join(map(rcell, ms))}<td>{fmt_b(x.get("peak_rss_bytes"))}</td></tr>')
                 h.append('</tbody></table></div>' + ("" if "cold" in ms else f'<p class="foot">Cold cache isn\'t measured on {PLAT_NAME[p]} yet.</p>'))
                 allocation = any(d.get("windows_allocated_files") is not None for d in r["datasets"].values())
-                reference = "<th>Logical</th><th>Allocated</th>" if allocation else "<th>Reference</th>"
+                reference = "<th>Logical</th><th>Allocated files</th><th>Files + dirs</th>" if allocation else "<th>Reference</th>"
                 diff_label = "Diff vs logical" if allocation else "Diff"
                 h.append(f'<h3 id="{p}-correctness">Correctness</h3><div class="tscroll"><table class="dt"><thead><tr><th>Dataset</th><th>Reported</th>{reference}'
                          f'<th>{diff_label}</th><th class="l">Verdict</th></tr></thead><tbody>')
@@ -843,12 +853,16 @@ class Site:
                     dp = c.get("diff_pct")
                     dataset = r["datasets"][x["dataset"]]
                     primary = dataset.get("logical_dedup") if allocation else c.get("reference_value")
-                    extra = f'<td>{fmt_b(dataset.get("windows_allocated_files"))}</td>' if allocation else ""
+                    extra = ""
+                    if allocation:
+                        for value in (dataset.get("windows_allocated_files"), windows_files_and_dirs(dataset)):
+                            title = f' title="{value:,} bytes"' if value is not None else ""
+                            extra += f'<td{title}>{fmt_b(value)}</td>'
                     h.append(f'<tr><td><span class="mono">{E(x["dataset"])}</span></td><td>{fmt_b(x.get("reported_bytes"))}</td><td>{fmt_b(primary)}</td>{extra}'
                              f'<td>{"–" if dp is None else f"{dp:+.2f}%"}</td><td class="l">{v}</td></tr>')
                 h.append('</tbody></table></div>')
                 if allocation:
-                    h.append('<p class="foot">Windows verdicts compare logical file lengths. Allocated space counts storage used by file data, with each hard-linked file counted once. Sparse files and cluster rounding can make the two values differ.</p>')
+                    h.append('<p class="foot">Windows verdicts compare logical file lengths. <b>Allocated files</b> counts storage used by file data, with hard links counted once. <b>Files + dirs</b> adds the directory sizes reported by Windows. Both columns are for comparison only.</p>')
                 ref = "logical_dedup" if p == "windows" else "alloc_du"
                 h.append(f'<p class="foot">Reference = <span class="mono">{ref}</span> ({E(SEMANTICS[ref])}). Within 0.1% counts as a match '
                          '(6% for tools that only print human-readable sizes). <a href="../methodology.html#correctness">Rules</a></p></section>')
@@ -941,7 +955,7 @@ class Site:
                     rows = [x for x in trs if x["dataset"] == ds]
                     if not rows: continue
                     allocated = d.get("windows_allocated_files")
-                    storage = f' · {fmt_b(allocated)} allocated' if allocated is not None else ""
+                    storage = f' · {fmt_b(allocated)} allocated files' if allocated is not None else ""
                     h.append(f'<div class="dshead"><h4 class="mono">{E(ds)}</h4><span>{d["files"]:,} files · {d["dirs"]:,} dirs · {fmt_b(d.get("logical_dedup"))} logical{storage}'
                              f'{" · held out of scoring" if ds in bad else ""}</span></div><div class="charts">')
                     for mode in ("cold", "warm"):
