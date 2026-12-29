@@ -828,8 +828,11 @@ class Site:
                     held = f' <span class="tag" title="held out of scoring">not scored</span>' if ds in bad else ""
                     h.append(f'<tr><td><span class="mono">{E(ds)}</span>{held}</td>{"".join(map(tcell, ms))}{"".join(map(rcell, ms))}<td>{fmt_b(x.get("peak_rss_bytes"))}</td></tr>')
                 h.append('</tbody></table></div>' + ("" if "cold" in ms else f'<p class="foot">Cold cache isn\'t measured on {PLAT_NAME[p]} yet.</p>'))
-                h.append(f'<h3 id="{p}-correctness">Correctness</h3><div class="tscroll"><table class="dt"><thead><tr><th>Dataset</th><th>Reported</th><th>Reference</th>'
-                         '<th>Diff</th><th class="l">Verdict</th></tr></thead><tbody>')
+                allocation = any(d.get("windows_allocated_files") is not None for d in r["datasets"].values())
+                reference = "<th>Logical</th><th>Allocated</th>" if allocation else "<th>Reference</th>"
+                diff_label = "Diff vs logical" if allocation else "Diff"
+                h.append(f'<h3 id="{p}-correctness">Correctness</h3><div class="tscroll"><table class="dt"><thead><tr><th>Dataset</th><th>Reported</th>{reference}'
+                         f'<th>{diff_label}</th><th class="l">Verdict</th></tr></thead><tbody>')
                 for x in rows:
                     c = x.get("correctness") or {}
                     if c.get("status") == "agrees": v = f'<span class="ok">✓ matches</span>'
@@ -838,9 +841,14 @@ class Site:
                         if x["dataset"] in bad: v += ' <span class="mut">· dataset held out of scoring</span>'
                     else: v = f'<span class="mut">{E(c.get("note", c.get("status", "–")))}</span>'
                     dp = c.get("diff_pct")
-                    h.append(f'<tr><td><span class="mono">{E(x["dataset"])}</span></td><td>{fmt_b(x.get("reported_bytes"))}</td><td>{fmt_b(c.get("reference_value"))}</td>'
+                    dataset = r["datasets"][x["dataset"]]
+                    primary = dataset.get("logical_dedup") if allocation else c.get("reference_value")
+                    extra = f'<td>{fmt_b(dataset.get("windows_allocated_files"))}</td>' if allocation else ""
+                    h.append(f'<tr><td><span class="mono">{E(x["dataset"])}</span></td><td>{fmt_b(x.get("reported_bytes"))}</td><td>{fmt_b(primary)}</td>{extra}'
                              f'<td>{"–" if dp is None else f"{dp:+.2f}%"}</td><td class="l">{v}</td></tr>')
                 h.append('</tbody></table></div>')
+                if allocation:
+                    h.append('<p class="foot">Windows verdicts compare logical file lengths. Allocated space counts storage used by file data, with each hard-linked file counted once. Sparse files and cluster rounding can make the two values differ.</p>')
                 ref = "logical_dedup" if p == "windows" else "alloc_du"
                 h.append(f'<p class="foot">Reference = <span class="mono">{ref}</span> ({E(SEMANTICS[ref])}). Within 0.1% counts as a match '
                          '(6% for tools that only print human-readable sizes). <a href="../methodology.html#correctness">Rules</a></p></section>')
@@ -932,7 +940,9 @@ class Site:
                 for ds, d in r["datasets"].items():
                     rows = [x for x in trs if x["dataset"] == ds]
                     if not rows: continue
-                    h.append(f'<div class="dshead"><h4 class="mono">{E(ds)}</h4><span>{d["files"]:,} files · {d["dirs"]:,} dirs · {fmt_b(d.get("logical_dedup"))} logical'
+                    allocated = d.get("windows_allocated_files")
+                    storage = f' · {fmt_b(allocated)} allocated' if allocated is not None else ""
+                    h.append(f'<div class="dshead"><h4 class="mono">{E(ds)}</h4><span>{d["files"]:,} files · {d["dirs"]:,} dirs · {fmt_b(d.get("logical_dedup"))} logical{storage}'
                              f'{" · held out of scoring" if ds in bad else ""}</span></div><div class="charts">')
                     for mode in ("cold", "warm"):
                         if not r["cache_modes"].get(mode): continue

@@ -130,6 +130,17 @@ def find_bytes(j):
     return "parse error: no total field"
 
 # ---------------- correctness ----------------
+def record_windows_allocation(path, ref):
+    """Second size reference, separate from the logical-size correctness test."""
+    if PLAT != "windows" or resources.windows_allocation is None:
+        return
+    try:
+        ref["windows_allocated_files"] = resources.allocated(path)
+    except OSError as exc:
+        # Keep the original timings if any file cannot be inspected.
+        print("Windows file allocation unavailable:", type(exc).__name__, flush=True)
+
+
 def judge(t, val, ref):
     if not isinstance(val, int):
         return dict(status="unknown", note=str(val) if val else "tool does not print a total")
@@ -395,6 +406,8 @@ def main():
                 stats = resource_pass(by_id[entry["tool"]], path, ref)
                 entry["resources"] = stats
                 print("-- resources", entry["tool"], json.dumps(stats), flush=True)
+        # No additional filesystem walk before timed or resource measurements.
+        record_windows_allocation(path, ref)
     filename = "resources.json" if a.resources_only else "results.json"
     with open(os.path.join(out, filename), "w") as f:
         json.dump(res, f, indent=1)

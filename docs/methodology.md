@@ -23,7 +23,7 @@ For each dataset and cache mode, we divide the baseline median time by the toolâ
 
 Michael Wirth maintains this benchmark and makes [NullDisk](https://nulldisk.app), a free macOS disk analyzer whose CLI is one of the benchmarked tools. Anyone can inspect the [test scripts](https://github.com/mikewirth/diskscan-bench/tree/main/bench), check the [raw results](details.html) or [propose flag changes](https://github.com/mikewirth/diskscan-bench/blob/main/CONTRIBUTING.md).
 
-**Timed CLI scan.** On macOS and Linux, the runner installs the [public CLI](https://nulldisk.app/cli) from its [release manifest](https://assets.nulldisk.app/releases/cli/latest.json) and verifies the archive checksum. To run the same scan, replace `./folder` with the directory to measure.
+**Timed CLI scan.** On macOS, Linux and Windows x64, the runner installs the [public CLI](https://nulldisk.app/cli) from its [release manifest](https://assets.nulldisk.app/releases/cli/latest.json) and verifies the archive checksum. To run the same scan, replace `./folder` with the directory to measure.
 
 ```sh
 nulldisk scan ./folder --json --depth 0
@@ -68,6 +68,8 @@ The [reference walker](https://github.com/mikewirth/diskscan-bench/blob/main/ben
 |---|---|
 | macOS and Linux | Allocated bytes (`st_blocks Ã— 512`), including the root and directories. Each inode counts once. |
 | Windows | Logical bytes with hard links counted once. |
+
+Windows tool pages also show allocated bytes when available. After all timing and resource measurements for a dataset, a separate walk sums the NTFS allocation of regular files, counts each file once by volume and file ID, and skips reparse points. Small files may use no separate data blocks. Sparse files can occupy much less space than their logical length, while cluster rounding can make other files occupy more. The additional column does not affect verdicts or speed scores.
 
 The raw data also reports totals with and without directory sizes and hard-link deduplication. A result passes within **0.1%** of the reference, or **6%** for rounded, human-readable output. A zero reference or missing tool total yields an unknown check. The results link to the closest accounting convention when possible.
 
