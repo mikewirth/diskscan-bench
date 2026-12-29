@@ -39,7 +39,7 @@ CATALOG = [
     dict(id="dumac", name="dumac", url="https://github.com/healeycodes/dumac", platforms=["macos"], kind="cli",
          license="No licence file", blurb="macOS-only du using getattrlistbulk for bulk metadata reads."),
     dict(id="nulldisk", name="NullDisk CLI", url="https://nulldisk.app", platforms=["macos", "linux"], kind="cli",
-         license="Proprietary", blurb="CLI engine of NullDisk, the commercial macOS disk analyzer made by this benchmark's maintainer (see disclosure)."),
+         license="Proprietary", blurb="CLI engine of NullDisk, the free macOS disk analyzer made by this benchmark's maintainer (see disclosure)."),
     # ---------------- GUI apps ----------------
     dict(id="windirstat", name="WinDirStat", url="https://windirstat.net", platforms=["windows"], kind="gui",
          license="GPL-3.0", blurb="The classic Windows treemap analyzer, revived as 2.x; `/SaveTo` scans, writes CSV and exits."),

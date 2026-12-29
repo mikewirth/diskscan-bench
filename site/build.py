@@ -378,25 +378,58 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px}
 .chart .b{fill:var(--bar0)}.chart .b.f{fill:var(--warn)}.chart .b.g{fill:var(--gui)}.chart .sd{stroke:var(--fg);stroke-width:1.2;opacity:.55}
 .dshead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 8px}.dshead h4{font-size:16px}.dshead span{color:var(--mut);font-size:13.5px}
 details.more{margin:10px 0}details.more>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}
-/* prose (methodology) */
-.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
-.toc{position:sticky;top:84px;font-size:14px}.toc ul{list-style:none;padding:0;margin:0}.toc li{margin:2px 0}.toc ul ul{padding-left:12px}
-.toc a{color:var(--mut);display:block;padding:3px 8px;border-radius:6px}.toc a:hover{color:var(--fg);background:var(--surface2);text-decoration:none}
-.toc .tl{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:0 0 6px 8px}
-.prose{padding:8px 34px 30px;max-width:none}.prose h1{display:none}
-.prose h2{font-size:23px;margin:34px 0 10px;padding-top:6px}.prose h3{font-size:18px;margin:24px 0 8px}
-.prose p,.prose li{color:color-mix(in srgb,var(--fg) 86%,var(--bg))}.prose li{margin:4px 0}
-.prose table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;display:block;overflow-x:auto}
-.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.prose th{background:var(--surface2);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+/* Methodology */
+.method-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:38px 0 24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.method-head h1{font-size:clamp(32px,4vw,44px);letter-spacing:-.04em}
+.method-head a{font-size:14px;font-weight:600}
+.doc{display:grid;grid-template-columns:226px minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:start}
+.method-menu{position:sticky;top:88px;font-size:14px;max-height:calc(100vh - 106px);overflow:auto}
+.method-menu .tl,.mobile-menu summary{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:0 0 12px}
+.toc ul{list-style:none;padding:0;margin:0}.toc ul ul{padding-left:14px;font-size:.95em}
+.toc a{color:var(--mut);display:block;padding:7px 12px;line-height:1.45;border-radius:6px}
+.toc a:hover{color:var(--fg);background:var(--surface2);text-decoration:none}
+.toc a[aria-current=location]{color:var(--acc-ink);background:var(--acc-soft);font-weight:650}
+.mobile-menu{display:none}
+.prose{min-width:0;max-width:76ch;line-height:1.7;overflow-wrap:anywhere;padding-bottom:24px}
+.prose h1{display:none}
+.prose h2{font-size:clamp(22px,2.4vw,26px);margin:44px 0 14px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.prose h2:first-of-type{margin-top:0;border-top:0;padding-top:0}
+.prose h3{font-size:20px;margin:26px 0 8px;scroll-margin-top:12px}
+.prose p,.prose li{color:color-mix(in srgb,var(--fg) 86%,var(--bg))}
+.prose p{margin:0 0 16px}.prose li{margin:7px 0}.prose ul{padding-left:1.3em}
+.prose strong{color:var(--fg);font-weight:660}
+.prose a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.prose a:hover{text-decoration-color:currentColor}
+.prose pre{padding:14px 18px;font-size:14px;background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere}
+.prose pre code{font-size:inherit}
+.prose p code{display:inline-block;max-width:100%;line-height:1.45}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55;margin:20px 0 24px;overflow-wrap:normal}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--surface2);color:var(--mut);font-weight:650;font-size:13px}
+.prose td:first-child{width:24%;font-weight:600}
+.prose table code{border:none;background:none;padding:0;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .doc{grid-template-columns:minmax(0,1fr);gap:0;max-width:76ch;margin:auto}
+ .method-head{padding:24px 0 16px;margin-bottom:16px}
+ .method-menu{display:none}.mobile-menu{display:block;margin-bottom:24px;border-bottom:1px solid var(--line)}
+ .mobile-menu summary{padding:4px 0;cursor:pointer;color:var(--acc-ink)}
+ .mobile-menu .toc{padding-bottom:12px}.mobile-menu a{min-height:40px}
+}
+@media (max-width:640px){
+ .prose :is(h2,h3){scroll-margin-top:40px}
+ .prose td,.prose th{padding:9px 5px;overflow-wrap:anywhere}
+ .prose table{font-size:13.5px}.prose pre{font-size:13px;padding:12px}
+ .prose td:first-child{width:27%}
+}
 /* badges */
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .bcard{padding:16px}.bcard h3{font-size:16px;margin-bottom:10px;display:flex;gap:8px;align-items:center}.bcard img{display:block;margin:6px 0 10px;max-width:100%}
 .bcard pre{font-size:12px;white-space:pre-wrap;word-break:break-all;margin:0}
 footer.ft{border-top:1px solid var(--line);margin-top:64px;padding:26px 0 44px;color:var(--mut);font-size:13.5px}
 footer.ft .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}footer.ft a{color:var(--mut);text-decoration:underline}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:26px}.winners{grid-template-columns:repeat(3,1fr)}.wl{grid-column:1/-1}.grid3,.links{grid-template-columns:1fr 1fr}.doc{grid-template-columns:1fr}.toc{display:none}.charts{grid-template-columns:1fr}.lb td.sc{width:auto}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:26px}.winners{grid-template-columns:repeat(3,1fr)}.wl{grid-column:1/-1}.grid3,.links{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.lb td.sc{width:auto}}
 @media (max-width:640px){
- .wrap{padding:0 16px}.top .wrap{height:auto;flex-wrap:wrap;gap:4px 10px;padding-top:10px;padding-bottom:6px}.nav{order:3;flex-basis:100%;margin:0 -8px}.themebtn{margin-left:auto}
+ .wrap{padding:0 16px}.top .wrap{height:auto;flex-wrap:wrap;gap:4px 10px;padding-top:10px;padding-bottom:6px}.nav{order:3;flex-basis:100%;margin:0 -8px;mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent)}.nav a{font-size:14px;padding:7px 9px}.themebtn{margin-left:auto}
  .dt.usage th,.dt.usage td{white-space:normal;padding:7px;font-size:12px}
  .dt.usage th{font-size:10px;letter-spacing:.03em}
  .dt.usage td:not(:first-child){white-space:nowrap}
@@ -407,7 +440,7 @@ footer.ft .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-b
  .panel-in{padding:4px 12px 16px}.ctl{padding:12px}.ctl-g{width:100%}.seg-l{display:none}.seg{width:100%}.seg label{flex:1;justify-content:center;padding:7px 8px}
  .hide-sm{display:none}.lb th,.lb td{padding:11px 6px}.lb td.r{width:40px}.rk{width:28px;height:28px;font-size:14px}
  .scw{gap:8px}.sv{font-size:18px;min-width:60px}.tsub{display:none}.bar{height:8px}
- .lb .tcell{min-width:0}.tn{font-size:15px}.champ p{font-size:16px}.prose{padding:4px 18px 22px}.ossec{padding:16px}.cgrid{grid-template-columns:1fr}
+ .lb .tcell{min-width:0}.tn{font-size:15px}.champ p{font-size:16px}.ossec{padding:16px}.cgrid{grid-template-columns:1fr}
  .stats li{padding:7px 11px;font-size:13px}.stats b{font-size:15px}
 }
 @media (min-width:641px){.show-sm{display:none}}
@@ -431,6 +464,29 @@ JS = """(function(){var d=document,h=d.documentElement,ls;try{ls=window.localSto
 function get(k){try{return ls&&ls.getItem(k)}catch(e){}}function set(k,v){try{ls&&ls.setItem(k,v)}catch(e){}}
 var b=d.getElementById('theme');if(b){b.hidden=false;b.addEventListener('click',function(){var dark=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 h.dataset.theme=dark?'light':'dark';set('dsb-theme',h.dataset.theme);});}
+var nav=d.querySelector('.nav'),active=nav&&nav.querySelector('[aria-current=page]');
+if(active&&nav.scrollWidth>nav.clientWidth){
+ var first=active.previousElementSibling||active;
+ nav.scrollLeft=first.getBoundingClientRect().left-nav.getBoundingClientRect().left;
+}
+var menu=d.querySelector('.method-menu');
+if(menu){
+ var links=Array.from(menu.querySelectorAll('a[href^="#"]'));
+ var sections=links.map(function(link){return d.getElementById(link.hash.slice(1));});
+ var current=-1,waiting=false;
+ function highlight(){
+  waiting=false;var i=0;
+  sections.forEach(function(el,k){if(el&&el.getBoundingClientRect().top<=140)i=k;});
+  if(innerHeight+scrollY>=h.scrollHeight-2)i=links.length-1;
+  if(current===i)return;
+  if(links[current])links[current].removeAttribute('aria-current');
+  current=i;if(links[i])links[i].setAttribute('aria-current','location');
+ }
+ function refresh(){if(!waiting){waiting=true;requestAnimationFrame(highlight);}}
+ window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh);highlight();
+ var mobile=d.querySelector('.mobile-menu');
+ mobile.addEventListener('click',function(e){if(e.target.closest('a'))mobile.open=false;});
+}
 function group(name,key,useHash,scroll){var ins=[].slice.call(d.querySelectorAll('input[name='+name+']'));if(!ins.length)return;
 var hv=useHash?decodeURIComponent(location.hash.slice(1)):'',pick=null,sv=get(key);
 ins.forEach(function(i){if(hv&&(i.value===hv||(' '+(i.dataset.alias||'')+' ').indexOf(' '+hv+' ')>=0))pick=i;});
@@ -479,7 +535,7 @@ def page(title, body, root="", active="", desc="Open, reproducible benchmark of 
 
 def disclosure(root=""):
     return (f'<p class="callout disc">{ICON_INFO}<span><b>Disclosure:</b> diskscan-bench is maintained by Michael Wirth, who also makes '
-            '<a href="https://nulldisk.app">NullDisk</a>, a commercial macOS disk analyzer whose CLI is one of the benchmarked tools. '
+            '<a href="https://nulldisk.app">NullDisk</a>, a free macOS disk analyzer whose CLI is one of the benchmarked tools. '
             'Everything (harness, flags, datasets, raw data) is public, and tool authors can tune their own flags via pull request.</span></p>')
 
 def noise(root=""):
@@ -982,9 +1038,12 @@ class Site:
             body = m.convert(md); toc = m.toc
         except ImportError:
             body = f"<pre>{E(md)}</pre>"
-        h = ['<section class="page-h"><h1>Methodology</h1><p class="lede">How tools are run, timed, checked and scored. '
-             f'Source: <a href="{REPO}/blob/main/docs/methodology.md">docs/methodology.md</a>.</p></section>', disclosure(),
-             f'<div class="doc"><nav class="toc" aria-label="On this page"><p class="tl">On this page</p>{toc}</nav><article class="card prose">{body}</article></div>']
+        h = ['<header class="method-head"><h1>Methodology</h1>'
+             f'<a href="{REPO}/blob/main/docs/methodology.md">View source ↗</a></header>',
+             '<div class="doc">',
+             f'<nav class="method-menu" aria-label="On this page"><p class="tl">On this page</p>{toc}</nav>',
+             f'<details class="mobile-menu"><summary>On this page</summary>{toc}</details>',
+             f'<article class="prose">{body}</article></div>']
         self.write("methodology.html", page("Methodology · diskscan-bench", "".join(h), active="methodology.html"))
 
     # ---------- badges ----------

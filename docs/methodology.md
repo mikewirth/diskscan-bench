@@ -1,67 +1,105 @@
 # Methodology
 
 ## What is measured
-Wall-clock time for a tool to walk a directory tree and produce its total (or, for GUI apps, its export), measured with
-[hyperfine](https://github.com/sharkdp/hyperfine) (`-N`, no shell) with JSON export. We report the **median** and
-**standard deviation**; every individual run time is kept in the raw JSON. Peak resident memory comes from hyperfine 2's
-per-run measurement and from a separate instrumented run (`/usr/bin/time -v` on Linux, `/usr/bin/time -l` on macOS,
-`psutil` peak working set on Windows).
 
-Each tool is run with its **default semantics** plus only the flags needed to (a) print a single machine-readable total,
-(b) disable interactive/progress UI and (c) not skip files the others count (e.g. `erd -i --hidden`). The exact commands
-are in [`bench/tools.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/tools.py) and on the results page.
-Authors may PR different flags; we document every change.
+Each scanner walks the same directory tree and reports its size. We time the scan, check its total against a reference walk, then run a separate pass to measure memory and disk space.
+
+The [leaderboard](index.html) compares command-line tools and graphical apps separately. Choose an operating system and cache mode before comparing times. [Data & runs](details.html) lists the versions, individual timings and raw JSON behind each result.
+
+We use [hyperfine](https://github.com/sharkdp/hyperfine) without a shell. The tables show the median and standard deviation. Tools use their defaults unless they need flags to report a machine-readable total, include hidden files or disable interactive output. See the [exact commands](https://github.com/mikewirth/diskscan-bench/blob/main/bench/tools.py).
+
+## Leaderboard score
+
+**1.00× is the speed of `du`.** A score of 2.00× means that a tool typically took half as long as `du` on that platform. We use BSD `du` on macOS, GNU `du` on Linux and Sysinternals DU on Windows.
+
+For each dataset and cache mode, we divide the baseline median time by the tool’s median time. The score is the geometric mean of those ratios. This gives each comparison equal weight, so a twofold gain and a twofold loss cancel out.
+
+- A tool needs valid timings for at least half the eligible comparisons. Failed runs and inconsistent exit codes leave a gap.
+- Cold and warm times are geometric means of the individual dataset medians for that mode.
+- A [total mismatch](#correctness) earns a warning. The time stays visible and counts toward the score.
+- We withhold a dataset if no precise tool comes within 0.1% of the reference and at least three disagreeing tools agree with each other. We also exclude `node_modules` on macOS while we investigate a 2.3% difference between groups of tools.
+
+## NullDisk
+
+Michael Wirth maintains this benchmark and makes [NullDisk](https://nulldisk.app), a free macOS disk analyzer whose CLI is one of the benchmarked tools. Anyone can inspect the [test scripts](https://github.com/mikewirth/diskscan-bench/tree/main/bench), check the [raw results](details.html) or [propose flag changes](https://github.com/mikewirth/diskscan-bench/blob/main/CONTRIBUTING.md).
+
+**Timed CLI scan.** On macOS and Linux, the runner installs the [public CLI](https://nulldisk.app/cli) from its [release manifest](https://assets.nulldisk.app/releases/cli/latest.json) and verifies the archive checksum. To run the same scan, replace `./folder` with the directory to measure.
+
+```sh
+nulldisk scan ./folder --json --depth 0
+```
+
+Like `du -s`, the command scans the whole tree. `--depth 0` shows only the root total. The `size` field counts allocated bytes and counts each hard-linked file once. [See NullDisk timings and total checks](tools/nulldisk.html).
+
+**Indexed Mac scan.** The [local Mac comparison](#local-mac-comparison) also measures the helper that builds a browsable catalog. Its memory and disk figures exclude the app window and layout process. Only the public CLI contributes to the speed ranking.
+
+## Cache modes (never mixed)
+
+Full runs start with two warm-ups. We time ten warm scans and, where supported, five cold scans per dataset. Each cold scan starts with a fresh cache preparation.
+
+| Platform | Cold-cache preparation |
+|---|---|
+| macOS | Detach the dedicated case-sensitive APFS disk image, run `purge`, then reattach it. Detaching drops the volume’s cached pages. |
+| Linux | Sync writes and clear the kernel page, directory and inode caches on the isolated runner. |
+| Windows | Warm scans only. |
+
+Smoke checks use the `small` dataset, one warm-up, three warm runs and up to two cold runs. They check that the tools work. The site prefers full runs for the leaderboard.
+
+## Datasets
+Synthetic datasets are produced by [`bench/gen.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/gen.py) with seed 42; file contents are seeded too.
+
+| id | shape |
+|---|---|
+| `small` | Smoke test with 2,000 tiny files, 50 nested directories, one directory with 1,000 entries, two 8 MiB files, two sparse files, 20 hard-link groups, symlink loops and four APFS clones on macOS |
+| `tiny` | 150,000 files of 0–4 KiB in a two-level fan-out |
+| `deep` | a 400-level chain of 1-character directory names, 2 files per level (100 levels on Windows) |
+| `wide` | 50,000 entries in a single directory |
+| `mixed` | 4×256 MiB files, 8 sparse 1 GiB files (4 KiB allocated), 2,000 files ×3 hard links, 200 symlinks + loop/self/dangling/dir links, 64 APFS clones of an 8 MiB file (macOS, `cp -c`), 5k misc files |
+| `node_modules` | `npm ci --ignore-scripts` of a pinned lockfile ([datasets/node_modules](https://github.com/mikewirth/diskscan-bench/tree/main/datasets/node_modules)); optional per-OS binaries differ slightly by platform |
+| `linux_kernel` | linux-6.6 release tarball (sha256 pinned), extracted. Not run on Windows (case-colliding file names) |
+
+Each dataset has a manifest with counts of files, directories and symlinks, byte totals and a SHA-256 digest of the sorted relative paths, types and sizes.
+
+## Correctness
+
+The [reference walker](https://github.com/mikewirth/diskscan-bench/blob/main/bench/refwalk.py) stays on one device and never follows symlinks. It calculates several totals so readers can see why a tool might disagree.
+
+| Platform | Reference total |
+|---|---|
+| macOS and Linux | Allocated bytes (`st_blocks × 512`), including the root and directories. Each inode counts once. |
+| Windows | Logical bytes with hard links counted once. |
+
+The raw data also reports totals with and without directory sizes and hard-link deduplication. A result passes within **0.1%** of the reference, or **6%** for rounded, human-readable output. A zero reference or missing tool total yields an unknown check. The results link to the closest accounting convention when possible.
 
 ## Resource measurements
 
-The [Resources page](resources.html) compares one additional, untimed scan per tool and dataset.
-The runner finishes all hyperfine measurements on that dataset first. Resource-only runs skip
-hyperfine entirely and write `resources.json` beside, or separately from, `results.json`.
-These observations have no controlled cache state. They never enter speed scores, badges or timed medians.
-Each pass uses the same absolute input tree, scanner flags and total checks as the timed benchmark.
-The JSON records the tool version, command template, input manifest, sampling counts and runner.
+The [Resources page](resources.html) compares a separate, untimed scan after the speed tests for each dataset. It uses the same inputs, flags and total checks without controlling cache state. Resource-only runs skip timing and save `resources.json`. These measurements never change scores or badges.
 
-- **Process RSS** comes from the separate instrumented timing check when available. It covers the
-  scanner process or the app identified by its GUI harness. The resource-only pass omits this column.
-- **Peak tree RSS** is the maximum sum of current resident sets over successive sweeps of the scanner
-  and its live descendants. For automated GUI scans we require a direct child with the
-  registered app executable name and sample its subtree. If the app cannot be identified, RSS is unavailable. We use psutil and, on macOS, enumerate
-  children with `proc_listpids`. The reader, sampler and hyperfine are outside the measured tree. Shared
-  pages may count more than once. Sweeps are sequential, with a requested 2 ms pause between them.
-  Short spikes and short-lived or detached children can escape observation. A single sweep may only
-  see startup. We keep it in the raw JSON and require at least two samples to display a tree peak.
-  We never add independent lifetime peaks together.
-- **Peak disk** is the largest observed allocation of regular files in a fresh private workspace,
-  including the exit observation. The tool runs there with a private home, temp, cache, config and data
-  directories. This also covers named exports such as ncdu JSON and the indexed helper's SQLite database,
-  WAL, shared memory and lease marker. We count each file once by device and inode. Unix reports
-  `st_blocks × 512`. On Windows we query the default stream's
-  [FileStandardInfo allocation](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info).
-  Small NTFS files can reside in filesystem metadata and report zero allocated data bytes.
-  We exclude reparse points, symlinks, directory metadata, input files and captured stdout.
-  We collect no cumulative read or write traffic.
-- **Retained disk** is the allocation still visible after the process exits, before the runner deletes
-  that workspace. It is included in peak disk. The Mac app keeps the catalog for browsing while a scan
-  stays open. An export and a disposable catalog serve different purposes.
-- **Limits** apply to every tool. A zero means no allocated bytes observed within that scope.
-  Files written elsewhere, unlinked open files, transient allocations between sweeps and filesystem
-  overhead are outside this measurement. Cloned blocks can be shared. A dash indicates missing support,
-  a missed sample or a failed scan. If a file denies an allocation query, we leave the peak
-  unavailable and retry the retained measurement at exit. We never substitute logical file lengths.
-  The Windows scan correctness check still uses logical bytes for the input dataset.
-  A failed resource pass leaves the timing result alone. Historical runs without
-  these observations remain in Data & runs.
+| Column | What it measures |
+|---|---|
+| Process RSS | Peak resident memory of the scanner in a separate instrumented check. For automated apps we use the app’s own measurement. Resource-only runs omit this column. |
+| Peak tree RSS | Largest simultaneous sample of the scanner and its live descendants. Shared memory can count more than once. |
+| Peak disk | Largest observed allocation of regular files in the private workspace, including exports and indexes. |
+| Retained disk | Space still allocated when the tool exits, before cleanup. This amount is included in peak disk. |
+
+**Reading a dash or zero.** A dash means the measurement was unavailable or the scan failed. Zero means no allocation was observed in the workspace. A scan can still write outside it or create and remove files between samples. These columns measure space occupied, not cumulative I/O.
+
+**Memory sampling.** We request a 2 ms pause between sweeps. Short peaks and detached children can escape observation. A single sample can catch only startup, so we keep that value in the raw JSON and require at least two samples to display a tree peak. We use psutil and, on macOS, `proc_listpids`. For GUI automation we identify the registered executable among the wrapper’s children and measure its subtree. The wrapper, sampler and timing tool are excluded.
+
+**Disk sampling.** Each observation gets a private working directory, home, temporary storage, cache, configuration and data folders. Examples include ncdu’s JSON export and the Mac scanner’s SQLite catalog, journal and shared memory. We count each file once by device and inode. Unix reports `st_blocks × 512`. Windows reports [allocated bytes](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_standard_info) for the default stream. Small NTFS files can reside in metadata and use zero separate data blocks.
+
+Directory metadata, inputs, captured output, reparse points, symlinks and unlinked open files are excluded. Cloned files can share blocks. A denied allocation query leaves the peak unavailable. We retry the retained measurement at exit. Historical timing results remain available even when resource data is missing.
 
 ### Local Mac comparison
 
 The [28 December 2026 run](results/2026-12-28/local-macos-arm64/resources.json) used all five seed-42
 synthetic trees on one Apple M4 with 24 GiB of RAM and macOS 26.3 on APFS. It used the local
 1.2.4 CLI and a standalone native Mac scanner built from the same sources. The helper alone ran in compact indexed mode.
-This excludes SwiftUI, layout and other app processes. The Mac ncdu package was 2.9.2.
+We used ncdu 2.9.2 on this Mac.
 Both NullDisk tools matched every reference exactly. On the deep tree dumac exited with signal 6.
 On small and mixed, pdu matched the allocation with hard links counted per name.
 
-To repeat the comparison with public tools, follow the installation steps in the README
+To repeat the comparison with public tools, follow the [installation steps](https://github.com/mikewirth/diskscan-bench#run-it-yourself)
 and run the commands below. The installer uses the current public CLI manifest. Compare the
 recorded versions when interpreting differences between runs.
 
@@ -71,125 +109,30 @@ python3 bench/run.py --resources-only --datasets tiny,wide,mixed,deep,small \
 python3 site/build.py
 ```
 
-The **local indexed helper** is an additional observation outside the public CLI track.
-The installer does not distribute it. To include it when a compatible standalone
+The public installer omits the indexed helper. To include it when a compatible standalone
 `nulldisk-scan-agent` is already available on PATH, add `--indexed-version 1.2.4` to the
 resource command, substituting the actual version. The runner requires a completed NDJSON
 tree and an SQLite catalog. Public CLI runs need neither the helper nor its source.
 
-## Cache modes (never mixed)
-| platform | warm | cold |
-|---|---|---|
-| Linux | `--warmup 2`, then 10 runs | `sync; echo 3 > /proc/sys/vm/drop_caches` (sudo) before **each** run, 5 runs |
-| macOS | `--warmup 2`, then 10 runs | datasets live on a dedicated case-sensitive APFS disk image; before each run it is **detached, `purge`d and re-attached** (detaching drops the volume's cached pages; `purge` alone is known to be incomplete) |
-| Windows | `--warmup 2`, then 10 runs | not measured yet (planned: VHD detach/attach) |
-
-Smoke runs (pull requests) use 3 warm / 2 cold runs on the small dataset only and are not published as headline numbers.
-
-## Datasets
-Synthetic datasets are produced by [`bench/gen.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/gen.py) with seed 42; file contents are seeded too.
-
-| id | shape |
-|---|---|
-| `small` | smoke test: 2k tiny files, depth-50 chain, 1k-entry dir, 2×8 MiB, 2 sparse, 20 hard-link groups, symlinks incl. loops, 4 APFS clones (macOS) |
-| `tiny` | 150,000 files of 0–4 KiB in a two-level fan-out |
-| `deep` | a 400-level chain of 1-character directory names, 2 files per level (100 levels on Windows) |
-| `wide` | 50,000 entries in a single directory |
-| `mixed` | 4×256 MiB files, 8 sparse 1 GiB files (4 KiB allocated), 2,000 files ×3 hard links, 200 symlinks + loop/self/dangling/dir links, 64 APFS clones of an 8 MiB file (macOS, `cp -c`), 5k misc files |
-| `node_modules` | `npm ci --ignore-scripts` of a pinned lockfile ([datasets/node_modules](https://github.com/mikewirth/diskscan-bench/tree/main/datasets/node_modules)); optional per-OS binaries differ slightly by platform |
-| `linux_kernel` | linux-6.6 release tarball (sha256 pinned), extracted. Not run on Windows (case-colliding file names) |
-
-Every run records a **manifest** per dataset: file/dir/symlink counts, byte totals, and a sha256 over the sorted
-`(relative path, type, size)` list, so you can check that you benchmarked the same tree.
-
-## Correctness
-[`bench/refwalk.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/refwalk.py) is the reference walker. It never follows symlinks and does not cross devices. It computes:
-
-- `alloc_du`: allocated bytes (`st_blocks × 512`) of every inode including directories and the root, hard links counted once. This is the canonical value for tools that report disk usage, and it matches `du -s`.
-- `alloc_files_dedup`: the same without directories.
-- `alloc_nodedup`: the same without hard-link dedup.
-- `logical_dedup`, `logical` and `logical_with_dirs_dedup`: apparent sizes. `logical_dedup` is the canonical value on Windows, where Python exposes no allocation.
-
-A tool **agrees** if it is within 0.1% of the canonical value; tools that print only human-readable sizes get 6%. Otherwise it is flagged
-**disagrees**, and we report the semantics it is closest to (e.g. "doesn't count directory blocks", "counts hard links
-twice"). Disagreeing tools stay in the charts, drawn orange with a `*`. These are differences of definition, not necessarily bugs.
-
 ## GUI track
-GUI apps are timed from **process launch until the app signals that the scan is complete**, which includes app start-up
-(and, where the signal is an export, writing it). GUI times are therefore **not comparable** with CLI times; GUI apps are ranked
-only against each other (same `du` baseline, same datasets and cache modes, same correctness check).
 
-**Completion signal.** Either the app's own command line (scan, export, exit), or a signal that UI automation can observe
-without touching the scan: a window title, a status-bar text in the accessibility tree, or a line in a log file the app
-writes. **Reported total**: always read from the app itself (its export file, window title or accessibility tree), then
-judged against the reference walker exactly like a CLI tool (`human` tolerance when the app only displays rounded sizes).
+GUI times include app launch and any export needed to signal completion. Apps have a separate ranking against the same platform baseline. We read the total from the app’s export or interface and apply the same [accuracy checks](#correctness).
 
-**Harness.** Each automated app has a small wrapper in [`bench/gui/`](https://github.com/mikewirth/diskscan-bench/tree/main/bench/gui)
-that launches the app on the dataset, polls for the completion signal **every 20 ms**, reads the total, closes the app and prints
-one JSON line. The wrapper is run by hyperfine (warm-up, runs, cold-cache preparation) like every other tool, but the time we
-report is the one the wrapper measures itself: from just before process launch until the signal is observed. Polling adds at most
-20 ms (on average ~10 ms) to each time; reading the total and shutting the app down are not timed (the wrapper's own lifetime is kept
-in the raw JSON as `wrapper_wall`). A run that doesn't complete within the timeout fails and invalidates the cell.
-Peak memory for wrapped apps is the app's own peak (Linux `VmHWM`, Windows peak working set, macOS lifetime max physical footprint).
+| App | Platform | Completion and total |
+|---|---|---|
+| WinDirStat 2.9.3 | Windows | Process exits after saving the CSV. We read the exact total from the export. |
+| SpaceSniffer 1.3.0.2 | Windows | Process exits after writing the configured root byte count to a text file. |
+| QDirStat | Linux | The app logs “Reading finished” for its process. We read the root size through accessibility. |
+| K4DirStat | Linux | The status bar reports “Finished”. We read the root subtotal through accessibility. |
 
-**Environment.** Linux apps run under Xvfb with a private D-Bus session and the AT-SPI accessibility bus
-([`bench/gui/linux_session.sh`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/gui/linux_session.sh)); they are the
-**apt packages of the runner's Ubuntu release** (versions are pinned by the release, recorded per run with `dpkg-query`).
-On macOS there is currently **no benchmarked GUI app** (see below): the automation itself works (GitHub's macOS images run with SIP
-disabled and already grant the runner's process tree Accessibility and Screen Recording in TCC, so window titles and the accessibility
-tree are readable), but the apps scan the benchmark's dataset volume far slower than the same tree on the boot disk.
-Windows apps are sha256-pinned zip downloads.
+The [automation scripts](https://github.com/mikewirth/diskscan-bench/tree/main/bench/gui) poll every 20 ms where a completion signal is needed. Timing stops at the signal. Reading the total and closing the app happen afterwards. The raw JSON preserves the wrapper duration as `wrapper_wall`. A timeout invalidates the run. Linux uses the Ubuntu packages under Xvfb with D-Bus and AT-SPI. The runner verifies Windows downloads by checksum.
 
-| app | platform | completion signal | total read from | status |
-|---|---|---|---|---|
-| WinDirStat 2.9.3 | Windows | `WinDirStat.exe /SaveTo out.csv <dir>` exits after writing the CSV | CSV export (exact) | implemented |
-| SpaceSniffer 1.3.0.2 | Windows | `SpaceSniffer.exe scan <dir> export "diskscan-bench total" out.txt autoclose` exits after the export | export using a pre-seeded export configuration (`<%sizebytes%>` of the root, exact) | implemented |
-| QDirStat (Ubuntu apt) | Linux | the app's log `/tmp/qdirstat-$USER/qdirstat.log` gets "Reading finished" for this PID | root row *Size* via AT-SPI (human-readable) | implemented |
-| K4DirStat (Ubuntu apt) | Linux | status bar becomes "Finished. Elapsed time: …" (AT-SPI) | root row *Subtree Total* via AT-SPI (human-readable) | implemented |
-| OmniDiskSweeper 1.16 | macOS | window title changes from "… (still calculating)" to "<dir> - <size>" (CGWindowList) | that title (human-readable) | **on hold**: see below |
-| GrandPerspective 3.8.0 | macOS | the view window "<dir> @ <date>" appears after the "Scanning in progress" panel (CGWindowList) | view status line via the accessibility tree (human-readable) | **on hold**: see below |
-| Disk Inventory X 1.3 | macOS | the document window "<folder> (<size>)" appears after the "Loading folder contents…" panel (CGWindowList) | that title (human-readable) | **on hold**: see below (Intel-only build, runs under Rosetta 2) |
-| TreeSize Free 4.8.1 | Windows | – | – | blocked: shows a modal "Windows Server is not supported" licence dialog (since 4.7.3) and never scans; the hosted runner is Windows Server 2025 |
-| Baobab 46.0 (Ubuntu 24.04) | Linux | charts appear when done (AT-SPI) | – | blocked: GTK 4.14 exposes no list rows to AT-SPI and the total is only painted in the chart. Baobab 48/GTK 4.18 works with the same harness |
-| Filelight 23.08 (Ubuntu 24.04) | Linux | status bar shows "N files" | – | blocked: total only painted in the radial map (no accessible text, no export/CLI) |
-| WizTree | Windows | `/export= /admin=1` CLI exists | – | planned: EULA is free for personal use only |
-| DaisyDisk | macOS | – | – | planned: commercial, no scripting |
-| SquirrelDisk | macOS | – | – | planned: uses pdu internally |
-| dua / gdu / ncdu TUIs | all | – | – | excluded: their non-interactive modes are in the CLI track |
-
-**macOS GUI apps on hold.** OmniDiskSweeper, GrandPerspective and Disk Inventory X have working harnesses
-([`bench/gui/macos_app.py`](https://github.com/mikewirth/diskscan-bench/blob/main/bench/gui/macos_app.py)) and pass their
-correctness checks, but on `macos-14` their scans of the benchmark's dataset volume (the dedicated APFS disk image that makes cold-cache
-runs possible) are 50–75× slower than the same tree on the runner's boot disk: for the 150k-file `tiny` tree OmniDiskSweeper takes
-~115 s, GrandPerspective ~50–70 s and Disk Inventory X ~190 s, against a few seconds on the boot disk. It is not caused by the mount
-options (`-nobrowse` and case-sensitivity tested) nor by TCC (Full Disk Access / removable-volume grants tested), and `du` and the CLI
-tools are unaffected. Timing it would measure the runner's disk-image layer rather than the app, and it does not fit the 300-minute job
-budget, so they are listed as planned until they can run on a dedicated machine.
+**Why Mac apps are on hold.** On the earlier macOS 14 runner, the same apps took 50–75 times longer on the APFS test image than on the boot disk. The 150,000-file tree took about 115 seconds in OmniDiskSweeper, 50–70 seconds in GrandPerspective and 190 seconds in Disk Inventory X. [The Mac scripts](https://github.com/mikewirth/diskscan-bench/blob/main/bench/gui/macos_app.py) can read their totals, but testing all cache modes exceeded the runner budget. The [program catalog](catalog.html) explains other exclusions and licensing limits.
 
 ## Hardware and noise
-Leaderboard runs use **GitHub-hosted runners** (`ubuntu-latest` x86-64, `macos-26` Apple Silicon, `windows-latest`).
-These are shared VMs with network-backed or virtualised storage, so the numbers are **indicative**. Use them for
-relative comparisons within one run. Every result file records the runner image, CPU model, vCPU count, RAM and filesystem.
-Dedicated machines can be added as extra matrix entries: a self-hosted runner with label `DSB_RUNNER_LABEL`, using the same scripts.
-The site selects the newest full run for each operating system across runner labels.
-It falls back to smoke only where there is no full run. Earlier Mac results keep their original
-`gh-macos-14-arm64` label. The current standard Apple Silicon runner uses `gh-macos-26-arm64`.
-Results land in `results/<date>/<runner-label>/results.json`. Additional runs on the same UTC day
-get a `<run-id>-<attempt>/` subdirectory so earlier links and measurements remain intact.
 
-## NullDisk
-The timed leaderboard includes the maintainer's engine through its public CLI download (manifest
-`https://assets.nulldisk.app/releases/cli/latest.json`). It is shown as *pending* until that download is live.
-No private code is part of this repository.
+GitHub hosts the Linux and Windows x86-64 runners and the macOS 26 Apple Silicon runner. Shared machines and virtual storage add noise. Compare scanners on the same machine within the same run. Each result records the runner image, processor, memory and filesystem.
 
-## Leaderboard score
-**Speed score** = the geometric mean, over every scored (dataset, cache mode) cell, of `baseline median time / tool median time`.
+The site uses the newest full run per operating system, even when the runner label changes. It falls back to a smoke check only if a full run is unavailable. Older Mac results retain the `gh-macos-14-arm64` label. The current label is `gh-macos-26-arm64`.
 
-- The baseline is the platform's `du`: GNU du on Linux, BSD du on macOS, Sysinternals du on Windows. The baseline scores exactly 1.00×; 2.00× means twice as fast as `du` on a typical cell. Higher is better.
-- Cells are each dataset × {cold, warm}. On Windows they are warm only, because cold cache isn't measured there yet.
-- We use the geometric mean so that no single dataset dominates and a 2× win and a 2× loss cancel out.
-- A cell is skipped when the timed runs failed or exited differently from the instrumented run. A tool must cover at least half of the cells to be ranked.
-- A dataset is held out of scoring when its reference is suspect. That means no exact-output tool matches the reference within 0.1% while at least 3 tools agree with each other. Datasets can also be held out explicitly. Currently held out: **macOS `node_modules`**. BSD du and the reference walker agree there, but every other tool reports exactly 2.3% less, and we are investigating.
-- Accuracy issues never remove a tool from the ranking; they add a ⚠ marker that links to the correctness table.
-- The GUI track is ranked separately against the same baseline. GUI times include app launch (and export or the harness's completion signal), so only compare GUI apps with each other.
-- Cold and Warm on the leaderboard are the geometric mean of the tool's median times across scored datasets.
+The [run archive](details.html) preserves earlier measurements. Results live under `results/<date>/<runner-label>/results.json`. Further runs that day get a `<run-id>-<attempt>/` subdirectory.
