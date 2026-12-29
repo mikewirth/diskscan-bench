@@ -81,12 +81,16 @@ def check_ntfs(root, exe):
     subprocess.run(["fsutil", "sparse", "setflag", sparse], check=True)
     with sparse.open("r+b") as f:
         f.truncate(64 << 20)
+        os.fsync(f.fileno())
     tool, = (t for t in tools.for_platform() if t["id"] == "nulldisk")
     argv = run.fill(tool["cmd"], str(tree), "")
+
     def compare(case):
-        allocated = allocation(str(sparse))
         subprocess.run(["fsutil", "sparse", "queryrange", sparse], check=True)
+        allocated = allocation(str(sparse))
         stdout = subprocess.check_output([exe, *argv[1:]], encoding="utf-8")
+        after = allocation(str(sparse))
+        assert allocated == after, (case, "allocation changed during scan", allocated, after)
         measured = run.parse_total(tool, stdout, "", str(tree))
         report = json.loads(stdout)
         stats = report["stats"]
@@ -101,11 +105,18 @@ def check_ntfs(root, exe):
     # A sparse attribute allows holes. It does not prove that the runtime's
     # truncate left all clusters unallocated. Check the original file too.
     compare("After truncate")
+    # Truncate may have allocated the entire stream. Establish a known
+    # empty extent before testing a nonzero region surrounded by holes.
+    clear = ["fsutil", "sparse", "setrange", sparse, "0", str(64 << 20)]
+    subprocess.run(clear, check=True)
+    assert compare("Initial hole") == 0
     with sparse.open("r+b") as f:
         f.seek(16 << 20)
         f.write(os.urandom(65536))
+        f.flush()
+        os.fsync(f.fileno())
     assert 65536 <= compare("With data") < (64 << 20)
-    subprocess.run(["fsutil", "sparse", "setrange", sparse, "0", str(64 << 20)], check=True)
+    subprocess.run(clear, check=True)
     assert compare("Explicit hole") == 0
 
 
