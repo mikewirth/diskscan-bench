@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tools import TOOLS, PLANNED_GUI
+from tools import TOOLS, PLANNED_GUI, mark_failed_timings
 from catalog import CATALOG
 E = html.escape
 REPO = "https://github.com/mikewirth/diskscan-bench"
@@ -30,11 +30,18 @@ def latest_runs(runs, key):
 
 def load():
     runs = []
+    allowed = {t["id"]: t.get("ok_exit", [0]) for t in TOOLS}
     folder = os.path.join(ROOT, "results", "*", "*")
     for f in sorted(glob.glob(os.path.join(folder, "results.json")) +
                     glob.glob(os.path.join(folder, "*", "results.json"))):
         with open(f) as stream:
             r = json.load(stream)
+        # Older archives can lack the invalid flag when both the measured
+        # and reference invocations crashed. Keep the public raw files intact.
+        for entry in r["results"]:
+            tool = entry["tool"]
+            meta = r["tools"].get(tool, {})
+            mark_failed_timings(entry, meta.get("ok_exit", allowed.get(tool, [0])))
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         r["_path"] = rel; r["_date"] = rel.split("/")[1]; r["_label"] = rel.split("/")[2]
         runs.append(r)
@@ -86,7 +93,7 @@ SEMANTICS = {  # refwalk.py quantities, in words
 
 # ---------------- scoring (see docs/methodology.md "Leaderboard score") ----------------
 # Datasets held out of scoring pending investigation (shown on the details page, documented in methodology).
-EXCLUDE_SCORING = {("macos", "node_modules"): "BSD du and the reference walker agree, but all 7 other tools report exactly 2.3% less; under investigation (likely APFS clone/compression accounting from npm's clonefile installs)"}
+EXCLUDE_SCORING = {("macos", "node_modules"): "Several scanners consistently report less allocated space than BSD du. The discrepancy is under investigation."}
 BASELINE = {"linux": "du", "macos": "du", "windows": "du-sysinternals"}
 
 def suspect_datasets(r):
@@ -648,9 +655,11 @@ class Site:
             tags = ""
             if d["tool"] == base: tags += '<span class="tag">baseline</span>'
             if d["tool"] == "nulldisk": tags += '<span class="tag md" title="Made by this benchmark\'s maintainer">maintainer\'s tool</span>'
+            if d["n"] < d["cells"]:
+                tags += f'<span class="tag" title="Valid timings out of eligible comparisons">{d["n"]}/{d["cells"]} timings</span>'
             acc = (f'<a class="acc w" href="tools/{E(d["tool"])}.html#{p}-correctness" title="{E("Differs from reference: " + "; ".join(d["warn"]))}">{ICON_WARN}Differs</a>'
                    if d["warn"] else f'<span class="acc ok" title="Shows rounded sizes only; total matches the reference walker within rounding">{ICON_OK}Rounded</span>'
-                   if gui and PRECISION.get(d["tool"]) == "human" else f'<span class="acc ok" title="Totals match the reference walker">{ICON_OK}Exact</span>')
+                   if PRECISION.get(d["tool"]) == "human" else f'<span class="acc ok" title="Totals match the reference walker">{ICON_OK}Exact</span>')
             acc_sm = f' <a class="acc w show-sm" href="tools/{E(d["tool"])}.html#{p}-correctness" aria-label="Accuracy differs">{ICON_WARN}</a>' if d["warn"] else ""
             bw = 100 * d["score"] / top
             mark = f'<b style="left:{100 / top:.1f}%" title="{E(base)} = 1.00×"></b>' if top > 1.05 and d["tool"] != base else ""
@@ -784,7 +793,7 @@ class Site:
                 if rk:
                     h.append(f'<a class="card rcard" href="#{p}"><div class="os">{PLAT_NAME[p]} · {"GUI" if rk["track"] != "cli" else "CLI"}</div>'
                              f'<div class="big">#{rk["rank"]} <small>of {rk["of"]}</small></div><div class="of">{fmt_score(rk["score"])}× vs {E(rk["base"])}'
-                             f'{" · ⚠ totals differ" if rk["warn"] else (" · ✓ within rounding" if rk["track"] != "cli" and PRECISION.get(tid) == "human" else " · ✓ exact")}</div></a>')
+                             f'{" · ⚠ totals differ" if rk["warn"] else (" · ✓ within rounding" if PRECISION.get(tid) == "human" else " · ✓ exact")}</div></a>')
                 else:
                     h.append(f'<a class="card rcard" href="#{p}"><div class="os">{PLAT_NAME[p]}</div><div class="big">–</div><div class="of">not ranked (too few valid cells)</div></a>')
             h.append("</div>")

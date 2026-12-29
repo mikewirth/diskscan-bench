@@ -14,10 +14,10 @@ We use [hyperfine](https://github.com/sharkdp/hyperfine) without a shell. The ta
 
 For each dataset and cache mode, we divide the baseline median time by the tool’s median time. The score is the geometric mean of those ratios. This gives each comparison equal weight, so a twofold gain and a twofold loss cancel out.
 
-- A tool needs valid timings for at least half the eligible comparisons. Failed runs and inconsistent exit codes leave a gap.
+- A tool needs valid timings for at least half the eligible comparisons. If any timed trial exits with a code the tool does not accept, we omit that dataset and cache mode from the score. The raw results keep the exit codes and timings.
 - Cold and warm times are geometric means of the individual dataset medians for that mode.
 - A [total mismatch](#correctness) earns a warning. The time stays visible and counts toward the score.
-- We withhold a dataset if no precise tool comes within 0.1% of the reference and at least three disagreeing tools agree with each other. We also exclude `node_modules` on macOS while we investigate a 2.3% difference between groups of tools.
+- We withhold a dataset if no precise tool comes within 0.1% of the reference and at least three disagreeing tools agree with each other. We also exclude `node_modules` on macOS while we investigate why several scanners report less allocated space than BSD `du`.
 
 ## NullDisk
 

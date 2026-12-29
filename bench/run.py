@@ -12,7 +12,7 @@ import argparse, datetime, json, os, platform, re, shlex, shutil, statistics, su
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from tools import for_platform, PLAT, PLANNED_GUI
+from tools import for_platform, mark_failed_timings, PLAT, PLANNED_GUI
 import refwalk, gen, resources
 
 os.environ["PATH"] = os.path.join(ROOT, ".tools", "bin") + os.pathsep + os.environ["PATH"]
@@ -332,7 +332,8 @@ def main():
         present = os.path.exists(os.path.join(ROOT, req)) if req.startswith(".tools/") else shutil.which(req) is not None
         st = t["status"] if present else ("pending" if t.get("optional") else "missing")
         res["tools"][t["id"]] = dict(name=t["name"], homepage=t["homepage"], track=t["track"], metric=t["metric"],
-                                     pin=t.get("pin"), status=st, version=tool_version(t) if present else None,
+                                     pin=t.get("pin"), status=st, ok_exit=t.get("ok_exit", [0]),
+                                     version=tool_version(t) if present else None,
                                      cmd=t["cmd"], notes=t.get("notes"), method=t.get("method"))
     if a.resources_only and "nulldisk" in res["tools"]:
         res["tools"]["nulldisk"].update(pin=None, notes="Local executable identified by --version")
@@ -383,11 +384,7 @@ def main():
                 entry[mode] = hyperfine(argv, runs, warmup, pre, scratch + f".{mode}.json")
                 if harness:
                     entry[mode] = harness_timing(entry[mode], read_times(times_fn), runs, warmup)
-            for mode in ("warm", "cold"):  # a timed run that failed is not a valid time
-                m = entry.get(mode) or {}
-                bad = [c for c in m.get("exit_codes", []) if c not in t.get("ok_exit", [0])]
-                if bad and code in t.get("ok_exit", [0]):
-                    m["invalid"] = f"timed runs exited with {bad} but the instrumented run exited {code}"
+            mark_failed_timings(entry, t.get("ok_exit", [0]))
             print(json.dumps({k: entry[k] for k in ("reported_bytes", "correctness")}),
                   "warm", entry["warm"].get("median_s"), "cold", (entry["cold"] or {}).get("median_s"), flush=True)
             res["results"].append(entry)

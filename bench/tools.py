@@ -123,6 +123,15 @@ ON_HOLD_GUI = [
 ]
 
 
+def mark_failed_timings(entry, ok_exit):
+    """Reject failed trials even if the separate check also failed."""
+    for mode in ("warm", "cold"):
+        timing = entry.get(mode) or {}
+        bad = [code for code in timing.get("exit_codes", []) if code not in ok_exit]
+        if bad:
+            timing.setdefault("invalid", f"timed runs exited with {bad}")
+
+
 def for_platform(plat=PLAT):
     out = []
     for t in TOOLS:
