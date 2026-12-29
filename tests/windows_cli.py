@@ -83,12 +83,30 @@ def check_ntfs(root, exe):
         f.truncate(64 << 20)
     tool, = (t for t in tools.for_platform() if t["id"] == "nulldisk")
     argv = run.fill(tool["cmd"], str(tree), "")
-    stdout = subprocess.check_output([exe, *argv[1:]], encoding="utf-8")
-    measured = run.parse_total(tool, stdout, "", str(tree))
-    report = json.loads(stdout)
-    assert not report["incomplete"] and report["stats"]["bytesScanned"] == measured
-    assert measured == expected, (expected, measured, stdout)
-    print(f"NTFS allocated {expected} bytes, scan reported {measured} (hard link once, sparse hole excluded)")
+    def compare(case):
+        allocated = allocation(str(sparse))
+        subprocess.run(["fsutil", "sparse", "queryrange", sparse], check=True)
+        stdout = subprocess.check_output([exe, *argv[1:]], encoding="utf-8")
+        measured = run.parse_total(tool, stdout, "", str(tree))
+        report = json.loads(stdout)
+        stats = report["stats"]
+        print(f"{case}: sparse allocation {allocated}, NTFS total {expected + allocated}, "
+              f"scan {measured}, hard-link savings {stats['hardlinkBytesSaved']}", flush=True)
+        assert not report["incomplete"] and stats["bytesScanned"] == measured
+        assert stats["filesScanned"] == 4 and stats["hardlinkBytesSaved"] == allocation(str(first))
+        assert stats["unreadableItems"] == 0 and sparse.stat().st_size == 64 << 20
+        assert measured == expected + allocated, (expected, allocated, measured, stdout)
+        return allocated
+
+    # A sparse attribute allows holes. It does not prove that the runtime's
+    # truncate left all clusters unallocated. Check the original file too.
+    compare("After truncate")
+    with sparse.open("r+b") as f:
+        f.seek(16 << 20)
+        f.write(os.urandom(65536))
+    assert 65536 <= compare("With data") < (64 << 20)
+    subprocess.run(["fsutil", "sparse", "setrange", sparse, "0", str(64 << 20)], check=True)
+    assert compare("Explicit hole") == 0
 
 
 if __name__ == "__main__":
