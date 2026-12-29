@@ -7,7 +7,10 @@ on:
   schedule:
     - cron: "17 3 * * 1"   # weekly, Monday 03:17 UTC
 permissions: {contents: write, pages: write, id-token: write}
-concurrency: {group: bench, cancel-in-progress: false}
+# Let a Windows release run while a full comparison waits for a hosted Mac.
+concurrency:
+  group: ${{ inputs.windows_only && 'bench-windows' || 'bench' }}
+  cancel-in-progress: false
 env:
   PROFILE: ${{ inputs.profile || 'full' }}
 jobs:
@@ -61,6 +64,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: "results-${{ matrix.label }}", path: benchmark-output/results.json, if-no-files-found: error}
   publish:
+    # Only one workflow at a time may append history and deploy the leaderboard.
+    concurrency: {group: bench-publish, cancel-in-progress: false}
     needs: bench
     permissions: {contents: write, actions: read, pages: write, id-token: write}
     if: always()
