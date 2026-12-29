@@ -5,6 +5,8 @@ Release binaries are used where upstream publishes them; otherwise
 `cargo install --locked` with an exact version / git rev. Versions live here and
 in tools.py `pin` – bump both in one PR.
 """
+import io
+from pathlib import Path
 import urllib.error
 import os, sys, platform, shutil, subprocess, tarfile, zipfile, urllib.request, json, hashlib, stat, tempfile
 from tools import PLAT
@@ -64,7 +66,8 @@ T = {  # (platform, arch) -> url ; {exe} names the binary inside the archive
 def fetch(url, sha=None):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "diskscan-bench/1 (+https://github.com/mikewirth/diskscan-bench)"})
-        data = urllib.request.urlopen(req, timeout=120).read()
+        with urllib.request.urlopen(req, timeout=120) as response:
+            data = response.read()
     except urllib.error.HTTPError as e:
         if e.code != 403:
             raise
@@ -117,16 +120,26 @@ def install_dmg(url, sha, bundle):
 
 def install_nulldisk():
     manifest = os.environ.get("NULLDISK_CLI_MANIFEST") or "https://assets.nulldisk.app/releases/cli/latest.json"  # empty CI var -> default
-    plat = {"macos": "macos", "linux": "linux"}.get(PLAT)
-    if not plat:
+    if PLAT not in ("macos", "linux", "windows") or (PLAT == "windows" and ARCH != "x86_64"):
         return "unsupported platform"
-    key = f"{plat}-{ARCH}"
+    key = f"{PLAT}-{ARCH}"
+    if PLAT == "windows":
+        # A pending download must not leave a previous run's binary active.
+        exe = Path(BIN) / "nulldisk.exe"
+        exe.unlink(missing_ok=True)
     try:
         m = json.loads(fetch(manifest))
         a = m["assets"][key]
         if not a.get("sha256"):
             raise ValueError("manifest has no sha256")
-        place("nulldisk", a["url"], "nulldisk", a["sha256"])
+        if PLAT == "windows":
+            # Only install the executable. Never run an installer from a manifest.
+            with zipfile.ZipFile(io.BytesIO(fetch(a["url"], a["sha256"]))) as archive:
+                if archive.namelist().count("nulldisk.exe") != 1:
+                    raise ValueError("expected one nulldisk.exe at the ZIP root")
+                exe.write_bytes(archive.read("nulldisk.exe"))
+        else:
+            place("nulldisk", a["url"], "nulldisk", a["sha256"])
         return f"installed {m.get('version')}"
     except Exception as e:  # 404 until the download is published: skip gracefully
         return f"pending ({type(e).__name__}: {e})"

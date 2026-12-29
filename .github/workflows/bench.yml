@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       profile: {description: "smoke or full", default: full, type: choice, options: [full, smoke]}
+      windows_only: {description: "Run just the Windows x64 leaderboard", default: false, type: boolean}
   schedule:
     - cron: "17 3 * * 1"   # weekly, Monday 03:17 UTC
 permissions: {contents: write, pages: write, id-token: write}
@@ -14,10 +15,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {os: ubuntu-latest, label: gh-ubuntu-latest-x64}
-          - {os: macos-26, label: gh-macos-26-arm64}
-          - {os: windows-latest, label: gh-windows-latest-x64}
+        include: >-
+          ${{ fromJSON(inputs.windows_only &&
+          '[{"os":"windows-latest","label":"gh-windows-latest-x64"}]' ||
+          '[{"os":"ubuntu-latest","label":"gh-ubuntu-latest-x64"},
+            {"os":"macos-26","label":"gh-macos-26-arm64"},
+            {"os":"windows-latest","label":"gh-windows-latest-x64"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 300
     env: {DSB_RUNNER_LABEL: "${{ matrix.label }}", NULLDISK_CLI_MANIFEST: "${{ vars.NULLDISK_CLI_MANIFEST }}"}

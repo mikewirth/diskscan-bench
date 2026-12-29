@@ -1,0 +1,30 @@
+name: Windows CLI acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Expected CLI version"
+        required: true
+        type: string
+      candidate_sha256:
+        description: "Staged ZIP SHA-256 from the release job. Leave empty to test public latest.json."
+        type: string
+        required: false
+permissions: {contents: read}
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m unittest discover -s tests -p test_nulldisk.py -v
+      - name: Verify the ZIP, install and uninstall, and compare the scan with NTFS
+        env:
+          CLI_VERSION: ${{ inputs.version }}
+          CLI_CANDIDATE: ${{ inputs.candidate_sha256 }}
+        run: |
+          if ([IO.DriveInfo]::new([IO.Path]::GetTempPath()).DriveFormat -ne 'NTFS') { throw 'NTFS required' }
+          python tests/windows_cli.py
