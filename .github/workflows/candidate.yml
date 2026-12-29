@@ -1,0 +1,41 @@
+name: candidate
+on:
+  push:
+    branches: [candidate/mac-scheduling]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scheduling:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Prepare dedicated APFS image
+        run: |
+          IMG="$RUNNER_TEMP/dsb.sparseimage"; MNT="$RUNNER_TEMP/dsbmnt"; mkdir -p "$MNT"
+          hdiutil create -size 12g -type SPARSE -fs "Case-sensitive APFS" -volname dsb "$IMG"
+          hdiutil attach "$IMG" -mountpoint "$MNT" -nobrowse -noverify -owners on
+          sudo mdutil -i off "$MNT" || true; touch "$MNT/.metadata_never_index"
+          echo "DSB_DMG=$IMG" >> "$GITHUB_ENV"; echo "DSB_MNT=$MNT" >> "$GITHUB_ENV"; echo "DSB_DATA=$MNT/data" >> "$GITHUB_ENV"
+      - name: Install public tools
+        run: |
+          python -m pip install psutil==7.2.2
+          PYTHONPATH=bench python -c 'import install; install.T = {"dumac": install.T["dumac"]}; install.main()'
+          .tools/bin/nulldisk --version
+          test -x .tools/bin/dumac
+      - name: Compare worker counts
+        run: PYTHONPATH=bench python -u candidate/workers.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scheduling
+          path: timings.jsonl
