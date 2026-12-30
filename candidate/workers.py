@@ -11,40 +11,39 @@ print(run.runner_info(root))
 rng=random.Random(741)
 args={t["id"]: t["cmd"] for t in run.for_platform()}
 def cmd(setting,tree):
-    if isinstance(setting,str):
-        return run.fill(args[setting],tree,""),os.environ
-    mode,jobs=setting
-    return ["apfs-probe","scan",tree,"--json","--depth","0","--jobs",str(jobs)],dict(os.environ, APFS_EXPERIMENT=str(mode))
+    if setting=="candidate":
+        return ["apfs-probe","scan",tree,"--json","--depth","0"]
+    return run.fill(args[setting],tree,"")
 
-def measure(command,env):
+def measure(command):
     p=resource.getrusage(resource.RUSAGE_CHILDREN)
     start=time.perf_counter()
-    out=subprocess.check_output(command,env=env)
+    out=subprocess.check_output(command)
     elapsed=time.perf_counter()-start
     q=resource.getrusage(resource.RUSAGE_CHILDREN)
     report=json.loads(out) if command[0] in ('apfs-probe','nulldisk') else {}
     if report:assert not report['incomplete']
     return [round(1000*t,3) for t in (elapsed,q.ru_stime-p.ru_stime,q.ru_utime-p.ru_utime,report.get("elapsedSeconds",0))],report.get("stats")
 
-for ds,cases in [
-    ('deep',[(0,3),(8,3),(32,3),'du']),
-    ('tiny',[(0,5),(3,3),(3,5),(35,3),(4,3),(4,5),(16,3),'dumac','du']),
-    ('wide',[(0,3),(0,5),(0,8),(3,3),(35,3),'dumac','du']),
-    ('mixed',[(0,5),(0,3),(3,3),(16,3),(4,4),'dumac','du']),
-    ('linux_kernel',[(0,5),(0,3),(3,3),(35,3),(16,3),(4,3),'dumac','du']),
-    ('node_modules',[(0,5),(0,3),(3,3),(16,3),'dumac','du']),
-]:
+for ds in ['deep','tiny','wide','mixed','linux_kernel','node_modules']:
     tree=os.path.join(run.build_dataset(ds,root),"tree")
-    ref=measure(*cmd('nulldisk',tree))[1]
-    print('Reference',ds,ref)
-    for rep in range(2):
+    before=measure(cmd('nulldisk',tree))[1]
+    # APFS may release excess allocation on unmount after a fresh npm install.
+    # Measure all references against the same stabilized volume.
+    subprocess.run(['bash','bench/macos_remount.sh'],check=True)
+    ref=measure(cmd('nulldisk',tree))[1]
+    system_bytes=int(subprocess.check_output(['du','-sk',tree]).split()[0])*1024
+    print('Reference',ds,before,ref,system_bytes,flush=True)
+    assert ref["bytesScanned"]==system_bytes,(ds,ref,system_bytes)
+    cases=['candidate','du','dumac'] if ds!='deep' else ['candidate','du']
+    for rep in range(3):
         rng.shuffle(cases)
         for setting in cases:
-            argv,env=cmd(setting,tree)
+            argv=cmd(setting,tree)
             subprocess.run(['bash','bench/macos_remount.sh'],check=True)
             samples=[]
-            for j in range(6):
-                result,stats=measure(argv,env)
+            for j in range(7):
+                result,stats=measure(argv)
                 assert stats is None or stats==ref,(ds,setting,stats,ref)
                 samples.append(result)
             warm=list(map(statistics.median,zip(*samples[2:])))
