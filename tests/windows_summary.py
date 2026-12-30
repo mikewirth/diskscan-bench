@@ -32,6 +32,13 @@ def checks(exe, work):
     parity(exe,tree)
     (d/"alias").write_bytes(b"q"*4213)
     parity(exe,tree)
+    for leaf in [path,d/"alias"]:
+        leaf.write_bytes(b"q"*71393)
+        parity(exe,d)
+        parity(exe,tree)
+        leaf.write_bytes(b"")
+        parity(exe,d)
+        parity(exe,tree)
     sub=tree/"below"
     sub.mkdir()
     subprocess.run(["cmd","/c","mklink","/J",sub/"junction",tree],check=True)
@@ -53,6 +60,27 @@ def checks(exe, work):
             stats.append(report["stats"])
         assert stats[0]==stats[1],(depth,stats)
     print("DEEP AND LIMITS PASS")
+    denied=tree/"denied"
+    denied.mkdir()
+    (denied/"below").write_bytes(b"test")
+    user=subprocess.check_output(["whoami"],text=True).strip()
+    subprocess.run(["icacls",str(denied),"/deny",user+":(RD)"],check=True)
+    try:
+        replies=[]
+        for depth in ["0","1"]:
+            p=subprocess.run([exe,'scan',tree,'--json','--depth',depth,'--top','1'],capture_output=True)
+            out=json.loads(p.stdout)
+            replies.append((p.returncode,out["incomplete"],out["stats"]))
+        print("DENIED",replies,flush=True)
+        assert replies[0]==replies[1] and replies[0][2]["unreadableItems"]>0
+    finally:
+        subprocess.run(["icacls",str(denied),"/remove:d",user],check=True)
+    stress=work/"queue"
+    stress.mkdir()
+    for i in range(11000):
+        (stress/(str(i)+"-x"*74)).mkdir()
+    parity(exe,stress)
+    print("QUEUE PASS")
 
 def profile(exe,work):
     install.place('dua', install.T['dua'][('windows','x86_64')])
