@@ -1,0 +1,6193 @@
+{
+ "schema": 1,
+ "generated_utc": "2026-12-30T11:33:18+00:00",
+ "profile": "full",
+ "runner": {
+  "platform": "linux",
+  "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "cpus": 4,
+  "python": "3.12.16",
+  "image": "ubuntu26",
+  "image_version": "20261214.36.1",
+  "runner_name": "GitHub Actions 1000000774",
+  "runner_environment": "github-hosted",
+  "label": "gh-ubuntu-latest-x64",
+  "github_run": "52741182399",
+  "commit": "1b5063758a3f3f21ed91eea7370cfda4c40ac126",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "mem_bytes": 16759398400,
+  "filesystem": "ext4",
+  "kernel": "7.0.0-1024-azure"
+ },
+ "cache_modes": {
+  "warm": true,
+  "cold": true
+ },
+ "cold_method": "sync + echo 3 > /proc/sys/vm/drop_caches before every run",
+ "tools": {
+  "du": {
+   "name": "du (system)",
+   "homepage": "https://www.gnu.org/software/coreutils/",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": null,
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "du (uutils coreutils) 0.10.0",
+   "cmd": [
+    "du",
+    "-sk",
+    "{path}"
+   ],
+   "notes": "GNU coreutils on Linux, BSD du on macOS (version = OS build).",
+   "method": null
+  },
+  "diskus": {
+   "name": "diskus",
+   "homepage": "https://github.com/sharkdp/diskus",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "0.9.0",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "diskus 0.9.0",
+   "cmd": [
+    "diskus",
+    "{path}"
+   ],
+   "notes": null,
+   "method": null
+  },
+  "dust": {
+   "name": "dust",
+   "homepage": "https://github.com/bootandy/dust",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "1.2.6",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "Dust 1.2.6",
+   "cmd": [
+    "dust",
+    "-d",
+    "0",
+    "-b",
+    "-o",
+    "b",
+    "-P",
+    "{path}"
+   ],
+   "notes": null,
+   "method": null
+  },
+  "dua": {
+   "name": "dua-cli",
+   "homepage": "https://github.com/Byron/dua-cli",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "2.45.1",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "dua 2.45.1",
+   "cmd": [
+    "dua",
+    "-f",
+    "bytes",
+    "aggregate",
+    "{path}"
+   ],
+   "notes": null,
+   "method": null
+  },
+  "gdu": {
+   "name": "gdu",
+   "homepage": "https://github.com/dundee/gdu",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "5.38.0",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "Version:\t v5.38.0",
+   "cmd": [
+    "gdu",
+    "-n",
+    "-s",
+    "-p",
+    "--no-prefix",
+    "{path}"
+   ],
+   "notes": null,
+   "method": null
+  },
+  "ncdu": {
+   "name": "ncdu (JSON export)",
+   "homepage": "https://dev.yorhel.nl/ncdu",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "2.9.1",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "ncdu 2.9.1",
+   "cmd": [
+    "ncdu",
+    "-0",
+    "-x",
+    "-o",
+    "{out}",
+    "{path}"
+   ],
+   "notes": "Non-interactive export mode (-o); includes writing the JSON export.",
+   "method": null
+  },
+  "pdu": {
+   "name": "pdu (parallel-disk-usage)",
+   "homepage": "https://github.com/KSXGitHub/parallel-disk-usage",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "0.24.0",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "pdu 0.24.0",
+   "cmd": [
+    "pdu",
+    "--quantity=block-size",
+    "--bytes-format=plain",
+    "--max-depth=1",
+    "{path}"
+   ],
+   "notes": null,
+   "method": null
+  },
+  "erdtree": {
+   "name": "erdtree (erd)",
+   "homepage": "https://github.com/solidiquis/erdtree",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "3.1.2",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "erdtree 3.1.2",
+   "cmd": [
+    "erd",
+    "-i",
+    "--hidden",
+    "-d",
+    "physical",
+    "-L",
+    "1",
+    "-y",
+    "iflat",
+    "--color",
+    "none",
+    "{path}"
+   ],
+   "notes": "-i/--hidden so .gitignore'd and hidden files are counted like every other tool.",
+   "method": null
+  },
+  "nulldisk": {
+   "name": "NullDisk CLI",
+   "homepage": "https://nulldisk.app",
+   "track": "cli",
+   "metric": "allocated",
+   "pin": "manifest latest.json",
+   "status": "active",
+   "ok_exit": [
+    0,
+    3
+   ],
+   "version": "nulldisk 1.2.8",
+   "cmd": [
+    "nulldisk",
+    "scan",
+    "{path}",
+    "--json",
+    "--depth",
+    "0"
+   ],
+   "notes": "Maintainer's own tool (see disclosure). Installed from the public manifest https://assets.nulldisk.app/releases/cli/latest.json (override with NULLDISK_CLI_MANIFEST); listed as pending while the download is not published. '--depth 0' prints only the root total (like du -s). 'size' is allocated bytes with hard links counted once. On NTFS, cluster rounding and resident files can differ from the Windows logical-byte reference.",
+   "method": null
+  },
+  "qdirstat": {
+   "name": "QDirStat",
+   "homepage": "https://github.com/shundhammer/qdirstat",
+   "track": "gui",
+   "metric": "allocated",
+   "pin": "apt (Ubuntu 24.04)",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "2.0-1",
+   "cmd": [
+    "/usr/bin/python3",
+    "{gui}/linux_atspi.py",
+    "qdirstat",
+    "{path}"
+   ],
+   "notes": null,
+   "method": "`qdirstat <dir>` under Xvfb. Completion: the app's own log (/tmp/qdirstat-$USER/qdirstat.log) gets 'Reading finished' for this process. Total: the root row's Size column, read via AT-SPI (human-readable)."
+  },
+  "k4dirstat": {
+   "name": "K4DirStat",
+   "homepage": "https://github.com/jeromerobert/k4dirstat",
+   "track": "gui",
+   "metric": "allocated",
+   "pin": "apt (Ubuntu 24.04)",
+   "status": "active",
+   "ok_exit": [
+    0
+   ],
+   "version": "3.4.3-1build3",
+   "cmd": [
+    "/usr/bin/python3",
+    "{gui}/linux_atspi.py",
+    "k4dirstat",
+    "{path}"
+   ],
+   "notes": null,
+   "method": "`k4dirstat <dir>` under Xvfb. Completion: status bar text becomes 'Finished. Elapsed time: \u2026' (AT-SPI). Total: the root row's Subtree Total column, read via AT-SPI (human-readable)."
+  }
+ },
+ "datasets": {
+  "tiny": {
+   "files": 150000,
+   "dirs": 2408,
+   "symlinks": 0,
+   "entries": 152408,
+   "logical": 307072848,
+   "logical_dedup": 307072848,
+   "logical_with_dirs": 316940112,
+   "logical_with_dirs_dedup": 316940112,
+   "alloc_du": 624111616,
+   "alloc_files_dedup": 614244352,
+   "alloc_nodedup": 624111616,
+   "alloc_files_nodedup": 614244352,
+   "hardlinked_inodes": 0,
+   "manifest_sha256": "3711ca3f4a185e3a7c47e16a5eb67d978c11396bdd06762c9daf6b00a9f7e74f"
+  },
+  "deep": {
+   "files": 800,
+   "dirs": 400,
+   "symlinks": 0,
+   "entries": 1200,
+   "logical": 804985,
+   "logical_dedup": 804985,
+   "logical_with_dirs": 2447481,
+   "logical_with_dirs_dedup": 2447481,
+   "alloc_du": 4919296,
+   "alloc_files_dedup": 3276800,
+   "alloc_nodedup": 4919296,
+   "alloc_files_nodedup": 3276800,
+   "hardlinked_inodes": 0,
+   "manifest_sha256": "511f3be6d3b3edd9ab5e1f03b701dd88b7f9d4a5d65426667a1a611bf5807f3a"
+  },
+  "wide": {
+   "files": 50000,
+   "dirs": 1,
+   "symlinks": 0,
+   "entries": 50001,
+   "logical": 12787907,
+   "logical_dedup": 12787907,
+   "logical_with_dirs": 13869251,
+   "logical_with_dirs_dedup": 13869251,
+   "alloc_du": 205377536,
+   "alloc_files_dedup": 204292096,
+   "alloc_nodedup": 205377536,
+   "alloc_files_nodedup": 204292096,
+   "hardlinked_inodes": 0,
+   "manifest_sha256": "58e5155c70835b871958d906bdeeefc7b62b43e016ad8409963e8302a076122e"
+  },
+  "mixed": {
+   "files": 13217,
+   "dirs": 149,
+   "symlinks": 204,
+   "entries": 13366,
+   "logical": 10199247904,
+   "logical_dedup": 9806031904,
+   "logical_with_dirs": 10200124448,
+   "logical_with_dirs_dedup": 9806908448,
+   "alloc_du": 1227251712,
+   "alloc_files_dedup": 1226375168,
+   "alloc_nodedup": 1620467712,
+   "alloc_files_nodedup": 1619591168,
+   "hardlinked_inodes": 2000,
+   "manifest_sha256": "d94b3439ba6a320d28cc108306db28c064ec0f0c4e2160b70e407b361fd2c21c"
+  },
+  "node_modules": {
+   "files": 11351,
+   "dirs": 1628,
+   "symlinks": 37,
+   "entries": 12979,
+   "logical": 111167506,
+   "logical_dedup": 111167506,
+   "logical_with_dirs": 117942290,
+   "logical_with_dirs_dedup": 117942290,
+   "alloc_du": 150835200,
+   "alloc_files_dedup": 144056320,
+   "alloc_nodedup": 150835200,
+   "alloc_files_nodedup": 144056320,
+   "hardlinked_inodes": 0,
+   "manifest_sha256": "8b62583695b0378af24cdbd51fee78c7e85ec1a1cb99a3c71796a79df33c6591"
+  },
+  "linux_kernel": {
+   "files": 81766,
+   "dirs": 5317,
+   "symlinks": 63,
+   "entries": 87083,
+   "logical": 1353528289,
+   "logical_dedup": 1353528289,
+   "logical_with_dirs": 1375900641,
+   "logical_with_dirs_dedup": 1375900641,
+   "alloc_du": 1570394112,
+   "alloc_files_dedup": 1548017664,
+   "alloc_nodedup": 1570394112,
+   "alloc_files_nodedup": 1548017664,
+   "hardlinked_inodes": 0,
+   "manifest_sha256": "d6422c2eb33771485e75802d3c23455be15e271663d410c8b08537ae1317ac3e"
+  }
+ },
+ "results": [
+  {
+   "tool": "du",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 20795392,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "609484\t/mnt/dsb/tiny/tree\n",
+   "warm": {
+    "median_s": 0.411339773,
+    "mean_s": 0.41094051579999996,
+    "stddev_s": 0.006121901071265994,
+    "min_s": 0.40060636800000005,
+    "max_s": 0.420178496,
+    "runs": 10,
+    "times_s": [
+     0.402431814,
+     0.420178496,
+     0.41632436300000003,
+     0.416534347,
+     0.41266615700000003,
+     0.41062703300000003,
+     0.40060636800000005,
+     0.40953221300000003,
+     0.408451854,
+     0.412052513
+    ],
+    "user_s": 0.0927836,
+    "system_s": 0.33118080000000005,
+    "peak_rss_median_bytes": 20910080.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 1.720885996,
+    "mean_s": 1.7355025768,
+    "stddev_s": 0.06907527125678965,
+    "min_s": 1.658924243,
+    "max_s": 1.8456866230000002,
+    "runs": 5,
+    "times_s": [
+     1.658924243,
+     1.720885996,
+     1.707476023,
+     1.8456866230000002,
+     1.7445399990000001
+    ],
+    "user_s": 0.1243522,
+    "system_s": 1.132344,
+    "peak_rss_median_bytes": 20336640.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 79,
+    "disk_samples": 80,
+    "peak_tree_rss_bytes": 15945728,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1851392,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "624111616\n",
+   "warm": {
+    "median_s": 0.2121018245,
+    "mean_s": 0.21391200189999998,
+    "stddev_s": 0.003810240888227426,
+    "min_s": 0.21139251,
+    "max_s": 0.22297597300000002,
+    "runs": 10,
+    "times_s": [
+     0.21208907600000002,
+     0.211847843,
+     0.214084937,
+     0.218461812,
+     0.21197944100000002,
+     0.212114573,
+     0.211758156,
+     0.21139251,
+     0.21241569800000001,
+     0.22297597300000002
+    ],
+    "user_s": 0.2207325,
+    "system_s": 0.6193971,
+    "peak_rss_median_bytes": 1757184.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.44908692400000005,
+    "mean_s": 0.4493955518,
+    "stddev_s": 0.00803030051614853,
+    "min_s": 0.437029622,
+    "max_s": 0.45732714,
+    "runs": 5,
+    "times_s": [
+     0.45732714,
+     0.44908692400000005,
+     0.45568962900000004,
+     0.447844444,
+     0.437029622
+    ],
+    "user_s": 0.167231,
+    "system_s": 1.5632971999999998,
+    "peak_rss_median_bytes": 1716224.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 16,
+    "disk_samples": 16,
+    "peak_tree_rss_bytes": 1851392,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 34246656,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "624111616B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.38451498250000005,
+    "mean_s": 0.38437442090000007,
+    "stddev_s": 0.006556540992415037,
+    "min_s": 0.3726573,
+    "max_s": 0.396673315,
+    "runs": 10,
+    "times_s": [
+     0.38571999100000004,
+     0.3726573,
+     0.38218429000000004,
+     0.389823774,
+     0.378704319,
+     0.396673315,
+     0.38075111500000003,
+     0.383309974,
+     0.38589820300000005,
+     0.388021928
+    ],
+    "user_s": 0.3956781,
+    "system_s": 0.8044496999999999,
+    "peak_rss_median_bytes": 34478080.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.736163173,
+    "mean_s": 0.7356540280000001,
+    "stddev_s": 0.007369998072799085,
+    "min_s": 0.7264176670000001,
+    "max_s": 0.7454442640000001,
+    "runs": 5,
+    "times_s": [
+     0.739322766,
+     0.7454442640000001,
+     0.736163173,
+     0.7309222700000001,
+     0.7264176670000001
+    ],
+    "user_s": 0.2861666,
+    "system_s": 1.782065,
+    "peak_rss_median_bytes": 34398208.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 69,
+    "disk_samples": 69,
+    "peak_tree_rss_bytes": 32890880,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3461120,
+   "reported_bytes": 624107520,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": -0.001,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "   9580544 b d2c\n   9580544 b d31\n   9580544 b d38\n   9584640 b d2a\n   9584640 b d2d\n   9584640 b d2e\n   9584640 b d32\n   9584640 b d33\n   9584640 b d36\n   9584640 b d37\n   9584640 b d39\n   9584640 b d3a\n   9584640 b d3d\n   9584640 b d3f\n   9588736 b d28\n   9588736 b d29\n   9588736 b d2b\n   9588736 ",
+   "warm": {
+    "median_s": 0.32135175850000003,
+    "mean_s": 0.3221706339,
+    "stddev_s": 0.006304519676197283,
+    "min_s": 0.314746028,
+    "max_s": 0.333851946,
+    "runs": 10,
+    "times_s": [
+     0.327985368,
+     0.31626352,
+     0.319918527,
+     0.327932671,
+     0.333851946,
+     0.31474826300000003,
+     0.321989481,
+     0.323556499,
+     0.314746028,
+     0.32071403600000004
+    ],
+    "user_s": 0.4882446000000001,
+    "system_s": 0.6700897,
+    "peak_rss_median_bytes": 3997696.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.7085850920000001,
+    "mean_s": 0.7094403428000001,
+    "stddev_s": 0.01363908368487933,
+    "min_s": 0.691079946,
+    "max_s": 0.7253995280000001,
+    "runs": 5,
+    "times_s": [
+     0.7025168220000001,
+     0.691079946,
+     0.719620326,
+     0.7253995280000001,
+     0.7085850920000001
+    ],
+    "user_s": 0.3912806,
+    "system_s": 1.676549,
+    "peak_rss_median_bytes": 3461120.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 51,
+    "disk_samples": 52,
+    "peak_tree_rss_bytes": 3670016,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624107520,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": -0.001,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 21532672,
+   "reported_bytes": 614244352,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": -1.581,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "614244352 tree\n",
+   "warm": {
+    "median_s": 0.1855966755,
+    "mean_s": 0.1862410215,
+    "stddev_s": 0.0039115297661350456,
+    "min_s": 0.18130378900000002,
+    "max_s": 0.193284794,
+    "runs": 10,
+    "times_s": [
+     0.18407672900000002,
+     0.185719626,
+     0.18872929600000002,
+     0.185473725,
+     0.190732212,
+     0.18276192200000002,
+     0.18130378900000002,
+     0.188111832,
+     0.18221629,
+     0.193284794
+    ],
+    "user_s": 0.19033269999999997,
+    "system_s": 0.4633905999999999,
+    "peak_rss_median_bytes": 22079488.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.5938537740000001,
+    "mean_s": 0.5956494774000001,
+    "stddev_s": 0.0036738173686345402,
+    "min_s": 0.591933786,
+    "max_s": 0.600599989,
+    "runs": 5,
+    "times_s": [
+     0.5984090280000001,
+     0.600599989,
+     0.5938537740000001,
+     0.591933786,
+     0.59345081
+    ],
+    "user_s": 0.228249,
+    "system_s": 1.5744244,
+    "peak_rss_median_bytes": 21217280.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 36,
+    "disk_samples": 37,
+    "peak_tree_rss_bytes": 22265856,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 612933632,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": -1.791,
+     "closest_semantics": null
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 573440,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.31526918600000003,
+    "mean_s": 0.3149537369,
+    "stddev_s": 0.001016207384734084,
+    "min_s": 0.31342330100000004,
+    "max_s": 0.31598880900000004,
+    "runs": 10,
+    "times_s": [
+     0.31595699,
+     0.313877944,
+     0.31581288,
+     0.315125191,
+     0.31598880900000004,
+     0.31541318100000004,
+     0.31572195200000003,
+     0.31342330100000004,
+     0.314708239,
+     0.31350888200000004
+    ],
+    "user_s": 0.033022800000000005,
+    "system_s": 0.2808826,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 1.5460386050000001,
+    "mean_s": 1.547607389,
+    "stddev_s": 0.01486141228156269,
+    "min_s": 1.532186571,
+    "max_s": 1.567102204,
+    "runs": 5,
+    "times_s": [
+     1.557756487,
+     1.567102204,
+     1.532186571,
+     1.5460386050000001,
+     1.534953078
+    ],
+    "user_s": 0.0371722,
+    "system_s": 1.0581318,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 58,
+    "disk_samples": 59,
+    "peak_tree_rss_bytes": 598016,
+    "peak_disk_bytes": 7716864,
+    "retained_disk_bytes": 7716864,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1585152,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "624111616 \u250c\u2500\u2500/mnt/dsb/tiny/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.2092862695,
+    "mean_s": 0.2100005443,
+    "stddev_s": 0.0038578127295150343,
+    "min_s": 0.20389673300000002,
+    "max_s": 0.21724836800000003,
+    "runs": 10,
+    "times_s": [
+     0.21724836800000003,
+     0.206823198,
+     0.210197442,
+     0.209671888,
+     0.20890065100000002,
+     0.214519483,
+     0.207680094,
+     0.208754618,
+     0.20389673300000002,
+     0.21231296800000002
+    ],
+    "user_s": 0.2035754,
+    "system_s": 0.557228,
+    "peak_rss_median_bytes": 1695744.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.583809507,
+    "mean_s": 0.6062084338,
+    "stddev_s": 0.06816697905776882,
+    "min_s": 0.566281339,
+    "max_s": 0.726939804,
+    "runs": 5,
+    "times_s": [
+     0.566773282,
+     0.566281339,
+     0.583809507,
+     0.726939804,
+     0.587238237
+    ],
+    "user_s": 0.1767922,
+    "system_s": 1.5614827999999998,
+    "peak_rss_median_bytes": 1843200.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 42,
+    "disk_samples": 42,
+    "peak_tree_rss_bytes": 1949696,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 102744064,
+   "reported_bytes": 614244352,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": -1.581,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "614244352 B   tree\n  9699328 B   d03\n  9699328 B   d0c\n  9699328 B   d10\n  9699328 B   d11\n  9699328 B   d16\n  9699328 B   d0b\n  9699328 B   d25\n  9699328 B   d12\n  9699328 B   d0f\n  9699328 B   d22\n  9699328 B   d26\n  9699328 B   d01\n  9699328 B   d21\n  9699328 B   d00\n  9699328 B   d1f\n  9699328 B",
+   "warm": {
+    "median_s": 0.374517074,
+    "mean_s": 0.3749675478,
+    "stddev_s": 0.003352977587311935,
+    "min_s": 0.369556001,
+    "max_s": 0.379840122,
+    "runs": 10,
+    "times_s": [
+     0.378821954,
+     0.369556001,
+     0.37455667000000004,
+     0.37437462800000004,
+     0.37451409700000005,
+     0.37176491700000003,
+     0.379840122,
+     0.374520051,
+     0.372661157,
+     0.37906588100000005
+    ],
+    "user_s": 0.6255002,
+    "system_s": 0.5597460999999999,
+    "peak_rss_median_bytes": 102719488.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.8236788,
+    "mean_s": 0.8277402779999999,
+    "stddev_s": 0.009497112754469957,
+    "min_s": 0.819539326,
+    "max_s": 0.840671684,
+    "runs": 5,
+    "times_s": [
+     0.8236788,
+     0.820003616,
+     0.819539326,
+     0.834807964,
+     0.840671684
+    ],
+    "user_s": 0.5692088,
+    "system_s": 1.7817352,
+    "peak_rss_median_bytes": 102739968.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 56,
+    "disk_samples": 57,
+    "peak_tree_rss_bytes": 103112704,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 614244352,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": -1.581,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "tiny",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3649536,
+   "reported_bytes": 624111616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/tiny/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":624111616,\"fileCount\":150000,\"modificationDate\":\"2026-12-30T11:33:",
+   "warm": {
+    "median_s": 0.104455448,
+    "mean_s": 0.10487332070000002,
+    "stddev_s": 0.0012125146123218532,
+    "min_s": 0.10360427200000001,
+    "max_s": 0.10651528800000001,
+    "runs": 10,
+    "times_s": [
+     0.104086256,
+     0.10360427200000001,
+     0.10588021800000001,
+     0.103846356,
+     0.10482464000000001,
+     0.10651528800000001,
+     0.106202853,
+     0.10626959700000001,
+     0.103718185,
+     0.10378554200000001
+    ],
+    "user_s": 0.0260849,
+    "system_s": 0.3532992,
+    "peak_rss_median_bytes": 3903488.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.38950954400000004,
+    "mean_s": 0.3894069678,
+    "stddev_s": 0.004202943530067668,
+    "min_s": 0.38301224300000003,
+    "max_s": 0.394621745,
+    "runs": 5,
+    "times_s": [
+     0.38950954400000004,
+     0.390941054,
+     0.394621745,
+     0.388950253,
+     0.38301224300000003
+    ],
+    "user_s": 0.034586399999999996,
+    "system_s": 1.379675,
+    "peak_rss_median_bytes": 3764224.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 8,
+    "disk_samples": 9,
+    "peak_tree_rss_bytes": 4214784,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 624111616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "tiny",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 86298624,
+   "reported_bytes": 624112435,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 624112435, \"elapsed_s\": 2.724785, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 86298624, \"poll_s\": 0.02, \"displayed\": \"  595.2 MB\"}\n",
+   "harness": {
+    "elapsed_s": 2.724785,
+    "signal": "log: Reading finished",
+    "displayed": "  595.2 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.967192,
+    "mean_s": 0.9692871999999999,
+    "stddev_s": 0.006604104965852691,
+    "min_s": 0.966808,
+    "max_s": 0.988071,
+    "runs": 10,
+    "times_s": [
+     0.988071,
+     0.96716,
+     0.967053,
+     0.967158,
+     0.967698,
+     0.966808,
+     0.967409,
+     0.967224,
+     0.967236,
+     0.967055
+    ],
+    "user_s": 0.1694714,
+    "system_s": 0.060141499999999994,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.5954324855000002,
+     "mean_s": 1.5927590863,
+     "stddev_s": 0.020684882654325675,
+     "min_s": 1.565925703,
+     "max_s": 1.627539038,
+     "times_s": [
+      1.627539038,
+      1.567339724,
+      1.585149245,
+      1.569417097,
+      1.604759792,
+      1.5933036870000001,
+      1.611609245,
+      1.604986048,
+      1.5975612840000002,
+      1.565925703
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 3.491659,
+    "mean_s": 3.4998484,
+    "stddev_s": 0.03291691422050371,
+    "min_s": 3.471786,
+    "max_s": 3.551129,
+    "runs": 5,
+    "times_s": [
+     3.551129,
+     3.473139,
+     3.511529,
+     3.471786,
+     3.491659
+    ],
+    "user_s": 0.1785184,
+    "system_s": 0.08116179999999999,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 4.233714973,
+     "mean_s": 4.229403098800001,
+     "stddev_s": 0.016903968822758953,
+     "min_s": 4.206899292,
+     "max_s": 4.251090202,
+     "times_s": [
+      4.251090202,
+      4.219243483,
+      4.206899292,
+      4.233714973,
+      4.236067544
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 291,
+    "disk_samples": 308,
+    "peak_tree_rss_bytes": 89411584,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 624112435,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "tiny",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 132747264,
+   "reported_bytes": 624112435,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 624111616,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 624112435, \"elapsed_s\": 1.556061, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.808\", \"peak_rss_bytes\": 132747264, \"poll_s\": 0.02, \"displayed\": \" 595.2 MB\"}\n",
+   "harness": {
+    "elapsed_s": 1.556061,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.808",
+    "displayed": " 595.2 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.958952,
+    "mean_s": 0.9566789,
+    "stddev_s": 0.008877586839901922,
+    "min_s": 0.931984,
+    "max_s": 0.962484,
+    "runs": 10,
+    "times_s": [
+     0.960882,
+     0.931984,
+     0.956277,
+     0.959785,
+     0.958155,
+     0.961577,
+     0.957741,
+     0.962484,
+     0.959526,
+     0.958378
+    ],
+    "user_s": 0.13712249999999998,
+    "system_s": 0.045222200000000004,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.3816965385,
+     "mean_s": 1.3794528842,
+     "stddev_s": 0.011441333216036546,
+     "min_s": 1.360367209,
+     "max_s": 1.392301045,
+     "times_s": [
+      1.375006811,
+      1.384029479,
+      1.362075154,
+      1.390571391,
+      1.392301045,
+      1.360367209,
+      1.3828138920000002,
+      1.391725276,
+      1.380579185,
+      1.3750594
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 2.664537,
+    "mean_s": 2.669188,
+    "stddev_s": 0.03033845587698889,
+    "min_s": 2.632625,
+    "max_s": 2.702599,
+    "runs": 5,
+    "times_s": [
+     2.702599,
+     2.697343,
+     2.664537,
+     2.648836,
+     2.632625
+    ],
+    "user_s": 0.144121,
+    "system_s": 0.058040999999999995,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 3.178378039,
+     "mean_s": 3.1801399104000003,
+     "stddev_s": 0.0349791949868471,
+     "min_s": 3.142472822,
+     "max_s": 3.232982576,
+     "times_s": [
+      3.190607916,
+      3.232982576,
+      3.178378039,
+      3.156258199,
+      3.142472822
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 153,
+    "disk_samples": 169,
+    "peak_tree_rss_bytes": 133218304,
+    "peak_disk_bytes": 10555392,
+    "retained_disk_bytes": 10555392,
+    "reported_bytes": 624112435,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 624111616,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "du",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 9981952,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "4804\t/mnt/dsb/deep/tree\n",
+   "warm": {
+    "median_s": 0.0317165725,
+    "mean_s": 0.0315500457,
+    "stddev_s": 0.0018313694236202376,
+    "min_s": 0.027979289,
+    "max_s": 0.034277542,
+    "runs": 10,
+    "times_s": [
+     0.033731519,
+     0.031988703,
+     0.027979289,
+     0.031030698000000002,
+     0.034277542,
+     0.031650999,
+     0.031342641000000004,
+     0.032220638,
+     0.029496282000000002,
+     0.031782146000000004
+    ],
+    "user_s": 0.0024784,
+    "system_s": 0.0097093,
+    "peak_rss_median_bytes": 10209280.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.12596469300000002,
+    "mean_s": 0.1132592572,
+    "stddev_s": 0.030564525641969636,
+    "min_s": 0.059309297000000004,
+    "max_s": 0.13418395500000002,
+    "runs": 5,
+    "times_s": [
+     0.059309297000000004,
+     0.13418395500000002,
+     0.12661635300000001,
+     0.120221988,
+     0.12596469300000002
+    ],
+    "user_s": 0.005332999999999999,
+    "system_s": 0.027132999999999997,
+    "peak_rss_median_bytes": 10153984.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 5,
+    "disk_samples": 5,
+    "peak_tree_rss_bytes": 9650176,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3555328,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "4919296\n",
+   "warm": {
+    "median_s": 0.035309195,
+    "mean_s": 0.0354175199,
+    "stddev_s": 0.00045896261800171576,
+    "min_s": 0.034783279,
+    "max_s": 0.036272591,
+    "runs": 10,
+    "times_s": [
+     0.035481838,
+     0.035890426,
+     0.03580769,
+     0.036272591,
+     0.035136093,
+     0.035084766,
+     0.035136552,
+     0.03549286,
+     0.035089104,
+     0.034783279
+    ],
+    "user_s": 0.0224783,
+    "system_s": 0.11131899999999999,
+    "peak_rss_median_bytes": 3633152.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.12578023700000002,
+    "mean_s": 0.12514155740000002,
+    "stddev_s": 0.004279647168744671,
+    "min_s": 0.119957693,
+    "max_s": 0.130847254,
+    "runs": 5,
+    "times_s": [
+     0.12203614900000001,
+     0.12708645400000002,
+     0.119957693,
+     0.130847254,
+     0.12578023700000002
+    ],
+    "user_s": 0.0441878,
+    "system_s": 0.17829659999999997,
+    "peak_rss_median_bytes": 3686400.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 6,
+    "disk_samples": 7,
+    "peak_tree_rss_bytes": 3985408,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 4706304,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "4919296B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.046960455500000005,
+    "mean_s": 0.0471571544,
+    "stddev_s": 0.0009787813465518354,
+    "min_s": 0.045582033,
+    "max_s": 0.048615450000000004,
+    "runs": 10,
+    "times_s": [
+     0.047096370000000005,
+     0.046564655,
+     0.045582033,
+     0.046465901000000004,
+     0.046824541000000004,
+     0.048615450000000004,
+     0.048382322000000005,
+     0.048199197000000006,
+     0.046489025,
+     0.04735205
+    ],
+    "user_s": 0.0175949,
+    "system_s": 0.1120866,
+    "peak_rss_median_bytes": 4665344.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.13691250200000002,
+    "mean_s": 0.13777006200000003,
+    "stddev_s": 0.005533053147162746,
+    "min_s": 0.129991571,
+    "max_s": 0.14473898300000002,
+    "runs": 5,
+    "times_s": [
+     0.136230564,
+     0.14097669000000002,
+     0.129991571,
+     0.13691250200000002,
+     0.14473898300000002
+    ],
+    "user_s": 0.02177,
+    "system_s": 0.13088639999999999,
+    "peak_rss_median_bytes": 3919872.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 8,
+    "disk_samples": 8,
+    "peak_tree_rss_bytes": 4919296,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2785280,
+   "reported_bytes": 4915200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": -0.083,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "   4915200 b d\n",
+   "warm": {
+    "median_s": 0.784801546,
+    "mean_s": 0.7876089414,
+    "stddev_s": 0.008424309860125516,
+    "min_s": 0.780712874,
+    "max_s": 0.8046699420000001,
+    "runs": 10,
+    "times_s": [
+     0.784908146,
+     0.784694946,
+     0.780712874,
+     0.785191006,
+     0.8046699420000001,
+     0.801777319,
+     0.7821258440000001,
+     0.7823998750000001,
+     0.786351754,
+     0.783257708
+    ],
+    "user_s": 0.026760600000000002,
+    "system_s": 0.7723850999999999,
+    "peak_rss_median_bytes": 3080192.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.900858763,
+    "mean_s": 0.8995792568000001,
+    "stddev_s": 0.008988751012608934,
+    "min_s": 0.8873669590000001,
+    "max_s": 0.9122408120000001,
+    "runs": 5,
+    "times_s": [
+     0.8964122750000001,
+     0.9010174750000001,
+     0.900858763,
+     0.9122408120000001,
+     0.8873669590000001
+    ],
+    "user_s": 0.0248682,
+    "system_s": 0.791141,
+    "peak_rss_median_bytes": 2973696.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 148,
+    "disk_samples": 149,
+    "peak_tree_rss_bytes": 3149824,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4915200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": -0.083,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 17965056,
+   "reported_bytes": 3276800,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": -33.389,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "  3276800 tree\n",
+   "warm": {
+    "median_s": 0.0260402155,
+    "mean_s": 0.026048446000000003,
+    "stddev_s": 0.0009666511935606471,
+    "min_s": 0.024285668,
+    "max_s": 0.027854345000000003,
+    "runs": 10,
+    "times_s": [
+     0.027064375,
+     0.025412429,
+     0.025566287,
+     0.027854345000000003,
+     0.025622683,
+     0.02638389,
+     0.024285668,
+     0.025881298,
+     0.026199133000000003,
+     0.026214352000000003
+    ],
+    "user_s": 0.0082082,
+    "system_s": 0.0341534,
+    "peak_rss_median_bytes": 17461248.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.157832616,
+    "mean_s": 0.1568643934,
+    "stddev_s": 0.003306793854800794,
+    "min_s": 0.151786524,
+    "max_s": 0.159860327,
+    "runs": 5,
+    "times_s": [
+     0.151786524,
+     0.159347585,
+     0.155494915,
+     0.159860327,
+     0.157832616
+    ],
+    "user_s": 0.0116066,
+    "system_s": 0.06210239999999999,
+    "peak_rss_median_bytes": 17612800.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 13,
+    "disk_samples": 14,
+    "peak_tree_rss_bytes": 17141760,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 3276800,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": -33.389,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1097728,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.005812033,
+    "mean_s": 0.005871395199999999,
+    "stddev_s": 0.00014368440846351815,
+    "min_s": 0.005748574,
+    "max_s": 0.006113067000000001,
+    "runs": 10,
+    "times_s": [
+     0.005834385,
+     0.006107096,
+     0.00583683,
+     0.005760396,
+     0.005748574,
+     0.005766037000000001,
+     0.0057896810000000005,
+     0.005769433,
+     0.005988453,
+     0.006113067000000001
+    ],
+    "user_s": 0.0007032,
+    "system_s": 0.0048368,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.08165401900000001,
+    "mean_s": 0.0843363968,
+    "stddev_s": 0.006103270385345032,
+    "min_s": 0.07835995600000001,
+    "max_s": 0.092903594,
+    "runs": 5,
+    "times_s": [
+     0.08165401900000001,
+     0.092903594,
+     0.080339586,
+     0.08842482900000001,
+     0.07835995600000001
+    ],
+    "user_s": 0.0017086,
+    "system_s": 0.018438,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 1,
+    "disk_samples": 2,
+    "peak_tree_rss_bytes": 712704,
+    "peak_disk_bytes": 53248,
+    "retained_disk_bytes": 53248,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2895872,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "4919296 \u250c\u2500\u2500/mnt/dsb/deep/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.03089247,
+    "mean_s": 0.030769154000000003,
+    "stddev_s": 0.0004523547281820618,
+    "min_s": 0.029842572,
+    "max_s": 0.031456978000000003,
+    "runs": 10,
+    "times_s": [
+     0.031087666000000003,
+     0.030871641000000002,
+     0.030956721000000003,
+     0.030284571000000003,
+     0.030913299,
+     0.030916174,
+     0.030493793,
+     0.030868125000000003,
+     0.029842572,
+     0.031456978000000003
+    ],
+    "user_s": 0.011566,
+    "system_s": 0.0776756,
+    "peak_rss_median_bytes": 3006464.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.117261476,
+    "mean_s": 0.11851530800000001,
+    "stddev_s": 0.004267055597760773,
+    "min_s": 0.115490457,
+    "max_s": 0.12597428600000002,
+    "runs": 5,
+    "times_s": [
+     0.117261476,
+     0.115490457,
+     0.117766512,
+     0.11608380900000001,
+     0.12597428600000002
+    ],
+    "user_s": 0.0177644,
+    "system_s": 0.10947720000000001,
+    "peak_rss_median_bytes": 2895872.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 5,
+    "disk_samples": 6,
+    "peak_tree_rss_bytes": 3289088,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 5488640,
+   "reported_bytes": 3276800,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": -33.389,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "3276800 B   tree\n3276800 B   d\n\n400 directories, 800 files\n",
+   "warm": {
+    "median_s": 0.054344114,
+    "mean_s": 0.054710190100000014,
+    "stddev_s": 0.0013115867312337912,
+    "min_s": 0.053330033000000006,
+    "max_s": 0.057076094,
+    "runs": 10,
+    "times_s": [
+     0.056711481,
+     0.057076094,
+     0.05364323,
+     0.053330033000000006,
+     0.05536125,
+     0.053345563000000006,
+     0.054189394,
+     0.054410969000000003,
+     0.054277259,
+     0.054756628
+    ],
+    "user_s": 0.018497499999999993,
+    "system_s": 0.05593290000000001,
+    "peak_rss_median_bytes": 5410816.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.14596045900000001,
+    "mean_s": 0.1471843056,
+    "stddev_s": 0.004185027892316469,
+    "min_s": 0.142618091,
+    "max_s": 0.15326097800000002,
+    "runs": 5,
+    "times_s": [
+     0.142618091,
+     0.15326097800000002,
+     0.14596045900000001,
+     0.149358617,
+     0.144723383
+    ],
+    "user_s": 0.023634199999999998,
+    "system_s": 0.080305,
+    "peak_rss_median_bytes": 5488640.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 11,
+    "disk_samples": 11,
+    "peak_tree_rss_bytes": 5664768,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 3276800,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": -33.389,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "deep",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1875968,
+   "reported_bytes": 4919296,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/deep/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":4919296,\"fileCount\":800,\"modificationDate\":\"2026-12-30T11:36:33Z\",",
+   "warm": {
+    "median_s": 0.006389635500000001,
+    "mean_s": 0.006552375300000001,
+    "stddev_s": 0.001054812313845248,
+    "min_s": 0.005522631,
+    "max_s": 0.009089376,
+    "runs": 10,
+    "times_s": [
+     0.00748474,
+     0.009089376,
+     0.006046573,
+     0.006305538,
+     0.005842509,
+     0.006626505,
+     0.006479764000000001,
+     0.006473733000000001,
+     0.005522631,
+     0.005652384000000001
+    ],
+    "user_s": 0.0005924999999999999,
+    "system_s": 0.0053655000000000005,
+    "peak_rss_median_bytes": 2093056.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.089942884,
+    "mean_s": 0.0889321844,
+    "stddev_s": 0.005345369438118266,
+    "min_s": 0.08302812400000001,
+    "max_s": 0.0963793,
+    "runs": 5,
+    "times_s": [
+     0.089942884,
+     0.08302812400000001,
+     0.0963793,
+     0.090793148,
+     0.084517466
+    ],
+    "user_s": 0.000609,
+    "system_s": 0.0205056,
+    "peak_rss_median_bytes": 3018752.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 3,
+    "disk_samples": 3,
+    "peak_tree_rss_bytes": 2015232,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 4919296,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "deep",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 44154880,
+   "reported_bytes": 4928307,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.183,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 4928307, \"elapsed_s\": 1.398252, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 44154880, \"poll_s\": 0.02, \"displayed\": \"  4.7 MB\"}\n",
+   "harness": {
+    "elapsed_s": 1.398252,
+    "signal": "log: Reading finished",
+    "displayed": "  4.7 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.201942,
+    "mean_s": 0.20197579999999998,
+    "stddev_s": 0.00010080542313453983,
+    "min_s": 0.201873,
+    "max_s": 0.202177,
+    "runs": 10,
+    "times_s": [
+     0.201904,
+     0.201898,
+     0.201946,
+     0.20211,
+     0.201873,
+     0.202033,
+     0.201938,
+     0.202177,
+     0.201901,
+     0.201978
+    ],
+    "user_s": 0.0910599,
+    "system_s": 0.024867499999999997,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.38557830200000004,
+     "mean_s": 0.38448923809999996,
+     "stddev_s": 0.00431291005846915,
+     "min_s": 0.374146861,
+     "max_s": 0.38809646400000003,
+     "times_s": [
+      0.38158804100000004,
+      0.38794951,
+      0.38470273400000005,
+      0.38284329500000003,
+      0.38809646400000003,
+      0.383818598,
+      0.38645387000000003,
+      0.387500614,
+      0.38779239400000004,
+      0.374146861
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 1.498845,
+    "mean_s": 1.490142,
+    "stddev_s": 0.05565003873314017,
+    "min_s": 1.395454,
+    "max_s": 1.539841,
+    "runs": 5,
+    "times_s": [
+     1.497849,
+     1.518721,
+     1.539841,
+     1.498845,
+     1.395454
+    ],
+    "user_s": 0.098314,
+    "system_s": 0.0384096,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.769659859,
+     "mean_s": 1.7662463368,
+     "stddev_s": 0.05867502114009375,
+     "min_s": 1.669060349,
+     "max_s": 1.815831673,
+     "times_s": [
+      1.769659859,
+      1.809307821,
+      1.815831673,
+      1.767371982,
+      1.669060349
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 159,
+    "disk_samples": 175,
+    "peak_tree_rss_bytes": 89624576,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 4928307,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.183,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "deep",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 103964672,
+   "reported_bytes": 4928307,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 4919296,
+    "diff_pct": 0.183,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 4928307, \"elapsed_s\": 0.49377, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.074\", \"peak_rss_bytes\": 103964672, \"poll_s\": 0.02, \"displayed\": \" 4.7 MB\"}\n",
+   "harness": {
+    "elapsed_s": 0.49377,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.074",
+    "displayed": " 4.7 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.23067500000000002,
+    "mean_s": 0.2307235,
+    "stddev_s": 0.00042904499893497413,
+    "min_s": 0.230015,
+    "max_s": 0.231518,
+    "runs": 10,
+    "times_s": [
+     0.230793,
+     0.23116,
+     0.231518,
+     0.230422,
+     0.230475,
+     0.230583,
+     0.230767,
+     0.230015,
+     0.230475,
+     0.231027
+    ],
+    "user_s": 0.08119610000000001,
+    "system_s": 0.0190709,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.34612252750000005,
+     "mean_s": 0.34669208780000005,
+     "stddev_s": 0.0016137016078728683,
+     "min_s": 0.34518987,
+     "max_s": 0.350404716,
+     "times_s": [
+      0.34597598300000004,
+      0.347934892,
+      0.347434917,
+      0.345792651,
+      0.34539629800000005,
+      0.34532619800000003,
+      0.34518987,
+      0.347196281,
+      0.346269072,
+      0.350404716
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 0.674186,
+    "mean_s": 0.6787713999999999,
+    "stddev_s": 0.020388181792401223,
+    "min_s": 0.656775,
+    "max_s": 0.709836,
+    "runs": 5,
+    "times_s": [
+     0.66697,
+     0.68609,
+     0.674186,
+     0.656775,
+     0.709836
+    ],
+    "user_s": 0.0886264,
+    "system_s": 0.0290572,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.883475988,
+     "mean_s": 0.8865721728,
+     "stddev_s": 0.020129491259273685,
+     "min_s": 0.863014185,
+     "max_s": 0.9180987330000001,
+     "times_s": [
+      0.8791147020000001,
+      0.8891572560000001,
+      0.883475988,
+      0.863014185,
+      0.9180987330000001
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 37,
+    "disk_samples": 52,
+    "peak_tree_rss_bytes": 104128512,
+    "peak_disk_bytes": 10551296,
+    "retained_disk_bytes": 10551296,
+    "reported_bytes": 4928307,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 4919296,
+     "diff_pct": 0.183,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "du",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 13312000,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "200564\t/mnt/dsb/wide/tree\n",
+   "warm": {
+    "median_s": 0.11589973650000002,
+    "mean_s": 0.1164446594,
+    "stddev_s": 0.001933369757148681,
+    "min_s": 0.114431105,
+    "max_s": 0.119821808,
+    "runs": 10,
+    "times_s": [
+     0.11454629100000001,
+     0.11443995200000001,
+     0.114431105,
+     0.11785879900000001,
+     0.11630635900000001,
+     0.11549311400000001,
+     0.117369761,
+     0.119821808,
+     0.11881405,
+     0.115365355
+    ],
+    "user_s": 0.0241792,
+    "system_s": 0.0920387,
+    "peak_rss_median_bytes": 13201408.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.6083492100000001,
+    "mean_s": 0.5936628502000001,
+    "stddev_s": 0.03470800513225511,
+    "min_s": 0.531598702,
+    "max_s": 0.610141779,
+    "runs": 5,
+    "times_s": [
+     0.531598702,
+     0.6083492100000001,
+     0.6081097910000001,
+     0.6101147690000001,
+     0.610141779
+    ],
+    "user_s": 0.031206,
+    "system_s": 0.4867912,
+    "peak_rss_median_bytes": 13148160.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 21,
+    "disk_samples": 22,
+    "peak_tree_rss_bytes": 12333056,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 6139904,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "205377536\n",
+   "warm": {
+    "median_s": 0.075519701,
+    "mean_s": 0.07565426190000002,
+    "stddev_s": 0.002130073761720337,
+    "min_s": 0.072511421,
+    "max_s": 0.080015732,
+    "runs": 10,
+    "times_s": [
+     0.080015732,
+     0.07780545,
+     0.07617053,
+     0.075204569,
+     0.07598320900000001,
+     0.072511421,
+     0.07338665200000001,
+     0.07442565400000001,
+     0.075373517,
+     0.075665885
+    ],
+    "user_s": 0.04086939999999999,
+    "system_s": 0.1442894,
+    "peak_rss_median_bytes": 5980160.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.263225608,
+    "mean_s": 0.2652588158,
+    "stddev_s": 0.004987816075209389,
+    "min_s": 0.261206893,
+    "max_s": 0.273834242,
+    "runs": 5,
+    "times_s": [
+     0.261206893,
+     0.273834242,
+     0.263225608,
+     0.26509128200000004,
+     0.26293605400000003
+    ],
+    "user_s": 0.041516399999999995,
+    "system_s": 0.6891912,
+    "peak_rss_median_bytes": 5910528.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 12,
+    "disk_samples": 13,
+    "peak_tree_rss_bytes": 6045696,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 13918208,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "205377536B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.1349586825,
+    "mean_s": 0.1364204256,
+    "stddev_s": 0.005731334931114455,
+    "min_s": 0.13081045300000002,
+    "max_s": 0.148595681,
+    "runs": 10,
+    "times_s": [
+     0.148595681,
+     0.134315301,
+     0.13081045300000002,
+     0.131319298,
+     0.135915733,
+     0.13560206400000002,
+     0.132581272,
+     0.14400284200000002,
+     0.133214268,
+     0.137847344
+    ],
+    "user_s": 0.105137,
+    "system_s": 0.23637789999999997,
+    "peak_rss_median_bytes": 14104576.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.31657466,
+    "mean_s": 0.33474962319999996,
+    "stddev_s": 0.04286442734693761,
+    "min_s": 0.310107835,
+    "max_s": 0.410768917,
+    "runs": 5,
+    "times_s": [
+     0.311754915,
+     0.31657466,
+     0.310107835,
+     0.324541789,
+     0.410768917
+    ],
+    "user_s": 0.0824672,
+    "system_s": 0.7408336,
+    "peak_rss_median_bytes": 13991936.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 27,
+    "disk_samples": 28,
+    "peak_tree_rss_bytes": 14200832,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3198976,
+   "reported_bytes": 205373440,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": -0.002,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": " 205373440 b wide\n",
+   "warm": {
+    "median_s": 0.127438944,
+    "mean_s": 0.12902862210000002,
+    "stddev_s": 0.017474667625696775,
+    "min_s": 0.110891048,
+    "max_s": 0.151872151,
+    "runs": 10,
+    "times_s": [
+     0.139827885,
+     0.143319,
+     0.149048809,
+     0.14219421100000001,
+     0.151872151,
+     0.110891048,
+     0.111003262,
+     0.11505000300000001,
+     0.114631545,
+     0.11244830700000001
+    ],
+    "user_s": 0.13624370000000002,
+    "system_s": 0.2335832,
+    "peak_rss_median_bytes": 3211264.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.291636728,
+    "mean_s": 0.289595457,
+    "stddev_s": 0.008549619778317412,
+    "min_s": 0.27836992,
+    "max_s": 0.30068141000000004,
+    "runs": 5,
+    "times_s": [
+     0.291636728,
+     0.284314604,
+     0.30068141000000004,
+     0.27836992,
+     0.29297462300000005
+    ],
+    "user_s": 0.11316419999999998,
+    "system_s": 0.7821776,
+    "peak_rss_median_bytes": 3047424.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 29,
+    "disk_samples": 30,
+    "peak_tree_rss_bytes": 3153920,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205373440,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": -0.002,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 26251264,
+   "reported_bytes": 204292096,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": -0.529,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "204292096 tree\n",
+   "warm": {
+    "median_s": 0.15805370700000002,
+    "mean_s": 0.15935624510000002,
+    "stddev_s": 0.004107596846633657,
+    "min_s": 0.15545951000000002,
+    "max_s": 0.16904318100000001,
+    "runs": 10,
+    "times_s": [
+     0.161699391,
+     0.159442565,
+     0.16904318100000001,
+     0.156213283,
+     0.157103821,
+     0.16222734500000002,
+     0.15728102300000002,
+     0.15545951000000002,
+     0.158826391,
+     0.15626594100000002
+    ],
+    "user_s": 0.0654024,
+    "system_s": 0.1244305,
+    "peak_rss_median_bytes": 26388480.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.693269047,
+    "mean_s": 0.6950783822,
+    "stddev_s": 0.007295394419099279,
+    "min_s": 0.688886792,
+    "max_s": 0.7073102450000001,
+    "runs": 5,
+    "times_s": [
+     0.6954840990000001,
+     0.693269047,
+     0.690441728,
+     0.7073102450000001,
+     0.688886792
+    ],
+    "user_s": 0.07590559999999999,
+    "system_s": 0.5467286,
+    "peak_rss_median_bytes": 26181632.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 35,
+    "disk_samples": 36,
+    "peak_tree_rss_bytes": 26136576,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 204292096,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": -0.529,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 573440,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.09839250000000001,
+    "mean_s": 0.0985860476,
+    "stddev_s": 0.0009686518495686205,
+    "min_s": 0.09746214900000001,
+    "max_s": 0.10026254100000001,
+    "runs": 10,
+    "times_s": [
+     0.099799918,
+     0.098000816,
+     0.09746214900000001,
+     0.10026254100000001,
+     0.09878418400000001,
+     0.09904826900000001,
+     0.09762258700000001,
+     0.09788551000000001,
+     0.09915571000000001,
+     0.09783879200000001
+    ],
+    "user_s": 0.0094726,
+    "system_s": 0.08858800000000001,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.579619921,
+    "mean_s": 0.5819601696,
+    "stddev_s": 0.01088952595024936,
+    "min_s": 0.5718927930000001,
+    "max_s": 0.60008951,
+    "runs": 5,
+    "times_s": [
+     0.575748471,
+     0.60008951,
+     0.582450153,
+     0.579619921,
+     0.5718927930000001
+    ],
+    "user_s": 0.0130804,
+    "system_s": 0.4831662,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 18,
+    "disk_samples": 19,
+    "peak_tree_rss_bytes": 593920,
+    "peak_disk_bytes": 2240512,
+    "retained_disk_bytes": 2240512,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3682304,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "205377536 \u250c\u2500\u2500/mnt/dsb/wide/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.068686784,
+    "mean_s": 0.069231661,
+    "stddev_s": 0.0015619347163513425,
+    "min_s": 0.067962742,
+    "max_s": 0.073250202,
+    "runs": 10,
+    "times_s": [
+     0.073250202,
+     0.069110683,
+     0.06867646000000001,
+     0.06841248400000001,
+     0.067962742,
+     0.068697108,
+     0.069080036,
+     0.070405521,
+     0.068352852,
+     0.068368522
+    ],
+    "user_s": 0.05666439999999999,
+    "system_s": 0.13881349999999998,
+    "peak_rss_median_bytes": 3792896.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.260910956,
+    "mean_s": 0.25812823819999997,
+    "stddev_s": 0.0064938420449333085,
+    "min_s": 0.24669657900000003,
+    "max_s": 0.262170941,
+    "runs": 5,
+    "times_s": [
+     0.262170941,
+     0.26171615800000003,
+     0.259146557,
+     0.24669657900000003,
+     0.260910956
+    ],
+    "user_s": 0.0466352,
+    "system_s": 0.6603122,
+    "peak_rss_median_bytes": 3682304.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 13,
+    "disk_samples": 13,
+    "peak_tree_rss_bytes": 3969024,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 35213312,
+   "reported_bytes": 204292096,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": -0.529,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "204292096 B   tree\n204292096 B   wide\n\n1 directory, 50000 files\n",
+   "warm": {
+    "median_s": 0.10094081700000002,
+    "mean_s": 0.10172486160000001,
+    "stddev_s": 0.0038675280470737146,
+    "min_s": 0.09636570900000001,
+    "max_s": 0.10786453300000001,
+    "runs": 10,
+    "times_s": [
+     0.10786453300000001,
+     0.09790884200000001,
+     0.107046289,
+     0.10084052700000001,
+     0.102255499,
+     0.099477282,
+     0.09920428,
+     0.09636570900000001,
+     0.10524454800000001,
+     0.101041107
+    ],
+    "user_s": 0.1300788,
+    "system_s": 0.18632100000000001,
+    "peak_rss_median_bytes": 35819520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.29300574500000004,
+    "mean_s": 0.29849654080000004,
+    "stddev_s": 0.021846653414984103,
+    "min_s": 0.277529746,
+    "max_s": 0.32919850500000003,
+    "runs": 5,
+    "times_s": [
+     0.31199056000000003,
+     0.32919850500000003,
+     0.277529746,
+     0.28075814800000004,
+     0.29300574500000004
+    ],
+    "user_s": 0.13762,
+    "system_s": 0.7941345999999999,
+    "peak_rss_median_bytes": 36970496.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 15,
+    "disk_samples": 16,
+    "peak_tree_rss_bytes": 36012032,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 204292096,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": -0.529,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "wide",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3387392,
+   "reported_bytes": 205377536,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/wide/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":205377536,\"fileCount\":50000,\"modificationDate\":\"2026-12-30T11:37:2",
+   "warm": {
+    "median_s": 0.041050165,
+    "mean_s": 0.0411455085,
+    "stddev_s": 0.0014149326950762045,
+    "min_s": 0.039098866,
+    "max_s": 0.043282610000000006,
+    "runs": 10,
+    "times_s": [
+     0.039645297,
+     0.040503178,
+     0.041776348000000005,
+     0.039098866,
+     0.041597152000000005,
+     0.041743866000000004,
+     0.043200256,
+     0.040310297,
+     0.040297215000000004,
+     0.043282610000000006
+    ],
+    "user_s": 0.0098912,
+    "system_s": 0.11127369999999999,
+    "peak_rss_median_bytes": 3670016.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.18360406,
+    "mean_s": 0.183986373,
+    "stddev_s": 0.0018310608489360664,
+    "min_s": 0.18230499900000002,
+    "max_s": 0.18699151,
+    "runs": 5,
+    "times_s": [
+     0.18420988900000002,
+     0.18360406,
+     0.18282140700000002,
+     0.18230499900000002,
+     0.18699151
+    ],
+    "user_s": 0.0105852,
+    "system_s": 0.6433426000000001,
+    "peak_rss_median_bytes": 4730880.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 5,
+    "disk_samples": 6,
+    "peak_tree_rss_bytes": 3264512,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 205377536,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "wide",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 58142720,
+   "reported_bytes": 205416038,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.019,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 205416038, \"elapsed_s\": 1.519459, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 58142720, \"poll_s\": 0.02, \"displayed\": \"  195.9 MB\"}\n",
+   "harness": {
+    "elapsed_s": 1.519459,
+    "signal": "log: Reading finished",
+    "displayed": "  195.9 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.302606,
+    "mean_s": 0.3006115,
+    "stddev_s": 0.006391828398649149,
+    "min_s": 0.282422,
+    "max_s": 0.30282,
+    "runs": 10,
+    "times_s": [
+     0.30282,
+     0.302734,
+     0.302566,
+     0.302634,
+     0.302535,
+     0.302685,
+     0.282422,
+     0.302507,
+     0.30261,
+     0.302602
+    ],
+    "user_s": 0.0921509,
+    "system_s": 0.025518999999999997,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.484448651,
+     "mean_s": 0.48494261540000005,
+     "stddev_s": 0.00803070867131257,
+     "min_s": 0.46924999300000003,
+     "max_s": 0.497507403,
+     "times_s": [
+      0.497507403,
+      0.49563687500000003,
+      0.48513251900000004,
+      0.48009641200000003,
+      0.481914012,
+      0.48924444500000003,
+      0.46924999300000003,
+      0.48432135400000004,
+      0.481747193,
+      0.48457594800000003
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 1.981311,
+    "mean_s": 1.9813573999999998,
+    "stddev_s": 0.03145096404404801,
+    "min_s": 1.942667,
+    "max_s": 2.02183,
+    "runs": 5,
+    "times_s": [
+     1.942667,
+     2.02183,
+     1.981311,
+     2.00074,
+     1.960239
+    ],
+    "user_s": 0.09752539999999998,
+    "system_s": 0.039398199999999994,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 2.260540689,
+     "mean_s": 2.254451535,
+     "stddev_s": 0.029490532245686277,
+     "min_s": 2.217636173,
+     "max_s": 2.289878758,
+     "times_s": [
+      2.217636173,
+      2.289878758,
+      2.260540689,
+      2.272351699,
+      2.231850356
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 170,
+    "disk_samples": 187,
+    "peak_tree_rss_bytes": 89485312,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 205416038,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.019,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "wide",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 110972928,
+   "reported_bytes": 205416038,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 205377536,
+    "diff_pct": 0.019,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 205416038, \"elapsed_s\": 0.601139, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.154\", \"peak_rss_bytes\": 110972928, \"poll_s\": 0.02, \"displayed\": \" 195.9 MB\"}\n",
+   "harness": {
+    "elapsed_s": 0.601139,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.154",
+    "displayed": " 195.9 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.30349349999999997,
+    "mean_s": 0.30342020000000003,
+    "stddev_s": 0.002548594331522117,
+    "min_s": 0.299673,
+    "max_s": 0.307962,
+    "runs": 10,
+    "times_s": [
+     0.304531,
+     0.304478,
+     0.301519,
+     0.301605,
+     0.302509,
+     0.30502,
+     0.305812,
+     0.299673,
+     0.301093,
+     0.307962
+    ],
+    "user_s": 0.08098029999999999,
+    "system_s": 0.0192516,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.4193186305,
+     "mean_s": 0.41929230270000006,
+     "stddev_s": 0.002623966160683219,
+     "min_s": 0.41578229200000005,
+     "max_s": 0.42385812100000003,
+     "times_s": [
+      0.418986466,
+      0.42110397800000005,
+      0.418439857,
+      0.41680186900000005,
+      0.419650795,
+      0.419876218,
+      0.422212784,
+      0.41621064700000004,
+      0.41578229200000005,
+      0.42385812100000003
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 1.126572,
+    "mean_s": 1.131492,
+    "stddev_s": 0.014406213989109008,
+    "min_s": 1.116874,
+    "max_s": 1.147797,
+    "runs": 5,
+    "times_s": [
+     1.145781,
+     1.147797,
+     1.126572,
+     1.116874,
+     1.120436
+    ],
+    "user_s": 0.08597079999999999,
+    "system_s": 0.0326216,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.344549763,
+     "mean_s": 1.3398934307999997,
+     "stddev_s": 0.01700030197887593,
+     "min_s": 1.317581224,
+     "max_s": 1.356899339,
+     "times_s": [
+      1.356899339,
+      1.353392497,
+      1.344549763,
+      1.317581224,
+      1.327044331
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 45,
+    "disk_samples": 62,
+    "peak_tree_rss_bytes": 111202304,
+    "peak_disk_bytes": 10551296,
+    "retained_disk_bytes": 10551296,
+    "reported_bytes": 205416038,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 205377536,
+     "diff_pct": 0.019,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "du",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 8122368,
+   "reported_bytes": 1227251712,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1198488\t/mnt/dsb/mixed/tree\n",
+   "warm": {
+    "median_s": 0.0324415025,
+    "mean_s": 0.0327459407,
+    "stddev_s": 0.0013184595298086877,
+    "min_s": 0.031446082,
+    "max_s": 0.035776309,
+    "runs": 10,
+    "times_s": [
+     0.031494202,
+     0.031446082,
+     0.031512508,
+     0.035776309,
+     0.033499572000000005,
+     0.033339060000000004,
+     0.032237225,
+     0.032589806,
+     0.033271444000000004,
+     0.032293199
+    ],
+    "user_s": 0.0084755,
+    "system_s": 0.024465499999999998,
+    "peak_rss_median_bytes": 8155136.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.171005353,
+    "mean_s": 0.16342247640000002,
+    "stddev_s": 0.018034233337775662,
+    "min_s": 0.13158571200000002,
+    "max_s": 0.17580785000000002,
+    "runs": 5,
+    "times_s": [
+     0.13158571200000002,
+     0.17580785000000002,
+     0.17109259200000002,
+     0.171005353,
+     0.167620875
+    ],
+    "user_s": 0.008608,
+    "system_s": 0.10083959999999999,
+    "peak_rss_median_bytes": 8241152.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 8,
+    "disk_samples": 9,
+    "peak_tree_rss_bytes": 7901184,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1227251712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2113536,
+   "reported_bytes": 1227251712,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1227251712\n",
+   "warm": {
+    "median_s": 0.023820761500000003,
+    "mean_s": 0.024021547300000008,
+    "stddev_s": 0.0006176982935430624,
+    "min_s": 0.023328411,
+    "max_s": 0.025062717,
+    "runs": 10,
+    "times_s": [
+     0.02379451,
+     0.023847013,
+     0.024418509,
+     0.023501611000000002,
+     0.024298014000000003,
+     0.023368742,
+     0.023704611,
+     0.024891335,
+     0.025062717,
+     0.023328411
+    ],
+    "user_s": 0.0175562,
+    "system_s": 0.0572739,
+    "peak_rss_median_bytes": 2060288.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.059996837000000004,
+    "mean_s": 0.061093889,
+    "stddev_s": 0.004073563285994031,
+    "min_s": 0.057285685,
+    "max_s": 0.068058462,
+    "runs": 5,
+    "times_s": [
+     0.060212656,
+     0.068058462,
+     0.059996837000000004,
+     0.057285685,
+     0.059915805
+    ],
+    "user_s": 0.016621999999999998,
+    "system_s": 0.154144,
+    "peak_rss_median_bytes": 2113536.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 3,
+    "disk_samples": 4,
+    "peak_tree_rss_bytes": 2215936,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1227251712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 4898816,
+   "reported_bytes": 1227251712,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1227251712B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.0435366645,
+    "mean_s": 0.0437380007,
+    "stddev_s": 0.0006679707037491409,
+    "min_s": 0.042492832,
+    "max_s": 0.044665861,
+    "runs": 10,
+    "times_s": [
+     0.04334752,
+     0.043382731,
+     0.043546298000000004,
+     0.043958169000000005,
+     0.04351826,
+     0.043527031,
+     0.044278264000000005,
+     0.042492832,
+     0.044663041,
+     0.044665861
+    ],
+    "user_s": 0.0387621,
+    "system_s": 0.08302220000000002,
+    "peak_rss_median_bytes": 5142528.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.083466518,
+    "mean_s": 0.08357128759999999,
+    "stddev_s": 0.0024232275926301893,
+    "min_s": 0.08131462,
+    "max_s": 0.087527745,
+    "runs": 5,
+    "times_s": [
+     0.087527745,
+     0.08131462,
+     0.083627886,
+     0.083466518,
+     0.081919669
+    ],
+    "user_s": 0.028610999999999998,
+    "system_s": 0.1669658,
+    "peak_rss_median_bytes": 5062656.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 8,
+    "disk_samples": 9,
+    "peak_tree_rss_bytes": 5255168,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1227251712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3182592,
+   "reported_bytes": 1227247616,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": -0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "     36864 b sparse\n   1056768 b symlinks\n  21069824 b misc\n 131338240 b hardlinks\n1073745920 b large\n1227247616 b total\n",
+   "warm": {
+    "median_s": 0.029164959,
+    "mean_s": 0.029143920400000002,
+    "stddev_s": 0.001194424210543046,
+    "min_s": 0.027420933,
+    "max_s": 0.030533136000000002,
+    "runs": 10,
+    "times_s": [
+     0.028777605,
+     0.030533136000000002,
+     0.030414929,
+     0.029552313,
+     0.030188599000000003,
+     0.030205456000000002,
+     0.027420933,
+     0.028495607000000003,
+     0.027469093,
+     0.028381533
+    ],
+    "user_s": 0.0326213,
+    "system_s": 0.060327599999999995,
+    "peak_rss_median_bytes": 3211264.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.07769466900000001,
+    "mean_s": 0.07873096660000001,
+    "stddev_s": 0.003272968778064236,
+    "min_s": 0.074919417,
+    "max_s": 0.082921336,
+    "runs": 5,
+    "times_s": [
+     0.07769466900000001,
+     0.08123595700000001,
+     0.074919417,
+     0.082921336,
+     0.076883454
+    ],
+    "user_s": 0.028709399999999996,
+    "system_s": 0.1588088,
+    "peak_rss_median_bytes": 3067904.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 7,
+    "disk_samples": 8,
+    "peak_tree_rss_bytes": 3264512,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1227247616,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": -0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 19582976,
+   "reported_bytes": 1226375168,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": -0.071,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "1226375168 tree\n",
+   "warm": {
+    "median_s": 0.0341349475,
+    "mean_s": 0.034327843499999997,
+    "stddev_s": 0.0011076853083636722,
+    "min_s": 0.032485159,
+    "max_s": 0.036110044,
+    "runs": 10,
+    "times_s": [
+     0.032485159,
+     0.033857952000000004,
+     0.034219200000000005,
+     0.034867375,
+     0.033111384,
+     0.034050695,
+     0.036110044,
+     0.035715685000000004,
+     0.034901388000000005,
+     0.033959553
+    ],
+    "user_s": 0.0201934,
+    "system_s": 0.043623999999999996,
+    "peak_rss_median_bytes": 20307968.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.14365861600000002,
+    "mean_s": 0.1459754242,
+    "stddev_s": 0.006101537275175631,
+    "min_s": 0.141084025,
+    "max_s": 0.156359837,
+    "runs": 5,
+    "times_s": [
+     0.14365861600000002,
+     0.156359837,
+     0.142551365,
+     0.141084025,
+     0.146223278
+    ],
+    "user_s": 0.021175199999999998,
+    "system_s": 0.137198,
+    "peak_rss_median_bytes": 19554304.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 13,
+    "disk_samples": 14,
+    "peak_tree_rss_bytes": 20701184,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1226375168,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": -0.071,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 573440,
+   "reported_bytes": 1227251712,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.024752671,
+    "mean_s": 0.025325912400000004,
+    "stddev_s": 0.0012566212970601593,
+    "min_s": 0.024278868000000002,
+    "max_s": 0.028257806000000003,
+    "runs": 10,
+    "times_s": [
+     0.028257806000000003,
+     0.026461769000000003,
+     0.025924502000000002,
+     0.025383769,
+     0.024466479000000003,
+     0.024461811,
+     0.024560616,
+     0.024278868000000002,
+     0.024518778,
+     0.024944726
+    ],
+    "user_s": 0.0028718999999999997,
+    "system_s": 0.022092499999999998,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.145460749,
+    "mean_s": 0.14556427500000002,
+    "stddev_s": 0.005507032318533502,
+    "min_s": 0.137939092,
+    "max_s": 0.152573531,
+    "runs": 5,
+    "times_s": [
+     0.148547645,
+     0.14330035800000002,
+     0.152573531,
+     0.145460749,
+     0.137939092
+    ],
+    "user_s": 0.0057528,
+    "system_s": 0.0972994,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 5,
+    "disk_samples": 6,
+    "peak_tree_rss_bytes": 602112,
+    "peak_disk_bytes": 1003520,
+    "retained_disk_bytes": 1003520,
+    "reported_bytes": 1227251712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1912832,
+   "reported_bytes": 1620467712,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 32.04,
+    "closest_semantics": "alloc_nodedup"
+   },
+   "stdout_head": "1620467712 \u250c\u2500\u2500/mnt/dsb/mixed/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.0245165585,
+    "mean_s": 0.024386076,
+    "stddev_s": 0.00224293555188547,
+    "min_s": 0.022008833000000002,
+    "max_s": 0.02829163,
+    "runs": 10,
+    "times_s": [
+     0.02829163,
+     0.024394024,
+     0.022135069,
+     0.027209491000000002,
+     0.025527629000000003,
+     0.024639093,
+     0.022405396,
+     0.022008833000000002,
+     0.022062093,
+     0.025187502
+    ],
+    "user_s": 0.0202653,
+    "system_s": 0.056841300000000004,
+    "peak_rss_median_bytes": 2088960.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.062690206,
+    "mean_s": 0.062720204,
+    "stddev_s": 0.0012537972099923073,
+    "min_s": 0.061295086000000006,
+    "max_s": 0.064473428,
+    "runs": 5,
+    "times_s": [
+     0.06181684900000001,
+     0.064473428,
+     0.061295086000000006,
+     0.062690206,
+     0.063325451
+    ],
+    "user_s": 0.0179842,
+    "system_s": 0.1404842,
+    "peak_rss_median_bytes": 1978368.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 5,
+    "disk_samples": 5,
+    "peak_tree_rss_bytes": 2383872,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1620467712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 32.04,
+     "closest_semantics": "alloc_nodedup"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 11190272,
+   "reported_bytes": 1226375168,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": -0.071,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "1226375168 B   tree\n1073741824 B   large\n 131072000 B   hardlinks\n  20480000 B   misc\n   1048576 B   symlinks\n     32768 B   sparse\n\n149 directories, 13013 files, 204 links\n",
+   "warm": {
+    "median_s": 0.029296699000000002,
+    "mean_s": 0.029112391799999998,
+    "stddev_s": 0.0010409733619516127,
+    "min_s": 0.027494787000000003,
+    "max_s": 0.030829986,
+    "runs": 10,
+    "times_s": [
+     0.030829986,
+     0.030046381,
+     0.029502659,
+     0.029597175000000003,
+     0.027494787000000003,
+     0.028476065000000002,
+     0.027718935,
+     0.028650232,
+     0.029090739,
+     0.029716959
+    ],
+    "user_s": 0.0392811,
+    "system_s": 0.0479874,
+    "peak_rss_median_bytes": 11192320.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.085184879,
+    "mean_s": 0.08426257039999999,
+    "stddev_s": 0.004011926769923748,
+    "min_s": 0.077612311,
+    "max_s": 0.088453062,
+    "runs": 5,
+    "times_s": [
+     0.08450049300000001,
+     0.077612311,
+     0.088453062,
+     0.08556210700000001,
+     0.085184879
+    ],
+    "user_s": 0.037346599999999994,
+    "system_s": 0.1727452,
+    "peak_rss_median_bytes": 11149312.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 6,
+    "disk_samples": 7,
+    "peak_tree_rss_bytes": 11653120,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1226375168,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": -0.071,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "mixed",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2760704,
+   "reported_bytes": 1227251712,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/mixed/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":1227251712,\"fileCount\":13013,\"modificationDate\":\"2026-12-30T11:38",
+   "warm": {
+    "median_s": 0.013157818000000002,
+    "mean_s": 0.0133825503,
+    "stddev_s": 0.0011750733785327856,
+    "min_s": 0.012026170000000001,
+    "max_s": 0.015244119,
+    "runs": 10,
+    "times_s": [
+     0.013428220000000001,
+     0.012887416,
+     0.015244119,
+     0.013627812000000001,
+     0.012251495000000001,
+     0.015229755000000001,
+     0.014112321,
+     0.012688984,
+     0.012329211000000001,
+     0.012026170000000001
+    ],
+    "user_s": 0.0032722000000000003,
+    "system_s": 0.031351,
+    "peak_rss_median_bytes": 2830336.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.053298108000000004,
+    "mean_s": 0.053475751800000006,
+    "stddev_s": 0.0009934876615097937,
+    "min_s": 0.052226723,
+    "max_s": 0.054939568,
+    "runs": 5,
+    "times_s": [
+     0.054939568,
+     0.053298108000000004,
+     0.053783518,
+     0.053130842000000005,
+     0.052226723
+    ],
+    "user_s": 0.003845,
+    "system_s": 0.128913,
+    "peak_rss_median_bytes": 3969024.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 3,
+    "disk_samples": 3,
+    "peak_tree_rss_bytes": 2826240,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1227251712,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "mixed",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 47202304,
+   "reported_bytes": 1181116006,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": -3.759,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "{\"total_bytes\": 1181116006, \"elapsed_s\": 1.418159, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 47202304, \"poll_s\": 0.02, \"displayed\": \"  1.1 GB\"}\n",
+   "harness": {
+    "elapsed_s": 1.418159,
+    "signal": "log: Reading finished",
+    "displayed": "  1.1 GB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.202045,
+    "mean_s": 0.20405060000000003,
+    "stddev_s": 0.006408829017673809,
+    "min_s": 0.201907,
+    "max_s": 0.222288,
+    "runs": 10,
+    "times_s": [
+     0.201919,
+     0.201951,
+     0.202077,
+     0.202085,
+     0.222288,
+     0.202013,
+     0.201907,
+     0.201929,
+     0.202092,
+     0.202245
+    ],
+    "user_s": 0.0966976,
+    "system_s": 0.0253996,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.4111309745,
+     "mean_s": 0.412127085,
+     "stddev_s": 0.00667014812127809,
+     "min_s": 0.405776905,
+     "max_s": 0.42787997800000005,
+     "times_s": [
+      0.40704631500000005,
+      0.405776905,
+      0.410382385,
+      0.407361377,
+      0.42787997800000005,
+      0.41365039400000003,
+      0.41490372400000003,
+      0.40626861200000003,
+      0.41187956400000003,
+      0.41612159600000004
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 1.457354,
+    "mean_s": 1.4665696000000001,
+    "stddev_s": 0.025809715250269608,
+    "min_s": 1.436475,
+    "max_s": 1.50453,
+    "runs": 5,
+    "times_s": [
+     1.50453,
+     1.436475,
+     1.457354,
+     1.478016,
+     1.456473
+    ],
+    "user_s": 0.13487180000000001,
+    "system_s": 0.095881,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.760312549,
+     "mean_s": 1.7606875784,
+     "stddev_s": 0.0290401758752258,
+     "min_s": 1.733204514,
+     "max_s": 1.803934927,
+     "times_s": [
+      1.803934927,
+      1.733204514,
+      1.7352571110000001,
+      1.770728791,
+      1.760312549
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 163,
+    "disk_samples": 179,
+    "peak_tree_rss_bytes": 89587712,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 1181116006,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": -3.759,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "mixed",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 106012672,
+   "reported_bytes": 1224065679,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1227251712,
+    "diff_pct": -0.26,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "{\"total_bytes\": 1224065679, \"elapsed_s\": 0.443097, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.057\", \"peak_rss_bytes\": 106012672, \"poll_s\": 0.02, \"displayed\": \" 1.14 GB\"}\n",
+   "harness": {
+    "elapsed_s": 0.443097,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.057",
+    "displayed": " 1.14 GB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.208142,
+    "mean_s": 0.20793559999999997,
+    "stddev_s": 0.0015762703659799788,
+    "min_s": 0.204903,
+    "max_s": 0.209944,
+    "runs": 10,
+    "times_s": [
+     0.207922,
+     0.206809,
+     0.20967,
+     0.208362,
+     0.204903,
+     0.207922,
+     0.208951,
+     0.206183,
+     0.209944,
+     0.20869
+    ],
+    "user_s": 0.08556149999999998,
+    "system_s": 0.0181455,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.3426196895,
+     "mean_s": 0.3428769576,
+     "stddev_s": 0.0013850085388559198,
+     "min_s": 0.34100151,
+     "max_s": 0.345011208,
+     "times_s": [
+      0.342361735,
+      0.34118217500000003,
+      0.344020186,
+      0.34100151,
+      0.345011208,
+      0.342709712,
+      0.342844912,
+      0.34252966700000004,
+      0.344910734,
+      0.342197737
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 0.655259,
+    "mean_s": 0.6596040000000001,
+    "stddev_s": 0.016423869519696044,
+    "min_s": 0.644563,
+    "max_s": 0.680521,
+    "runs": 5,
+    "times_s": [
+     0.680521,
+     0.644563,
+     0.644782,
+     0.672895,
+     0.655259
+    ],
+    "user_s": 0.0962256,
+    "system_s": 0.029017599999999998,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.8679591710000001,
+     "mean_s": 0.88077137,
+     "stddev_s": 0.02419303743957614,
+     "min_s": 0.855510595,
+     "max_s": 0.91154639,
+     "times_s": [
+      0.901231372,
+      0.8676093220000001,
+      0.855510595,
+      0.91154639,
+      0.8679591710000001
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 37,
+    "disk_samples": 55,
+    "peak_tree_rss_bytes": 106508288,
+    "peak_disk_bytes": 10551296,
+    "retained_disk_bytes": 10551296,
+    "reported_bytes": 1224065679,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1227251712,
+     "diff_pct": -0.26,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "du",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 8093696,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "147300\t/mnt/dsb/node_modules/tree\n",
+   "warm": {
+    "median_s": 0.0512067895,
+    "mean_s": 0.05187527360000001,
+    "stddev_s": 0.0016991647787331146,
+    "min_s": 0.050233225000000006,
+    "max_s": 0.055689051,
+    "runs": 10,
+    "times_s": [
+     0.050233225000000006,
+     0.051065074,
+     0.050532576,
+     0.053898605,
+     0.052430434000000005,
+     0.051524525,
+     0.051348505,
+     0.055689051,
+     0.051050847,
+     0.050979894000000005
+    ],
+    "user_s": 0.013148799999999999,
+    "system_s": 0.043079799999999994,
+    "peak_rss_median_bytes": 8314880.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.43404922300000004,
+    "mean_s": 0.3799084736,
+    "stddev_s": 0.13407886730558727,
+    "min_s": 0.140809928,
+    "max_s": 0.45434014500000003,
+    "runs": 5,
+    "times_s": [
+     0.140809928,
+     0.45434014500000003,
+     0.444147881,
+     0.42619519100000003,
+     0.43404922300000004
+    ],
+    "user_s": 0.0197646,
+    "system_s": 0.1437152,
+    "peak_rss_median_bytes": 8097792.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 12,
+    "disk_samples": 13,
+    "peak_tree_rss_bytes": 7933952,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1851392,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "150835200\n",
+   "warm": {
+    "median_s": 0.0362928105,
+    "mean_s": 0.0363935276,
+    "stddev_s": 0.0013754095896184846,
+    "min_s": 0.034774490000000005,
+    "max_s": 0.039367178,
+    "runs": 10,
+    "times_s": [
+     0.037203944,
+     0.036396681,
+     0.037373331,
+     0.03618894,
+     0.035080294000000005,
+     0.035027795,
+     0.039367178,
+     0.036634446,
+     0.035888177,
+     0.034774490000000005
+    ],
+    "user_s": 0.0325482,
+    "system_s": 0.098336,
+    "peak_rss_median_bytes": 1863680.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.09065540100000001,
+    "mean_s": 0.09167320060000002,
+    "stddev_s": 0.007668454286205846,
+    "min_s": 0.081990219,
+    "max_s": 0.10297632500000001,
+    "runs": 5,
+    "times_s": [
+     0.093870297,
+     0.09065540100000001,
+     0.10297632500000001,
+     0.08887376100000001,
+     0.081990219
+    ],
+    "user_s": 0.032457400000000004,
+    "system_s": 0.23150839999999998,
+    "peak_rss_median_bytes": 1720320.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 4,
+    "disk_samples": 5,
+    "peak_tree_rss_bytes": 2011136,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 5484544,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "150835200B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.067773632,
+    "mean_s": 0.06771764300000001,
+    "stddev_s": 0.0012775493338419471,
+    "min_s": 0.065355234,
+    "max_s": 0.069666715,
+    "runs": 10,
+    "times_s": [
+     0.069008121,
+     0.06659867500000001,
+     0.067129094,
+     0.065355234,
+     0.067914311,
+     0.06763295300000001,
+     0.066906992,
+     0.069666715,
+     0.068776717,
+     0.068187618
+    ],
+    "user_s": 0.04627799999999999,
+    "system_s": 0.1352754,
+    "peak_rss_median_bytes": 5713920.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.156729833,
+    "mean_s": 0.15637436880000002,
+    "stddev_s": 0.005138905494848407,
+    "min_s": 0.15138420300000002,
+    "max_s": 0.163730239,
+    "runs": 5,
+    "times_s": [
+     0.151637834,
+     0.15138420300000002,
+     0.158389735,
+     0.156729833,
+     0.163730239
+    ],
+    "user_s": 0.04066739999999999,
+    "system_s": 0.2234632,
+    "peak_rss_median_bytes": 5492736.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 12,
+    "disk_samples": 12,
+    "peak_tree_rss_bytes": 5599232,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3067904,
+   "reported_bytes": 150831104,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": -0.003,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "      4096 b package.json\n    290816 b package-lock.json\n 150536192 b node_modules\n 150831104 b total\n",
+   "warm": {
+    "median_s": 0.05664883550000001,
+    "mean_s": 0.057620190599999996,
+    "stddev_s": 0.0035466016352162697,
+    "min_s": 0.054078853,
+    "max_s": 0.06607334100000001,
+    "runs": 10,
+    "times_s": [
+     0.06607334100000001,
+     0.058106021,
+     0.056585141000000005,
+     0.057409446,
+     0.055992349000000004,
+     0.054969683000000005,
+     0.055236995000000004,
+     0.054078853,
+     0.056712530000000004,
+     0.061037547000000004
+    ],
+    "user_s": 0.045948199999999995,
+    "system_s": 0.09999759999999999,
+    "peak_rss_median_bytes": 3211264.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.157818648,
+    "mean_s": 0.16433196880000003,
+    "stddev_s": 0.0117390541589101,
+    "min_s": 0.15351830400000002,
+    "max_s": 0.181645994,
+    "runs": 5,
+    "times_s": [
+     0.157818648,
+     0.181645994,
+     0.171123997,
+     0.15755290100000002,
+     0.15351830400000002
+    ],
+    "user_s": 0.04799339999999999,
+    "system_s": 0.23227799999999998,
+    "peak_rss_median_bytes": 3047424.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 10,
+    "disk_samples": 11,
+    "peak_tree_rss_bytes": 3309568,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150831104,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": -0.003,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 21417984,
+   "reported_bytes": 142991360,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": -5.2,
+    "closest_semantics": null
+   },
+   "stdout_head": "142991360 tree\n",
+   "warm": {
+    "median_s": 0.026249084500000002,
+    "mean_s": 0.026539579400000003,
+    "stddev_s": 0.000927922064009114,
+    "min_s": 0.025684442000000002,
+    "max_s": 0.028726123000000003,
+    "runs": 10,
+    "times_s": [
+     0.028726123000000003,
+     0.026985109,
+     0.027056523000000002,
+     0.025839803,
+     0.025684442000000002,
+     0.025884066,
+     0.025879588000000002,
+     0.026841971000000003,
+     0.025969616,
+     0.026528553000000003
+    ],
+    "user_s": 0.021920000000000002,
+    "system_s": 0.05766920000000001,
+    "peak_rss_median_bytes": 20359168.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.158643585,
+    "mean_s": 0.16183676360000002,
+    "stddev_s": 0.007062759565717944,
+    "min_s": 0.153877221,
+    "max_s": 0.169425934,
+    "runs": 5,
+    "times_s": [
+     0.15804922000000002,
+     0.16918785800000002,
+     0.158643585,
+     0.169425934,
+     0.153877221
+    ],
+    "user_s": 0.04214899999999999,
+    "system_s": 0.20983799999999997,
+    "peak_rss_median_bytes": 19968000.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 15,
+    "disk_samples": 16,
+    "peak_tree_rss_bytes": 20172800,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 139124736,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": -7.764,
+     "closest_semantics": null
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 573440,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.0397452365,
+    "mean_s": 0.0397276497,
+    "stddev_s": 0.0011596183967400708,
+    "min_s": 0.037889725,
+    "max_s": 0.041328484000000006,
+    "runs": 10,
+    "times_s": [
+     0.038570084000000004,
+     0.039967723000000004,
+     0.041291779,
+     0.040310336,
+     0.040410754,
+     0.041328484000000006,
+     0.039433152,
+     0.03855171,
+     0.037889725,
+     0.03952275
+    ],
+    "user_s": 0.004785599999999999,
+    "system_s": 0.0346259,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.40503725,
+    "mean_s": 0.4090244158,
+    "stddev_s": 0.019164926539674,
+    "min_s": 0.387085251,
+    "max_s": 0.435666641,
+    "runs": 5,
+    "times_s": [
+     0.387085251,
+     0.40503725,
+     0.39722337500000005,
+     0.435666641,
+     0.42010956200000005
+    ],
+    "user_s": 0.0083926,
+    "system_s": 0.14031359999999998,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 8,
+    "disk_samples": 9,
+    "peak_tree_rss_bytes": 606208,
+    "peak_disk_bytes": 675840,
+    "retained_disk_bytes": 675840,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1716224,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "150835200 \u250c\u2500\u2500/mnt/dsb/node_modules/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.045874987000000006,
+    "mean_s": 0.0452815073,
+    "stddev_s": 0.001666696003675739,
+    "min_s": 0.042937761000000005,
+    "max_s": 0.047631058000000004,
+    "runs": 10,
+    "times_s": [
+     0.042937761000000005,
+     0.046887314000000006,
+     0.047631058000000004,
+     0.042980121,
+     0.046077676000000005,
+     0.046029276,
+     0.043441616,
+     0.046326744,
+     0.044782809,
+     0.045720698000000004
+    ],
+    "user_s": 0.035974799999999994,
+    "system_s": 0.0974862,
+    "peak_rss_median_bytes": 1826816.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.133280477,
+    "mean_s": 0.13383716080000002,
+    "stddev_s": 0.0024344297948103184,
+    "min_s": 0.131564371,
+    "max_s": 0.136922383,
+    "runs": 5,
+    "times_s": [
+     0.131626137,
+     0.131564371,
+     0.133280477,
+     0.136922383,
+     0.13579243600000002
+    ],
+    "user_s": 0.0223084,
+    "system_s": 0.19433519999999999,
+    "peak_rss_median_bytes": 1585152.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 9,
+    "disk_samples": 9,
+    "peak_tree_rss_bytes": 2072576,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 11911168,
+   "reported_bytes": 144056320,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": -4.494,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "144056320 B   tree\n143761408 B   node_modules\n   290816 B   package-lock.json\n     4096 B   package.json\n\n1628 directories, 11314 files, 37 links\n",
+   "warm": {
+    "median_s": 0.046588204,
+    "mean_s": 0.0462391266,
+    "stddev_s": 0.0015759241615111077,
+    "min_s": 0.043499936,
+    "max_s": 0.048365485,
+    "runs": 10,
+    "times_s": [
+     0.046484019,
+     0.048365485,
+     0.047341235,
+     0.045018473,
+     0.044669135000000006,
+     0.043499936,
+     0.047043528,
+     0.046692389,
+     0.045237422,
+     0.048039644000000006
+    ],
+    "user_s": 0.0592846,
+    "system_s": 0.08205879999999999,
+    "peak_rss_median_bytes": 12095488.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.164431361,
+    "mean_s": 0.16629923659999998,
+    "stddev_s": 0.005011182317459849,
+    "min_s": 0.160734757,
+    "max_s": 0.172354006,
+    "runs": 5,
+    "times_s": [
+     0.164431361,
+     0.160734757,
+     0.16322065000000002,
+     0.172354006,
+     0.170755409
+    ],
+    "user_s": 0.06585099999999999,
+    "system_s": 0.25610579999999994,
+    "peak_rss_median_bytes": 12050432.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 7,
+    "disk_samples": 8,
+    "peak_tree_rss_bytes": 12038144,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 144056320,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": -4.494,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "node_modules",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2531328,
+   "reported_bytes": 150835200,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/node_modules/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":150835200,\"fileCount\":11314,\"modificationDate\":\"2026-12-30",
+   "warm": {
+    "median_s": 0.018094079,
+    "mean_s": 0.018093793900000005,
+    "stddev_s": 0.0018416441592534435,
+    "min_s": 0.014792947,
+    "max_s": 0.020546803000000002,
+    "runs": 10,
+    "times_s": [
+     0.018017351,
+     0.017630071,
+     0.020314006000000003,
+     0.020546803000000002,
+     0.016190541000000003,
+     0.019550855000000002,
+     0.014792947,
+     0.019003174,
+     0.016721384000000002,
+     0.018170807
+    ],
+    "user_s": 0.0034510999999999995,
+    "system_s": 0.0447434,
+    "peak_rss_median_bytes": 2641920.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.093082592,
+    "mean_s": 0.09078806040000001,
+    "stddev_s": 0.005598186218087451,
+    "min_s": 0.08129167100000001,
+    "max_s": 0.09525460200000001,
+    "runs": 5,
+    "times_s": [
+     0.08129167100000001,
+     0.09525460200000001,
+     0.09391945,
+     0.09039198700000001,
+     0.093082592
+    ],
+    "user_s": 0.0076404,
+    "system_s": 0.166796,
+    "peak_rss_median_bytes": 3895296.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 4,
+    "disk_samples": 5,
+    "peak_tree_rss_bytes": 2678784,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 150835200,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "node_modules",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 47013888,
+   "reported_bytes": 150785229,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": -0.033,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 150785229, \"elapsed_s\": 1.457115, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 47013888, \"poll_s\": 0.02, \"displayed\": \"  143.8 MB\"}\n",
+   "harness": {
+    "elapsed_s": 1.457115,
+    "signal": "log: Reading finished",
+    "displayed": "  143.8 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.222243,
+    "mean_s": 0.22640549999999998,
+    "stddev_s": 0.008659694917002306,
+    "min_s": 0.222044,
+    "max_s": 0.242899,
+    "runs": 10,
+    "times_s": [
+     0.22222,
+     0.222202,
+     0.222647,
+     0.24276,
+     0.222804,
+     0.242899,
+     0.222044,
+     0.222136,
+     0.222077,
+     0.222266
+    ],
+    "user_s": 0.09294129999999999,
+    "system_s": 0.0263122,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.41649217600000005,
+     "mean_s": 0.41820821310000006,
+     "stddev_s": 0.012536318948015678,
+     "min_s": 0.404781029,
+     "max_s": 0.44353871100000003,
+     "times_s": [
+      0.40978585100000003,
+      0.41995991000000005,
+      0.42137660600000004,
+      0.44353871100000003,
+      0.420894317,
+      0.433609931,
+      0.404781029,
+      0.40529581400000003,
+      0.41302444200000005,
+      0.40981552000000004
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 1.780028,
+    "mean_s": 1.7979206,
+    "stddev_s": 0.03690482166736488,
+    "min_s": 1.769453,
+    "max_s": 1.861039,
+    "runs": 5,
+    "times_s": [
+     1.769453,
+     1.861039,
+     1.780028,
+     1.799364,
+     1.779719
+    ],
+    "user_s": 0.10122800000000001,
+    "system_s": 0.036365999999999996,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 2.068940372,
+     "mean_s": 2.0793734174000003,
+     "stddev_s": 0.035898211395772726,
+     "min_s": 2.045009266,
+     "max_s": 2.140072987,
+     "times_s": [
+      2.045009266,
+      2.140072987,
+      2.066221149,
+      2.068940372,
+      2.076623313
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 161,
+    "disk_samples": 177,
+    "peak_tree_rss_bytes": 89493504,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 150785229,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": -0.033,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "node_modules",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 107851776,
+   "reported_bytes": 150785229,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 150835200,
+    "diff_pct": -0.033,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 150785229, \"elapsed_s\": 0.507365, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.083\", \"peak_rss_bytes\": 107851776, \"poll_s\": 0.02, \"displayed\": \" 143.8 MB\"}\n",
+   "harness": {
+    "elapsed_s": 0.507365,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.083",
+    "displayed": " 143.8 MB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.234954,
+    "mean_s": 0.2365815,
+    "stddev_s": 0.005806482531523612,
+    "min_s": 0.233533,
+    "max_s": 0.252903,
+    "runs": 10,
+    "times_s": [
+     0.252903,
+     0.233808,
+     0.233681,
+     0.233533,
+     0.234528,
+     0.235772,
+     0.234527,
+     0.23538,
+     0.235754,
+     0.235929
+    ],
+    "user_s": 0.0807531,
+    "system_s": 0.020368000000000004,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.36373015500000005,
+     "mean_s": 0.3639809366000001,
+     "stddev_s": 0.004315852527601115,
+     "min_s": 0.35766398800000004,
+     "max_s": 0.37387188400000004,
+     "times_s": [
+      0.37387188400000004,
+      0.365661658,
+      0.36447023500000003,
+      0.363661243,
+      0.36352159700000003,
+      0.36529685,
+      0.36268689200000004,
+      0.359175952,
+      0.36379906700000003,
+      0.35766398800000004
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 0.98007,
+    "mean_s": 0.9908986000000001,
+    "stddev_s": 0.03488286632861468,
+    "min_s": 0.952067,
+    "max_s": 1.031893,
+    "runs": 5,
+    "times_s": [
+     0.967627,
+     1.031893,
+     1.022836,
+     0.952067,
+     0.98007
+    ],
+    "user_s": 0.087335,
+    "system_s": 0.033360799999999996,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 1.1951669200000001,
+     "mean_s": 1.2048000682000002,
+     "stddev_s": 0.037449509029503336,
+     "min_s": 1.162902405,
+     "max_s": 1.244774678,
+     "times_s": [
+      1.178198323,
+      1.244774678,
+      1.2429580150000001,
+      1.162902405,
+      1.1951669200000001
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 41,
+    "disk_samples": 57,
+    "peak_tree_rss_bytes": 107835392,
+    "peak_disk_bytes": 10551296,
+    "retained_disk_bytes": 10551296,
+    "reported_bytes": 150785229,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 150835200,
+     "diff_pct": -0.033,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "du",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 13848576,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1533588\t/mnt/dsb/linux_kernel/tree\n",
+   "warm": {
+    "median_s": 0.30348862750000005,
+    "mean_s": 0.2989928726,
+    "stddev_s": 0.013702405139549859,
+    "min_s": 0.281487615,
+    "max_s": 0.31735203900000003,
+    "runs": 10,
+    "times_s": [
+     0.286084912,
+     0.309998375,
+     0.307545477,
+     0.281487615,
+     0.31735203900000003,
+     0.30515394900000004,
+     0.312446117,
+     0.286254644,
+     0.28178229200000005,
+     0.301823306
+    ],
+    "user_s": 0.0745373,
+    "system_s": 0.2463642,
+    "peak_rss_median_bytes": 14022656.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 1.731280567,
+    "mean_s": 1.7001861275999999,
+    "stddev_s": 0.13025233871100414,
+    "min_s": 1.474065317,
+    "max_s": 1.804352249,
+    "runs": 5,
+    "times_s": [
+     1.474065317,
+     1.804352249,
+     1.7654509250000001,
+     1.72578158,
+     1.731280567
+    ],
+    "user_s": 0.095846,
+    "system_s": 0.7853442,
+    "peak_rss_median_bytes": 13803520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 56,
+    "disk_samples": 56,
+    "peak_tree_rss_bytes": 11608064,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "diskus",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 2506752,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1570394112\n",
+   "warm": {
+    "median_s": 0.189839421,
+    "mean_s": 0.18881516190000003,
+    "stddev_s": 0.004343232150640796,
+    "min_s": 0.18032820900000002,
+    "max_s": 0.195058211,
+    "runs": 10,
+    "times_s": [
+     0.183194072,
+     0.18973678500000002,
+     0.18032820900000002,
+     0.186991087,
+     0.189022363,
+     0.19255736,
+     0.18994205700000003,
+     0.195058211,
+     0.190002521,
+     0.191318954
+    ],
+    "user_s": 0.1747393,
+    "system_s": 0.5420055999999999,
+    "peak_rss_median_bytes": 2449408.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.37519212100000005,
+    "mean_s": 0.3744020832,
+    "stddev_s": 0.005535431679918216,
+    "min_s": 0.365362687,
+    "max_s": 0.37894198,
+    "runs": 5,
+    "times_s": [
+     0.378780547,
+     0.37519212100000005,
+     0.37894198,
+     0.365362687,
+     0.373733081
+    ],
+    "user_s": 0.1699742,
+    "system_s": 1.2298836000000002,
+    "peak_rss_median_bytes": 2502656.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 16,
+    "disk_samples": 17,
+    "peak_tree_rss_bytes": 2514944,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dust",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 26210304,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1570394112B \u250c\u2500\u2500 tree\n",
+   "warm": {
+    "median_s": 0.383187402,
+    "mean_s": 0.38539772390000004,
+    "stddev_s": 0.01001426973938559,
+    "min_s": 0.375955729,
+    "max_s": 0.412090289,
+    "runs": 10,
+    "times_s": [
+     0.38533170600000005,
+     0.380114359,
+     0.412090289,
+     0.388672991,
+     0.38127341800000003,
+     0.384676196,
+     0.383027661,
+     0.375955729,
+     0.37948774700000004,
+     0.383347143
+    ],
+    "user_s": 0.277434,
+    "system_s": 0.7515052,
+    "peak_rss_median_bytes": 26327040.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.667153544,
+    "mean_s": 0.6681806546000001,
+    "stddev_s": 0.007947407016883522,
+    "min_s": 0.6598429410000001,
+    "max_s": 0.6812357090000001,
+    "runs": 5,
+    "times_s": [
+     0.6812357090000001,
+     0.6598429410000001,
+     0.667153544,
+     0.664781618,
+     0.667889461
+    ],
+    "user_s": 0.19155859999999997,
+    "system_s": 1.2613956,
+    "peak_rss_median_bytes": 26140672.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 68,
+    "disk_samples": 69,
+    "peak_tree_rss_bytes": 25255936,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "dua",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3440640,
+   "reported_bytes": 1570390016,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": -0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1570390016 b linux-6.6\n",
+   "warm": {
+    "median_s": 0.2358360915,
+    "mean_s": 0.23484878570000003,
+    "stddev_s": 0.004962704455066124,
+    "min_s": 0.22793491700000001,
+    "max_s": 0.24155224700000003,
+    "runs": 10,
+    "times_s": [
+     0.235856685,
+     0.23877904900000002,
+     0.237658593,
+     0.235815498,
+     0.22793491700000001,
+     0.228980395,
+     0.24155224700000003,
+     0.232181878,
+     0.24043541400000001,
+     0.229293181
+    ],
+    "user_s": 0.2578299,
+    "system_s": 0.5405692,
+    "peak_rss_median_bytes": 3538944.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.593003008,
+    "mean_s": 0.5948061819999999,
+    "stddev_s": 0.01690235533503548,
+    "min_s": 0.574971604,
+    "max_s": 0.6152650190000001,
+    "runs": 5,
+    "times_s": [
+     0.608179176,
+     0.6152650190000001,
+     0.593003008,
+     0.582612103,
+     0.574971604
+    ],
+    "user_s": 0.2321904,
+    "system_s": 1.1898872,
+    "peak_rss_median_bytes": 3440640.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 46,
+    "disk_samples": 47,
+    "peak_tree_rss_bytes": 3534848,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570390016,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": -0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "gdu",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 21098496,
+   "reported_bytes": 1548017664,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": -1.425,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "1548017664 tree\n",
+   "warm": {
+    "median_s": 0.13035369400000002,
+    "mean_s": 0.1292303125,
+    "stddev_s": 0.0023971940875356914,
+    "min_s": 0.124707854,
+    "max_s": 0.131532521,
+    "runs": 10,
+    "times_s": [
+     0.128497689,
+     0.124707854,
+     0.130641741,
+     0.126794616,
+     0.13097966900000002,
+     0.131532521,
+     0.13109135400000002,
+     0.130065647,
+     0.131251375,
+     0.126740659
+    ],
+    "user_s": 0.12240209999999999,
+    "system_s": 0.3316625999999999,
+    "peak_rss_median_bytes": 21561344.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.48606636300000006,
+    "mean_s": 0.4884553984,
+    "stddev_s": 0.009625277378254617,
+    "min_s": 0.47661270000000006,
+    "max_s": 0.5013818870000001,
+    "runs": 5,
+    "times_s": [
+     0.49443159700000006,
+     0.483784445,
+     0.47661270000000006,
+     0.5013818870000001,
+     0.48606636300000006
+    ],
+    "user_s": 0.1859486,
+    "system_s": 1.0668686,
+    "peak_rss_median_bytes": 20938752.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 29,
+    "disk_samples": 30,
+    "peak_tree_rss_bytes": 21499904,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1548017664,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": -1.425,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "ncdu",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 573440,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "",
+   "warm": {
+    "median_s": 0.2264024275,
+    "mean_s": 0.2270968662,
+    "stddev_s": 0.0019899672944852227,
+    "min_s": 0.225041811,
+    "max_s": 0.229753536,
+    "runs": 10,
+    "times_s": [
+     0.226378768,
+     0.229557858,
+     0.22526915700000003,
+     0.225041811,
+     0.225465045,
+     0.22642608700000003,
+     0.22923726200000002,
+     0.228748362,
+     0.22509077600000002,
+     0.229753536
+    ],
+    "user_s": 0.0268752,
+    "system_s": 0.1994258,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 1.6149691590000002,
+    "mean_s": 1.6113748302000002,
+    "stddev_s": 0.011770247228209206,
+    "min_s": 1.5916754910000002,
+    "max_s": 1.620728576,
+    "runs": 5,
+    "times_s": [
+     1.610119622,
+     1.5916754910000002,
+     1.620728576,
+     1.619381303,
+     1.6149691590000002
+    ],
+    "user_s": 0.0395012,
+    "system_s": 0.726647,
+    "peak_rss_median_bytes": 1515520.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 43,
+    "disk_samples": 44,
+    "peak_tree_rss_bytes": 610304,
+    "peak_disk_bytes": 4530176,
+    "retained_disk_bytes": 4530176,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "pdu",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 1847296,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "1570394112 \u250c\u2500\u2500/mnt/dsb/linux_kernel/tree\u2502\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2502100%\n",
+   "warm": {
+    "median_s": 0.192196009,
+    "mean_s": 0.1923466585,
+    "stddev_s": 0.0036848029620384845,
+    "min_s": 0.18750485600000003,
+    "max_s": 0.19988656400000002,
+    "runs": 10,
+    "times_s": [
+     0.195390698,
+     0.188682694,
+     0.192174128,
+     0.18750485600000003,
+     0.193037767,
+     0.194716413,
+     0.18909883400000002,
+     0.19221789,
+     0.190756741,
+     0.19988656400000002
+    ],
+    "user_s": 0.14972800000000003,
+    "system_s": 0.4791682,
+    "peak_rss_median_bytes": 1957888.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.536086081,
+    "mean_s": 0.533053177,
+    "stddev_s": 0.004779911616135283,
+    "min_s": 0.5264785280000001,
+    "max_s": 0.5370576220000001,
+    "runs": 5,
+    "times_s": [
+     0.52944373,
+     0.536086081,
+     0.536199924,
+     0.5370576220000001,
+     0.5264785280000001
+    ],
+    "user_s": 0.13321599999999997,
+    "system_s": 1.0295480000000001,
+    "peak_rss_median_bytes": 1847296.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 41,
+    "disk_samples": 41,
+    "peak_tree_rss_bytes": 2174976,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "erdtree",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 66138112,
+   "reported_bytes": 1548017664,
+   "correctness": {
+    "status": "disagrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": -1.425,
+    "closest_semantics": "alloc_files_dedup"
+   },
+   "stdout_head": "1548017664 B   tree\n1548017664 B   linux-6.6\n\n5317 directories, 81703 files, 63 links\n",
+   "warm": {
+    "median_s": 0.2591605235,
+    "mean_s": 0.2571139685,
+    "stddev_s": 0.0063800184758263274,
+    "min_s": 0.243028665,
+    "max_s": 0.26305812700000003,
+    "runs": 10,
+    "times_s": [
+     0.260941044,
+     0.258278222,
+     0.25401667,
+     0.243028665,
+     0.26297948000000004,
+     0.26004282500000003,
+     0.262614145,
+     0.252252774,
+     0.26305812700000003,
+     0.253927733
+    ],
+    "user_s": 0.3499663,
+    "system_s": 0.44727249999999996,
+    "peak_rss_median_bytes": 66004992.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.734513453,
+    "mean_s": 0.7537670714000001,
+    "stddev_s": 0.0381334995807295,
+    "min_s": 0.7137268250000001,
+    "max_s": 0.796787417,
+    "runs": 5,
+    "times_s": [
+     0.7137268250000001,
+     0.792396192,
+     0.796787417,
+     0.734513453,
+     0.7314114700000001
+    ],
+    "user_s": 0.3804044,
+    "system_s": 1.3058925999999997,
+    "peak_rss_median_bytes": 65937408.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 43,
+    "disk_samples": 44,
+    "peak_tree_rss_bytes": 66048000,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1548017664,
+    "exit_code": 0,
+    "correctness": {
+     "status": "disagrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": -1.425,
+     "closest_semantics": "alloc_files_dedup"
+    }
+   }
+  },
+  {
+   "tool": "nulldisk",
+   "dataset": "linux_kernel",
+   "track": "cli",
+   "exit_code": 0,
+   "peak_rss_bytes": 3907584,
+   "reported_bytes": 1570394112,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 0.0,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"schemaVersion\":1,\"command\":\"scan\",\"status\":\"complete\",\"stopReason\":null,\"scanLimits\":{\"compactFilesPerDirectory\":null,\"maxDepth\":512,\"timeoutSeconds\":null},\"tree\":{\"path\":\"/mnt/dsb/linux_kernel/tree\",\"name\":\"tree\",\"kind\":\"directory\",\"size\":1570394112,\"fileCount\":81703,\"modificationDate\":\"2026-12-3",
+   "warm": {
+    "median_s": 0.0741358445,
+    "mean_s": 0.074080039,
+    "stddev_s": 0.0012741291145555926,
+    "min_s": 0.072586778,
+    "max_s": 0.076902844,
+    "runs": 10,
+    "times_s": [
+     0.074877368,
+     0.076902844,
+     0.074610302,
+     0.074258262,
+     0.072645956,
+     0.07296585600000001,
+     0.074154838,
+     0.07411685100000001,
+     0.073681335,
+     0.072586778
+    ],
+    "user_s": 0.019224200000000004,
+    "system_s": 0.2370394,
+    "peak_rss_median_bytes": 4980736.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "cold": {
+    "median_s": 0.32684698100000004,
+    "mean_s": 0.32700753020000006,
+    "stddev_s": 0.002240155481208661,
+    "min_s": 0.323864036,
+    "max_s": 0.32985634,
+    "runs": 5,
+    "times_s": [
+     0.32985634,
+     0.326248608,
+     0.328221686,
+     0.323864036,
+     0.32684698100000004
+    ],
+    "user_s": 0.029048200000000003,
+    "system_s": 0.8961781999999999,
+    "peak_rss_median_bytes": 4808704.0,
+    "exit_codes": [
+     0
+    ]
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 7,
+    "disk_samples": 7,
+    "peak_tree_rss_bytes": 5287936,
+    "peak_disk_bytes": 0,
+    "retained_disk_bytes": 0,
+    "reported_bytes": 1570394112,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 0.0,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "qdirstat",
+   "dataset": "linux_kernel",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 64495616,
+   "reported_bytes": 1610612736,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": 2.561,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 1610612736, \"elapsed_s\": 1.638341, \"signal\": \"log: Reading finished\", \"peak_rss_bytes\": 64495616, \"poll_s\": 0.02, \"displayed\": \"  1.5 GB\"}\n",
+   "harness": {
+    "elapsed_s": 1.638341,
+    "signal": "log: Reading finished",
+    "displayed": "  1.5 GB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.46377,
+    "mean_s": 0.4637875,
+    "stddev_s": 0.0002221002026113463,
+    "min_s": 0.463456,
+    "max_s": 0.464271,
+    "runs": 10,
+    "times_s": [
+     0.463653,
+     0.463778,
+     0.463456,
+     0.464271,
+     0.463588,
+     0.46388,
+     0.463762,
+     0.463957,
+     0.463724,
+     0.463806
+    ],
+    "user_s": 0.09283539999999998,
+    "system_s": 0.024545100000000004,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.6444288385000001,
+     "mean_s": 0.6465370439,
+     "stddev_s": 0.0067325729924265654,
+     "min_s": 0.6385049220000001,
+     "max_s": 0.6597742990000001,
+     "times_s": [
+      0.647173156,
+      0.656835562,
+      0.6385049220000001,
+      0.6597742990000001,
+      0.644368728,
+      0.641217551,
+      0.6438745720000001,
+      0.6423647010000001,
+      0.646767999,
+      0.6444889490000001
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 3.070097,
+    "mean_s": 3.069,
+    "stddev_s": 0.019245442369558566,
+    "min_s": 3.047405,
+    "max_s": 3.089114,
+    "runs": 5,
+    "times_s": [
+     3.047405,
+     3.070097,
+     3.051737,
+     3.086647,
+     3.089114
+    ],
+    "user_s": 0.1045154,
+    "system_s": 0.036234199999999994,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 3.336975494,
+     "mean_s": 3.3411592032,
+     "stddev_s": 0.023024552589293104,
+     "min_s": 3.316982899,
+     "max_s": 3.371557282,
+     "times_s": [
+      3.322929666,
+      3.336975494,
+      3.316982899,
+      3.357350675,
+      3.371557282
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 188,
+    "disk_samples": 204,
+    "peak_tree_rss_bytes": 89468928,
+    "peak_disk_bytes": 4096,
+    "retained_disk_bytes": 4096,
+    "reported_bytes": 1610612736,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": 2.561,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  },
+  {
+   "tool": "k4dirstat",
+   "dataset": "linux_kernel",
+   "track": "gui",
+   "exit_code": 0,
+   "peak_rss_bytes": 121159680,
+   "reported_bytes": 1567663063,
+   "correctness": {
+    "status": "agrees",
+    "reference": "alloc_du",
+    "reference_value": 1570394112,
+    "diff_pct": -0.174,
+    "closest_semantics": "alloc_du"
+   },
+   "stdout_head": "{\"total_bytes\": 1567663063, \"elapsed_s\": 0.82993, \"signal\": \"status bar: Finished. Elapsed time: 00:00:00.405\", \"peak_rss_bytes\": 121159680, \"poll_s\": 0.02, \"displayed\": \" 1.46 GB\"}\n",
+   "harness": {
+    "elapsed_s": 0.82993,
+    "signal": "status bar: Finished. Elapsed time: 00:00:00.405",
+    "displayed": " 1.46 GB",
+    "poll_s": 0.02
+   },
+   "warm": {
+    "median_s": 0.5495684999999999,
+    "mean_s": 0.5529195,
+    "stddev_s": 0.0065387850256076845,
+    "min_s": 0.546075,
+    "max_s": 0.561841,
+    "runs": 10,
+    "times_s": [
+     0.546666,
+     0.559257,
+     0.546075,
+     0.550422,
+     0.559408,
+     0.548715,
+     0.560904,
+     0.54794,
+     0.561841,
+     0.547967
+    ],
+    "user_s": 0.0844208,
+    "system_s": 0.016945399999999996,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 0.673765433,
+     "mean_s": 0.6744895200000001,
+     "stddev_s": 0.0029376727462371217,
+     "min_s": 0.670228008,
+     "max_s": 0.678675974,
+     "times_s": [
+      0.674549075,
+      0.6735324960000001,
+      0.670228008,
+      0.67802677,
+      0.6739983700000001,
+      0.673141026,
+      0.6784345310000001,
+      0.6722621390000001,
+      0.678675974,
+      0.6720468110000001
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "cold": {
+    "median_s": 2.35489,
+    "mean_s": 2.374661,
+    "stddev_s": 0.08827925350273412,
+    "min_s": 2.284246,
+    "max_s": 2.52256,
+    "runs": 5,
+    "times_s": [
+     2.52256,
+     2.359113,
+     2.284246,
+     2.352496,
+     2.35489
+    ],
+    "user_s": 0.091818,
+    "system_s": 0.0330542,
+    "peak_rss_median_bytes": null,
+    "exit_codes": [
+     0
+    ],
+    "wrapper_wall": {
+     "median_s": 2.567916747,
+     "mean_s": 2.5857292456,
+     "stddev_s": 0.08087703337180155,
+     "min_s": 2.501506737,
+     "max_s": 2.72022656,
+     "times_s": [
+      2.72022656,
+      2.561214561,
+      2.501506737,
+      2.567916747,
+      2.577781623
+     ]
+    },
+    "timing": "harness: process launch -> completion signal"
+   },
+   "resources": {
+    "interval_ms": 2,
+    "rss_samples": 74,
+    "disk_samples": 92,
+    "peak_tree_rss_bytes": 121171968,
+    "peak_disk_bytes": 10551296,
+    "retained_disk_bytes": 10551296,
+    "reported_bytes": 1567663063,
+    "exit_code": 0,
+    "correctness": {
+     "status": "agrees",
+     "reference": "alloc_du",
+     "reference_value": 1570394112,
+     "diff_pct": -0.174,
+     "closest_semantics": "alloc_du"
+    }
+   }
+  }
+ ],
+ "planned_gui": [
+  {
+   "platform": "macos",
+   "name": "OmniDiskSweeper",
+   "reason": "Runs on macos-14, but scans of the benchmark's disk-image dataset volume are 50-75x slower than the same tree on the runner's boot disk (~115 s for the 150k-file tree vs a few seconds on the boot disk). Not caused by mount options (-nobrowse and case-sensitivity tested) or by TCC (Full Disk Access / removable-volume grants tested). Timing would measure the runner's disk-image layer rather than the app, and doesn't fit the 300-minute job budget. The harness (bench/gui/macos_app.py) and pinned install are kept for dedicated machines."
+  },
+  {
+   "platform": "macos",
+   "name": "GrandPerspective",
+   "reason": "Runs on macos-14, but scans of the benchmark's disk-image dataset volume are 50-75x slower than the same tree on the runner's boot disk (~50-70 s for the 150k-file tree vs a few seconds on the boot disk). Not caused by mount options (-nobrowse and case-sensitivity tested) or by TCC (Full Disk Access / removable-volume grants tested). Timing would measure the runner's disk-image layer rather than the app, and doesn't fit the 300-minute job budget. The harness (bench/gui/macos_app.py) and pinned install are kept for dedicated machines."
+  },
+  {
+   "platform": "macos",
+   "name": "Disk Inventory X",
+   "reason": "Runs on macos-14, but scans of the benchmark's disk-image dataset volume are 50-75x slower than the same tree on the runner's boot disk (~190 s for the 150k-file tree vs a few seconds on the boot disk). Not caused by mount options (-nobrowse and case-sensitivity tested) or by TCC (Full Disk Access / removable-volume grants tested). Timing would measure the runner's disk-image layer rather than the app, and doesn't fit the 300-minute job budget. The harness (bench/gui/macos_app.py) and pinned install are kept for dedicated machines."
+  },
+  {
+   "platform": "macos",
+   "name": "DaisyDisk",
+   "reason": "Commercial (trial). No CLI/AppleScript scan dictionary; would need UI automation + a licence for CI. Planned for dedicated machines with the vendor's OK."
+  },
+  {
+   "platform": "macos",
+   "name": "SquirrelDisk",
+   "reason": "Open source (Tauri) and scans by spawning pdu internally, so its engine time is approximately pdu's; GUI has no completion signal. Planned."
+  },
+  {
+   "platform": "windows",
+   "name": "WizTree",
+   "reason": "Has a proper CLI export (/export=... /admin=1, MFT scan) and would be easy to automate, but the EULA allows free use for personal use only; running it on CI for a public benchmark needs a supporter licence or the vendor's permission. Planned pending permission."
+  },
+  {
+   "platform": "windows",
+   "name": "TreeSize Free",
+   "reason": "Blocked on hosted runners by its licence: TreeSize Free 4.8.1 (current download) opens a modal 'Windows Server is not supported' dialog at launch (\"TreeSize Free is no longer supported on a Windows Server as of version 4.7.3\") and never scans; windows-latest is Windows Server 2025. Running an older build would sidestep the vendor's terms. Planned for a Windows 10/11 (desktop) runner."
+  },
+  {
+   "platform": "linux",
+   "name": "Baobab (GNOME Disk Usage Analyzer)",
+   "reason": "Ubuntu 24.04 ships Baobab 46.0 on GTK 4.14: under Xvfb + AT-SPI the end of the scan is visible (the charts appear) but the folder list exposes no rows to AT-SPI (only its column headers) and the total is only painted in the ring chart, so the total can't be read from the app. Baobab 48 / GTK 4.18 exposes the rows and works with bench/gui/linux_atspi.py; enable when ubuntu-latest ships it."
+  },
+  {
+   "platform": "linux",
+   "name": "Filelight",
+   "reason": "Ubuntu 24.04 ships Filelight 23.08 (KF5): the status bar shows 'N files' when the scan ends, but the total size is only painted in the radial map (no accessible text, no export or CLI); under Xvfb the window even stayed on its Overview page. Planned."
+  },
+  {
+   "platform": "all",
+   "name": "dua / gdu / ncdu interactive TUIs",
+   "reason": "Excluded: interactive mode renders to a terminal; their non-interactive modes are measured in the CLI track instead."
+  }
+ ],
+ "resource_psutil_version": "7.2.2"
+}
