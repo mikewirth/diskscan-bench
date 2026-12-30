@@ -14,7 +14,7 @@ permissions: {contents: read}
 jobs:
   validate:
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -28,3 +28,8 @@ jobs:
         run: |
           if ([IO.DriveInfo]::new([IO.Path]::GetTempPath()).DriveFormat -ne 'NTFS') { throw 'NTFS required' }
           python tests/windows_cli.py
+      - name: Compare totals, limits, and warm times with the Windows leader
+        env:
+          CLI_VERSION: ${{ inputs.version }}
+          CLI_CANDIDATE: ${{ inputs.candidate_sha256 }}
+        run: python -u tests/windows_summary.py
