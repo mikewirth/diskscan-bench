@@ -1,6 +1,6 @@
 """Diagnostic reader comparison only. No ranking or Pages output."""
 import os, json, statistics, random, resource, time, subprocess, pathlib
-import run, install
+import run, install, refwalk
 
 sha=pathlib.Path("candidate/sha").read_text().strip()
 assert len(sha)==64 and int(sha,16)
@@ -35,18 +35,23 @@ for ds in ['deep','tiny','wide','mixed','linux_kernel','node_modules']:
     system_bytes=int(subprocess.check_output(['du','-sk',tree]).split()[0])*1024
     print('Reference',ds,before,ref,system_bytes,flush=True)
     assert ref["bytesScanned"]==system_bytes,(ds,ref,system_bytes)
-    cases=['candidate','du','dumac'] if ds!='deep' else ['candidate','du']
+    cases=['candidate','nulldisk','du']
+    if ds!='deep': cases.append('dumac')
     for rep in range(3):
         rng.shuffle(cases)
         for setting in cases:
             argv=cmd(setting,tree)
             subprocess.run(['bash','bench/macos_remount.sh'],check=True)
-            samples=[]
-            for j in range(7):
+            cold,stats=measure(argv)
+            assert stats is None or stats==ref,(ds,setting,stats,ref)
+            # Verify the same files before warm runs, like the public harness.
+            assert refwalk.walk(tree,manifest=True)["alloc_du"]==system_bytes
+            samples=[cold]
+            for j in range(8):
                 result,stats=measure(argv)
                 assert stats is None or stats==ref,(ds,setting,stats,ref)
                 samples.append(result)
-            warm=list(map(statistics.median,zip(*samples[2:])))
+            warm=list(map(statistics.median,zip(*samples[4:])))
             print('APFS',ds,setting,rep,samples[0],warm,flush=True)
             with open("timings.jsonl","a") as out:
                 print(json.dumps([ds,setting,rep,samples]),file=out)
