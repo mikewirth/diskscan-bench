@@ -22,7 +22,7 @@ python3 bench/run.py --profile smoke     # small dataset, fast
 python3 bench/run.py --profile full      # all datasets (needs ~5 GB, sudo for cold cache on Linux)
 python3 site/build.py                    # static site -> _site/
 ```
-On macOS, cold-cache runs need the dataset on a dedicated disk image (see `.github/workflows/bench.yml` for the `hdiutil` setup and the `DSB_DMG`/`DSB_MNT` variables).
+On macOS, cold-cache runs need a dedicated APFS disk image. See [the workflow](.github/workflows/bench.yml) for the `hdiutil` setup and the `DSB_DMG`, `DSB_MNT` and `DSB_DATA` variables. With `DSB_DMG` set, even resource-only runs [remount the image during setup](docs/methodology.md#apfs-allocation). Keep the checkout, working directory and output outside the image.
 
 ## Comparing memory and disk space
 

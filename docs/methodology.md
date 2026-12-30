@@ -17,7 +17,7 @@ For each dataset and cache mode, we divide the baseline median time by the tool�
 - A tool needs valid timings for at least half the eligible comparisons. If any timed trial exits with a code the tool does not accept, we omit that dataset and cache mode from the score. The raw results keep the exit codes and timings.
 - Cold and warm times are geometric means of the individual dataset medians for that mode.
 - A [total mismatch](#correctness) earns a warning. The time stays visible and counts toward the score.
-- We withhold a dataset if no precise tool comes within 0.1% of the reference and at least three disagreeing tools agree with each other. We also exclude `node_modules` on macOS while we investigate why several scanners report less allocated space than BSD `du`.
+- We withhold a dataset if no precise tool comes within 0.1% of the reference and at least three disagreeing tools agree with each other. The macOS `node_modules` dataset remains [excluded from scores](#apfs-allocation) in both current and historical runs.
 
 ## NullDisk
 
@@ -59,6 +59,16 @@ Synthetic datasets are produced by [`bench/gen.py`](https://github.com/mikewirth
 | `linux_kernel` | linux-6.6 release tarball (sha256 pinned), extracted. Not run on Windows (case-colliding file names) |
 
 Each dataset has a manifest with counts of files, directories and symlinks, byte totals and a SHA-256 digest of the sorted relative paths, types and sizes.
+
+### APFS allocation
+
+APFS can release blocks on the first remount after `npm ci` without changing file lengths or inode numbers. The usual path, type and size digest stays the same even when the allocated total falls.
+
+**Current harness.** On a dedicated macOS disk image, the runner remounts the volume after building or reusing each dataset, takes the reference, then remounts again and checks it before the first tool. These two setup remounts run outside timing and skip `purge`. The [cold-cache procedure](#cache-modes-never-mixed) still runs before each cold trial.
+
+The runner repeats the reference walk after each tool’s warm and cold trials and after each separate resource scan. It checks the counts, totals, original manifest and a second digest of allocated bytes by path (`allocation_sha256` in the raw dataset record). A change stops the run before it writes results. No check runs between cold preparation and a timed scan. Resource-only runs on the image use the same setup and input checks. Runs without a dedicated image skip these steps.
+
+**Earlier image runs.** The reference and the first tool’s initial scan ran before the first cold remount. Later tools could correctly report a smaller allocation for the same files. In [one archived run](results/2026-12-29/gh-macos-26-arm64/52558457080-4/results.json), BSD `du` itself reported 145,805,312 bytes for `node_modules` initially and 141,643,776 bytes in its resource scan. Those records retain their original totals and verdicts.
 
 ## Correctness
 

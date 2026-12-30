@@ -3,7 +3,7 @@
 
   python bench/run.py --profile smoke|full [--data-root DIR] [--out results/DATE/RUNNER]
 
-Steps per dataset: build (deterministic) -> reference walk + manifest ->
+Steps per dataset: build (deterministic) -> settle dedicated APFS image if used -> reference walk + manifest ->
 for each tool: one instrumented run (reported total, peak RSS, exit code) ->
 hyperfine warm -> hyperfine cold (where the platform supports cache eviction).
 Then one untimed resource observation per tool, or just that pass with --resources-only.
@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from tools import for_platform, mark_failed_timings, PLAT, PLANNED_GUI
-import refwalk, gen, resources
+import refwalk, gen, resources, macos_image
 
 os.environ["PATH"] = os.path.join(ROOT, ".tools", "bin") + os.pathsep + os.environ["PATH"]
 KERNEL = ("6.6", "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz",
@@ -327,6 +327,7 @@ def main():
                           status="active", track="helper"))
     if a.tools: tools = [t for t in tools if t["id"] in a.tools.split(",")]
     prep = cold_prepare()
+    apfs_image = PLAT == "macos" and bool(os.environ.get("DSB_DMG"))
     res = dict(schema=1, generated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                profile=a.profile, runner=runner_info(a.data_root),
                cache_modes={"warm": True, "cold": bool(prep)},
@@ -352,11 +353,16 @@ def main():
         print(f"== dataset {ds}", flush=True)
         try:
             path = os.path.join(build_dataset(ds, a.data_root), "tree")
-            ref = refwalk.walk(path, manifest=True)
+            if not apfs_image:
+                ref = refwalk.walk(path, manifest=True)
         except Exception as e:
             print("dataset failed:", ds, e, flush=True)
             res.setdefault("dataset_errors", {})[ds] = str(e)[:500]
             continue
+        # A failed remount can leave the volume detached. Stop the run before
+        # building anything else or publishing results from an unstable input.
+        if apfs_image:
+            ref = macos_image.reference(path)
         res["datasets"][ds] = ref
         print(json.dumps(ref), flush=True)
         for t in tools:
@@ -378,6 +384,8 @@ def main():
             try:
                 stdout, code, secs, rss = instrumented(argv, timeout=300 if t['track'] == 'gui' else 900)
             except subprocess.TimeoutExpired:
+                if apfs_image:
+                    macos_image.verify(path, ref, t["id"] + " timeout")
                 entry["error"] = "timeout in instrumented run"; res["results"].append(entry); continue
             total = parse_total(t, stdout, scratch, path)
             entry.update(exit_code=code, peak_rss_bytes=None if harness else rss, reported_bytes=total if isinstance(total, int) else None,
@@ -399,14 +407,19 @@ def main():
             print(json.dumps({k: entry[k] for k in ("reported_bytes", "correctness")}),
                   "warm", entry["warm"].get("median_s"), "cold", (entry["cold"] or {}).get("median_s"), flush=True)
             res["results"].append(entry)
+            # Check between tools, never between cold preparation and a scan.
+            if apfs_image:
+                macos_image.verify(path, ref, t["id"])
         # Observe resources only after every timed run on this dataset.
         by_id = {t["id"]: t for t in tools}
         for entry in res["results"]:
             if entry["dataset"] == ds and "error" not in entry:
                 stats = resource_pass(by_id[entry["tool"]], path, ref)
+                if apfs_image:
+                    macos_image.verify(path, ref, entry["tool"] + " resource pass")
                 entry["resources"] = stats
                 print("-- resources", entry["tool"], json.dumps(stats), flush=True)
-        # No additional filesystem walk before timed or resource measurements.
+        # Keep the secondary Windows walk after all measurements.
         record_windows_allocation(path, ref)
     filename = "resources.json" if a.resources_only else "results.json"
     with open(os.path.join(out, filename), "w") as f:

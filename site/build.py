@@ -102,8 +102,8 @@ SEMANTICS = {  # refwalk.py quantities, in words
 }
 
 # ---------------- scoring (see docs/methodology.md "Leaderboard score") ----------------
-# Datasets held out of scoring pending investigation (shown on the details page, documented in methodology).
-EXCLUDE_SCORING = {("macos", "node_modules"): "Several scanners consistently report less allocated space than BSD du. The discrepancy is under investigation."}
+# Datasets held out of scoring, with the explanation shown on the details page.
+EXCLUDE_SCORING = {("macos", "node_modules"): "In earlier runs APFS could release blocks between scans. This dataset remains excluded from scores."}
 BASELINE = {"linux": "du", "macos": "du", "windows": "du-sysinternals"}
 
 def suspect_datasets(r):
